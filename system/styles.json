@@ -1,0 +1,10 @@
+{
+  "_note": "Document styles. A brand picks one with \"style\"; a document can override with its own \"style\". A style may bring its own fonts, used unless the brand sets fontsByStyle.<style>.",
+  "editorial": { "label": "Editorial", "about": "Quiet and literary: serif display type, hairlines, lots of white space. The Clinic Chimp website look." },
+  "graphic": {
+    "label": "Graphic",
+    "about": "Bold brochure look: heavy modern grotesque headings, full-colour masthead, filled number badges, colour tiles instead of rules.",
+    "font": { "package": "@fontsource/plus-jakarta-sans", "family": "Plus Jakarta Sans", "file": "plus-jakarta-sans", "weights": [400, 500, 600, 700, 800] },
+    "displayFont": { "package": "@fontsource/bricolage-grotesque", "family": "Bricolage Grotesque", "file": "bricolage-grotesque", "weights": [500, 700, 800] }
+  }
+}

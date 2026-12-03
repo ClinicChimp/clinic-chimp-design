@@ -8,7 +8,10 @@
     "samples": "for f in examples/*.json; do node scripts/render.mjs \"$f\" --crop --out samples-out || exit 1; done"
   },
   "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.2.10",
     "@fontsource/geist": "^5.2.8",
+    "@fontsource/newsreader": "^5.2.8",
+    "@fontsource/plus-jakarta-sans": "^5.2.8",
     "@fontsource/poppins": "^5.2.7",
     "mustache": "^4.2.0",
     "playwright": "^1.56.0"

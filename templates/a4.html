@@ -6,7 +6,7 @@ Fields: eyebrow, title, subtitle, pages[{blocks[]}], cta{text, sub}, showLocatio
   {{#first}}
   <header class="cc-masthead">
     <div class="cc-masthead__text"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="cc-subtitle">{{subtitle}}</p>{{/subtitle}}</div>
-    {{> logo}}
+    <div>{{> logo}}{{#brand.logoReverseUri}}<img class="cc-logo cc-logo--reverse" src="{{brand.logoReverseUri}}" alt="{{brand.name}}">{{/brand.logoReverseUri}}</div>
   </header>
   <div class="cc-masthead-rule"></div>
   {{/first}}

@@ -14,6 +14,15 @@ Documents look the same because they are all built the same way:
 
 Every brand uses the editorial style (`system/editorial.css`, see [`docs/design-brief.md`](docs/design-brief.md)): an oversized serif title with an italic accent (write `*word*` in the title), numbered sections, hairline structure and large serif numerals. `system/core.css` holds the shared structure underneath it.
 
+## Two styles
+
+Every block works in both, so the same content file can be printed either way. A brand sets its default with `"style"`, and a document can override it with its own `"style"`.
+
+- **Editorial** (`system/editorial.css`): serif display type, hairlines and white space. The Clinic Chimp website look.
+- **Graphic** (`system/graphic.css`): a bolder brochure look. Heavy grotesque headings (Bricolage Grotesque, with Plus Jakarta Sans for reading), a full-colour masthead and cover panel, filled number badges, and colour tiles in place of rules. It brings its own fonts; a clinic can set its own with `fontsByStyle.graphic` in `brand.json`.
+
+Styles and their fonts are listed in `system/styles.json`.
+
 ## Onboarding a clinic
 
 ```

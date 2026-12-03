@@ -26,7 +26,7 @@
         "bottom": [ { "type": "callout", "kind": "info", "label": "Worth knowing", "paragraphs": ["Shockwave is not a quick fix, and not a substitute for the rest of your treatment. It gives the tissue a reason to repair; your foot orthoses, exercises and footwear are what carry it through."] } ] },
       { "eyebrow": "How it works", "heading": "Four things at once", "blocks": [
           { "type": "features", "cols": 1, "items": [
-            { "icon": "microscope.png", "title": "Rebuilds the tissue", "text": "Prompts the cells that build tendon and fascia to lay down better organised collagen." },
+            { "icon": "microscope.png", "title": "Rebuilds the tissue", "text": "Prompts the cells that build tendon and fascia to lay down fresh collagen." },
             { "icon": "blood-vessel.png", "title": "Improves blood flow", "text": "Draws new blood vessels into tissue the body had stopped supplying." },
             { "icon": "alarm.png", "title": "Signals for help", "text": "Starts a controlled inflammatory process, so the body treats the injury as fresh." },
             { "icon": "pain-off.png", "title": "Turns down the pain", "text": "Releases endorphins and quietens over-sensitive nerve endings." } ] } ] },

@@ -46,7 +46,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-masthead{display:grid;grid-template-columns:1fr auto;gap:var(--gap);align-items:start}
 .cc-masthead__text{display:flex;flex-direction:column;gap:1.4mm}
 .cc-masthead__text .cc-eyebrow{margin-bottom:.6mm}
-.cc-logo{width:var(--logo-w,26mm);height:auto;display:block}
+.cc-logo{width:var(--logo-w,26mm);height:auto;display:block} .cc-logo--reverse{display:none}
 .cc-logo--lg{--logo-w:31mm} .cc-logo--card{--logo-w:46mm}
 .cc-wordmark{font-weight:700;font-size:13pt;letter-spacing:-.02em;color:var(--brand)}
 .cc-masthead-rule{height:2.2pt;background:var(--brand);width:83%;margin-top:-1mm}

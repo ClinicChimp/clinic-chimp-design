@@ -63,6 +63,12 @@ const partials = {}; const bdir = path.join(root, 'templates/blocks');
 for (const f of fs.readdirSync(bdir)) partials[path.basename(f, '.html')] = fs.readFileSync(path.join(bdir, f), 'utf8');
 const body = Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand }, partials);
 
+// Style: the document's own choice, else the brand's. A style may bring its own fonts (system/styles.json), unless the brand sets fontsByStyle.<style>.
+const styles = JSON.parse(fs.readFileSync(path.join(root, 'system/styles.json'), 'utf8'));
+const styleName = doc.style || brand.style || 'editorial';
+if (!styles[styleName]) throw new Error(`Unknown style "${styleName}". Use one of: ${Object.keys(styles).filter(k => k[0] !== '_').join(', ')}`);
+const styleFonts = brand.fontsByStyle?.[styleName] || styles[styleName];
+if (styleFonts.font) { brand.font = styleFonts.font; brand.displayFont = styleFonts.displayFont || null; }
 const faces = [brand.font, ...(brand.displayFont ? [brand.displayFont] : [])];
 // A font is either a @fontsource package, or the clinic's own files in brands/<brand>/fonts ({ "files": { "400": "Name-Regular.woff2", "400italic": ... } }).
 const fonts = faces.flatMap(f => {
@@ -83,7 +89,7 @@ ${fonts}
 @page{size:${W}mm ${H}mm;margin:0}
 :root{--trim-w:${fmt.width}mm;--trim-h:${fmt.height}mm;--bleed:${fmt.bleed}mm;--margin:${fmt.margin}mm}
 ${fs.readFileSync(path.join(root, 'system/core.css'), 'utf8')}
-${brand.style ? fs.readFileSync(path.join(root, 'system', brand.style + '.css'), 'utf8') : ''}
+${fs.readFileSync(path.join(root, 'system', styleName + '.css'), 'utf8')}
 ${brandCss}
 </style></head><body>${body}</body></html>`;
 
@@ -100,7 +106,7 @@ const problems = await page.evaluate(() => {
   document.querySelectorAll('.cc-sheet').forEach((s, i) => {
     for (const box of s.querySelectorAll('.cc-safe, .cc-panel-col')) {
       const r = box.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(box).paddingBottom);
-      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio')) continue; const e = el.getBoundingClientRect();
+      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead')) continue; const e = el.getBoundingClientRect();
         if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || e.right > r.right + 1)) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
     }
     // No rule may sit just under a coloured panel (Konrad, 2026-12-03: looks too busy).

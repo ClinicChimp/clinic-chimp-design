@@ -101,5 +101,3 @@
 .dl-panel .cc-facts:has(>.cc-fact:only-child) .cc-fact__value small{font-size:14pt;color:var(--ink)}
 .dl-panel .cc-facts:has(>.cc-fact:only-child) .cc-fact__note{font-size:9pt;max-width:60mm}
 .dl-panel .cc-steps{gap:5.4mm}
-/* on a tinted panel the alert card needs more colour to stand off the background */
-.dl-panel--tint .cc-callout--alert{background:color-mix(in srgb,var(--alert) 14%,var(--tint))}

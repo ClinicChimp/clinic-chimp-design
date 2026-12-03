@@ -218,6 +218,9 @@ const problems = await page.evaluate(() => {
       const gaps = []; for (let k = 1; k < kids.length; k++) { if (kids[k - 1].nextElementSibling !== kids[k] || getComputedStyle(kids[k]).marginTop !== getComputedStyle(kids[1]).marginTop) continue; gaps.push(kids[k].getBoundingClientRect().top - kids[k - 1].getBoundingClientRect().bottom); }
       if (gaps.length > 1 && Math.max(...gaps) - Math.min(...gaps) > 4) out.push(`page ${i + 1}: the space between sections varies (${gaps.map(g => Math.round(g / 3.78)).join(', ')} mm); keep it even`);
     }
+    // A list set in columns fills every column equally (Konrad, 2026-12-03: a 3 + 2 list is not consistent).
+    for (const l of s.querySelectorAll('.cc-chips')) { const cols = getComputedStyle(l).gridTemplateColumns.split(' ').filter(Boolean).length; const n = l.querySelectorAll('.cc-chip').length;
+      if (getComputedStyle(l).display === 'grid' && cols > 1 && n % cols) out.push(`page ${i + 1}: a list in ${cols} columns has ${n} items, so its columns are uneven; use a multiple of ${cols}`); }
     // Lists side by side (do and do not): the same number of items, every item on one line, so the rows line up (Konrad, 2026-12-03).
     for (const row of s.querySelectorAll('.cc-actions')) { const lists = [...row.querySelectorAll(':scope > .cc-action > ul')]; if (lists.length < 2 || new Set(lists.map(l => Math.round(l.parentElement.getBoundingClientRect().top))).size > 1) continue;
       const n = new Set(lists.map(l => l.children.length)); if (n.size > 1) out.push(`page ${i + 1}: lists side by side have different numbers of items (${[...n].join(', ')}); make them match`);

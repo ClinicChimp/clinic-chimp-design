@@ -280,7 +280,7 @@ strong,b{font-weight:600}
 .cc-sheet--compact .cc-masthead .cc-subtitle{font-size:11pt}
 .cc-sheet--compact .cc-lead{font-size:11.5pt}
 .cc-sheet--compact .cc-h2{font-size:13pt}
-.cc-sheet--compact .cc-chips{grid-template-columns:repeat(3,1fr)}
+.cc-sheet--compact .cc-chips{grid-template-columns:repeat(2,1fr)}
 .cc-sheet--compact .cc-chip{font-size:8.8pt}
 .cc-sheet--compact .cc-chips{row-gap:1.8mm}
 .cc-sheet--compact .cc-steps{gap:3.4mm 6mm}
@@ -331,3 +331,7 @@ body:not(.cc-proof) .cc-split:not(:has(img)){grid-template-columns:1fr}
 .cc-sheet--first.cc-sheet--last:not(.cc-sheet--compact) .cc-title{font-size:44pt}
 .cc-sheet--first.cc-sheet--last .cc-folio{display:none}
 .cc-sheet--first.cc-sheet--last .cc-end{padding-bottom:calc(var(--margin) + 2mm)} .cc-sheet--first.cc-sheet--last .cc-end .cc-cta strong{font-size:23pt}
+
+/* section headings sit on a subtle shaded panel that fades down the section, so sections read as units without lines (Konrad, 2026-12-03) */
+.cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head{position:relative;isolation:isolate}
+.cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head::before{content:"";position:absolute;z-index:-1;left:-5mm;right:0;top:-4.2mm;bottom:-4mm;border-radius:3mm;background:linear-gradient(180deg,var(--tint) 0%,color-mix(in srgb,var(--tint) 45%,transparent) 55%,transparent 100%)}

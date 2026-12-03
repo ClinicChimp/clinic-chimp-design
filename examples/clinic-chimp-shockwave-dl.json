@@ -38,16 +38,6 @@
             }
           ]
         }
-      ],
-      "bottom": [
-        {
-          "type": "callout",
-          "kind": "alert",
-          "label": "Safety",
-          "paragraphs": [
-            "We cannot treat you if you are pregnant, have an infection in the area, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners and some conditions are assessed individually."
-          ]
-        }
       ]
     },
     "back": {
@@ -118,6 +108,16 @@
               "Peroneal tendinopathy",
               "Tibialis posterior tendinopathy",
               "Morton's neuroma"
+            ]
+          }
+        ],
+        "bottom": [
+          {
+            "type": "callout",
+            "kind": "alert",
+            "label": "Safety",
+            "paragraphs": [
+              "We cannot treat you if you are pregnant, have an infection in the area, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners and some conditions are assessed individually."
             ]
           }
         ]

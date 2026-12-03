@@ -23,6 +23,9 @@ These are checked by `scripts/render.mjs` on every render, and a render that bre
 4. **Numbered and listed items match.** In a set of steps or features, every heading runs to the same number of lines, and every item's text does too. Rewrite the words to fit; never pad or shrink.
 5. **Columns end together.** Text set in two columns ends on the same line in each column.
 6. **A small meta style for reference details.** Codes, hex values, item numbers and similar details sit in `cc-meta` (small tracked capitals), below the item's heading and clearly separated from any description.
+7. **Lists in columns fill every column equally (Konrad, 2026-12-03).** A two-column list has an even number of items; reword or merge items to fit, never leave a 3 + 2 list.
+8. **Section headings sit on a subtle shaded panel** that fades down the section, so sections read as units without lines.
+9. **Alerts keep the brand's own red tint** on every background; move an alert to a white panel rather than recolour it.
 
 ## The page system (Konrad, 2026-12-03: "you are an Awwwards-winning designer", not loyal to the old myPod flyers)
 

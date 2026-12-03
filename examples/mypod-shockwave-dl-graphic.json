@@ -82,16 +82,16 @@
             "label": "For the next 48 to 72 hours",
             "do": {
               "items": [
-                "Keep moving, let pain guide you",
-                "Paracetamol if you need it",
-                "Carry on with your exercises"
+                "Keep moving",
+                "Paracetamol if needed",
+                "Your exercises"
               ]
             },
             "dont": {
               "items": [
                 "Ice on the area",
-                "Nurofen, Voltaren or ibuprofen",
-                "Running, jumping, heavy lifting"
+                "Anti-inflammatories",
+                "Running or jumping"
               ],
               "note": "Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
             }

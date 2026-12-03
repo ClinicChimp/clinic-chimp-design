@@ -8,7 +8,7 @@
 .dl-panel{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:var(--top) var(--pad) var(--foot);background:#fff;color:var(--text)}
 .dl-panel--tint{background:var(--tint)}
 .dl-panel--deep,.dl-panel--cover{background:radial-gradient(130% 120% at 0% 0%,var(--brand) 0%,var(--deep) 62%);color:rgba(255,255,255,.86)}
-.dl-panel--deep::after,.dl-panel--cover::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1;pointer-events:none}
+.dl-panel--deep::after,.dl-panel--cover::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-1;pointer-events:none}
 
 /* the shared head line: a fixed-height head, so every body starts at the same place */
 .dl-panel__head{display:flex;flex-direction:column;gap:2.6mm;height:21mm;flex:none}
@@ -42,18 +42,20 @@
 .dl-panel .cc-feature .cc-h3{font-size:11pt;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
 .dl-panel .cc-feature p{font-size:8.2pt;line-height:1.5;margin-top:1.2mm;color:var(--text)}
 .dl-panel--deep .cc-feature::before{color:var(--accent)} .dl-panel--deep .cc-feature .cc-h3{color:#fff} .dl-panel--deep .cc-feature p{color:rgba(255,255,255,.76)}
-/* steps: hanging numerals */
-.dl-panel .cc-steps{display:flex;flex-direction:column;gap:4.4mm;counter-reset:s}
-.dl-panel .cc-steps li{position:relative;padding:0 0 0 9mm;border:0;counter-increment:s;list-style:none}
-.dl-panel .cc-steps li::before{content:counter(s);position:absolute;left:0;top:-1.6mm;font-size:17pt;font-weight:400;letter-spacing:-.05em;color:var(--brand);background:none;width:auto;height:auto;line-height:1;margin:0}
-.dl-panel .cc-steps .cc-h3{font-size:10pt;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
-.dl-panel .cc-steps p{font-size:8.2pt;line-height:1.5;margin-top:1mm;color:var(--text)}
-/* facts: stacked rows, a big light numeral beside its note */
-.dl-panel .cc-facts{display:flex;flex-direction:column;gap:3.4mm}
-.dl-panel .cc-fact{display:grid;grid-template-columns:27mm 1fr;align-items:baseline;background:none;border:0;padding:0;text-align:left;border-radius:0}
-.dl-panel .cc-fact__value{font-size:26pt;font-weight:400;letter-spacing:-.05em;line-height:1;color:var(--ink);white-space:nowrap}
-.dl-panel .cc-fact__value small{font-size:9pt;font-weight:500;letter-spacing:-.01em;color:var(--brand);margin-left:1.2mm}
-.dl-panel .cc-fact__note{font-size:8.2pt;color:var(--text);margin:0;line-height:1.35}
+/* steps: numbered like the features (01, 02), each numeral on its title's line */
+.dl-panel .cc-steps{display:flex;flex-direction:column;gap:5.4mm;counter-reset:s}
+.dl-panel .cc-steps li{position:relative;padding:0 0 0 10mm;border:0;counter-increment:s;list-style:none}
+.dl-panel .cc-steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;font-size:8pt;line-height:12pt;font-weight:600;letter-spacing:.02em;color:var(--brand);background:none;width:auto;height:auto;margin:0}
+.dl-panel .cc-steps .cc-h3{font-size:11pt;line-height:12pt;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.dl-panel .cc-steps p{font-size:8.2pt;line-height:1.5;margin-top:1.2mm;color:var(--text)}
+.dl-panel .cc-feature::before{line-height:13.2pt;top:0}
+.dl-panel .cc-feature .cc-h3{line-height:13.2pt}
+/* facts: one even row, numerals on a shared baseline, notes the same length */
+.dl-panel .cc-facts{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:4mm}
+.dl-panel .cc-fact{display:flex;flex-direction:column;gap:1.6mm;background:none;border:0;padding:0;text-align:left;border-radius:0}
+.dl-panel .cc-fact__value{font-size:24pt;font-weight:400;letter-spacing:-.05em;line-height:1;color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.dl-panel .cc-fact__value small{font-size:9pt;font-weight:500;letter-spacing:-.01em;color:var(--brand);margin-left:1mm}
+.dl-panel .cc-fact__note{font-size:7.8pt;color:var(--text);margin:0;line-height:1.4}
 /* do and do not: two plain lists side by side, coloured heads, no cards */
 .dl-panel .cc-actions-set{gap:4mm}
 .dl-panel .cc-actions{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
@@ -99,3 +101,5 @@
 .dl-panel .cc-facts:has(>.cc-fact:only-child) .cc-fact__value small{font-size:14pt;color:var(--ink)}
 .dl-panel .cc-facts:has(>.cc-fact:only-child) .cc-fact__note{font-size:9pt;max-width:60mm}
 .dl-panel .cc-steps{gap:5.4mm}
+/* on a tinted panel the alert card needs more colour to stand off the background */
+.dl-panel--tint .cc-callout--alert{background:color-mix(in srgb,var(--alert) 14%,var(--tint))}

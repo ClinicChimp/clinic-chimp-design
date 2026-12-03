@@ -64,7 +64,7 @@
           "type": "actions",
           "do": {
             "items": [
-              "Keep moving, guided by pain",
+              "Keep moving",
               "Paracetamol if needed",
               "Your exercises"
             ]
@@ -186,18 +186,15 @@
             "items": [
               {
                 "value": "10",
-                "unit": "min",
-                "note": "of treatment each visit"
+                "note": "minutes a visit"
               },
               {
                 "value": "1",
-                "unit": "a week",
-                "note": "for the length of the course"
+                "note": "visit a week"
               },
               {
-                "value": "3 to 6",
-                "unit": "",
-                "note": "sessions, then a review"
+                "value": "3-6",
+                "note": "visits a course"
               }
             ],
             "eyebrow": "The course"

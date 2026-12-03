@@ -218,6 +218,12 @@ const problems = await page.evaluate(() => {
       const gaps = []; for (let k = 1; k < kids.length; k++) { if (kids[k - 1].nextElementSibling !== kids[k] || getComputedStyle(kids[k]).marginTop !== getComputedStyle(kids[1]).marginTop) continue; gaps.push(kids[k].getBoundingClientRect().top - kids[k - 1].getBoundingClientRect().bottom); }
       if (gaps.length > 1 && Math.max(...gaps) - Math.min(...gaps) > 4) out.push(`page ${i + 1}: the space between sections varies (${gaps.map(g => Math.round(g / 3.78)).join(', ')} mm); keep it even`);
     }
+    // Lists side by side (do and do not): the same number of items, every item on one line, so the rows line up (Konrad, 2026-12-03).
+    for (const row of s.querySelectorAll('.cc-actions')) { const lists = [...row.querySelectorAll(':scope > .cc-action > ul')]; if (lists.length < 2 || new Set(lists.map(l => Math.round(l.parentElement.getBoundingClientRect().top))).size > 1) continue;
+      const n = new Set(lists.map(l => l.children.length)); if (n.size > 1) out.push(`page ${i + 1}: lists side by side have different numbers of items (${[...n].join(', ')}); make them match`);
+      for (const li of lists.flatMap(l => [...l.children])) if (lines(li) > 1) { out.push(`page ${i + 1}: "${li.innerText.trim().slice(0, 30)}" runs to ${lines(li)} lines; keep each item in a row of lists to one line`); break; }
+      const tops = lists.map(l => [...l.children].map(li => Math.round(li.getBoundingClientRect().top)));
+      if (tops[0].some((t, k) => tops.some(tt => tt[k] !== undefined && Math.abs(tt[k] - t) > 2))) out.push(`page ${i + 1}: rows in lists side by side don't line up`); }
     // Text set in columns: the columns end on the same line.
     for (const c of s.querySelectorAll('.cc-cols-2')) { const ps = [...c.children]; const cols = {}; for (const q of ps) { const r = q.getBoundingClientRect(); const k = Math.round(r.left); cols[k] = Math.max(cols[k] || 0, r.bottom); }
       const ends = Object.values(cols); if (ends.length > 1 && Math.max(...ends) - Math.min(...ends) > lh(ps[0]) * 0.5) out.push(`page ${i + 1}: the two columns of "${(ps[0].innerText || '').slice(0, 30)}..." end ${Math.round((Math.max(...ends) - Math.min(...ends)) / lh(ps[0]))} line(s) apart; balance them`); }

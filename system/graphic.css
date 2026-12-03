@@ -13,7 +13,7 @@ strong,b{font-weight:600}
 /* colour fields: deep gradient with grain, the mark as a cropped tonal device */
 .cc-masthead,.cc-cover__field,.cc-panel-col--cover,.cc-cta,.cc-card-front{position:relative;overflow:hidden;isolation:isolate;color:#fff;
   background:radial-gradient(130% 120% at 0% 0%,var(--brand) 0%,var(--deep) 68%)}
-.cc-masthead::after,.cc-cover__field::after,.cc-panel-col--cover::after,.cc-cta::after,.cc-card-front::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2;pointer-events:none}
+.cc-masthead::after,.cc-cover__field::after,.cc-panel-col--cover::after,.cc-cta::after,.cc-card-front::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2;pointer-events:none}
 .cc-device{display:block;position:absolute;z-index:-1;pointer-events:none;opacity:.09}
 .cc-device img{height:100%;width:auto;display:block}
 .cc-device span{font-family:var(--font);font-weight:500;line-height:.75;color:#fff;letter-spacing:-.06em;display:block}
@@ -143,7 +143,7 @@ strong,b{font-weight:600}
 .cc-timeline>.cc-eyebrow{margin-bottom:3mm}
 /* do / do not / call us: tinted cards of equal height */
 .cc-actions{gap:3mm;align-items:stretch} .cc-actions-set{gap:3mm}
-.cc-action--dont li::before{height:.5mm}
+
 .cc-action{border:0;border-radius:var(--radius);padding:4.6mm 5mm;gap:2mm}
 .cc-action>.cc-eyebrow{font-size:11pt;font-weight:500;letter-spacing:-.02em}
 .cc-action ul{font-size:8.4pt} .cc-action li+li{margin-top:1.3mm}
@@ -171,7 +171,7 @@ strong,b{font-weight:600}
 .cc-sheet--last .cc-end{position:relative;overflow:hidden;isolation:isolate;color:#fff;margin:auto calc(-1*(var(--bleed) + var(--margin))) calc(-1*(var(--bleed) + var(--margin)));
   padding:10mm calc(var(--bleed) + var(--margin)) calc(var(--bleed) + var(--margin) + 1mm);gap:7mm;
   background:radial-gradient(120% 160% at 0% 0%,var(--brand) 0%,var(--deep) 66%)}
-.cc-sheet--last .cc-end::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2}
+.cc-sheet--last .cc-end::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2}
 .cc-sheet--last .cc-end .cc-device{right:-22mm;top:-14mm;height:150%;opacity:.08}
 .cc-sheet--last .cc-end .cc-cta{background:none;padding:0;border-radius:0;overflow:visible}
 .cc-sheet--last .cc-end .cc-cta::after{display:none}
@@ -245,7 +245,7 @@ strong,b{font-weight:600}
 .cc-letter-band{display:flex;align-items:center;position:absolute;left:0;right:0;bottom:0;height:calc(var(--bleed) + 20mm);
   padding:0 calc(var(--bleed) + var(--margin)) var(--bleed);overflow:hidden;isolation:isolate;color:#fff;
   background:radial-gradient(130% 400% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
-.cc-letter-band::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2}
+.cc-letter-band::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2}
 .cc-letter-band .cc-device{right:-44mm;top:-18mm;height:320%;opacity:.08}
 .cc-letter-band .cc-device span{font-size:120mm}
 .cc-letter__logo .cc-logo{width:auto;height:11mm;max-width:60mm;object-fit:contain}
@@ -254,7 +254,7 @@ strong,b{font-weight:600}
 /* envelope: white front, a deep flap side */
 .cc-env--flap{background:none}
 .cc-env-field{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(130% 160% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
-.cc-env-field::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2}
+.cc-env-field::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2}
 .cc-env-field .cc-device{right:-92mm;top:-22mm;height:135%;opacity:.1}
 .cc-env-field .cc-device span{font-size:150mm}
 .cc-env__flaplogo .cc-logo--reverse{width:auto;height:13mm;max-width:50mm;object-fit:contain}
@@ -262,7 +262,7 @@ strong,b{font-weight:600}
 .cc-env__logo .cc-logo{width:auto;height:10mm;max-width:40mm;object-fit:contain}
 /* brand sheets */
 .cc-bs__dark{background:radial-gradient(130% 130% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
-.cc-bs__dark::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2}
+.cc-bs__dark::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2}
 .cc-bs__dark .cc-device{left:-20mm;bottom:-30mm;height:140%}
 .cc-bs__dark .cc-device span{font-size:260mm}
 .cc-bs__dark .cc-logo--reverse,.cc-bs__light .cc-logo{width:auto;height:30mm;max-width:90mm;object-fit:contain}

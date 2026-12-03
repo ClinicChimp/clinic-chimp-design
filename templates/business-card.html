@@ -1,0 +1,8 @@
+<!-- format: business-card | Two sides. Fields: name, role, qualifications, phone, email, clinicLine -->
+<section class="cc-sheet"><div class="cc-bg cc-bg--brand"></div>
+  <div class="cc-safe cc-on-dark" style="align-items:center;justify-content:center">{{> logoReverse}}</div>
+</section>
+<section class="cc-sheet"><div class="cc-safe">
+  <div><p class="cc-h3" style="font-size:12pt">{{name}}</p><p class="cc-eyebrow" style="margin-top:1mm">{{role}}</p>{{#qualifications}}<p class="cc-micro">{{qualifications}}</p>{{/qualifications}}</div>
+  <div class="cc-push cc-contact" style="font-size:7.5pt">{{#phone}}<div><strong>T</strong> {{phone}}</div>{{/phone}}{{#email}}<div><strong>E</strong> {{email}}</div>{{/email}}<div><strong>W</strong> {{brand.website}}</div>{{#clinicLine}}<div class="cc-muted">{{clinicLine}}</div>{{/clinicLine}}</div>
+</div></section>

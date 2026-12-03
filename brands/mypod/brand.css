@@ -1,0 +1,4 @@
+/* myPod Podiatry brand pack. Variables only. Values from the practice style guide. */
+:root{--font:"Poppins";--brand:#187CB5;--brand-deep:#12608E;--brand-mid:#68A9CE;--tint:#F2F8FC;--tint-deep:#E2EEF5;
+--border:#DBE6EE;--ink:#10222E;--ink-body:#1C2B36;--text:#63717D;--faint:#8B98A4;--page:#FFFFFF;
+--alert:#B3261E;--alert-tint:#FDF3F2;--ok:#1E7A5A;--ok-tint:#F0F8F5}

@@ -1,0 +1,70 @@
+/* Clinic Chimp design system: core. One file, used by every template.
+   Templates and content never add their own styles. Brand packs only set variables. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  /* type scale (pt), ratio about 1.25 */
+  --t-micro:7pt; --t-small:8.5pt; --t-body:10pt; --t-lead:11.5pt; --t-h3:11pt; --t-h2:14pt; --t-h1:22pt; --t-display:32pt;
+  /* spacing scale */
+  --s-1:1mm; --s-2:2mm; --s-3:3mm; --s-4:4mm; --s-5:6mm; --s-6:8mm; --s-7:12mm; --s-8:16mm;
+  --radius:2mm; --hair:0.75pt; --rule:2pt;
+}
+body{font-family:var(--font),sans-serif;font-size:var(--t-body);line-height:1.5;color:var(--ink-body);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* sheet = trim + bleed. .cc-safe = the area type may occupy. */
+.cc-sheet{position:relative;width:calc(var(--trim-w) + 2*var(--bleed));height:calc(var(--trim-h) + 2*var(--bleed));
+  overflow:hidden;background:var(--page);break-after:page}
+.cc-sheet:last-child{break-after:auto}
+.cc-safe{position:absolute;inset:calc(var(--bleed) + var(--margin));display:flex;flex-direction:column}
+.cc-bg{position:absolute;inset:0}            /* runs to the bleed edge */
+.cc-bg--brand{background:var(--brand)} .cc-bg--tint{background:var(--tint)} .cc-bg--ink{background:var(--ink)}
+.cc-band{position:absolute;left:0;right:0;background:var(--brand)}
+.cc-grow{flex:1 1 auto;min-height:0} .cc-push{margin-top:auto}
+/* crop marks, drawn by render.mjs only when asked */
+.cc-crop{position:absolute;background:#000;z-index:9}
+/* type */
+h1,h2,h3,p,ul,ol{margin:0}
+.cc-eyebrow{font-size:var(--t-micro);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.cc-display{font-size:var(--t-display);font-weight:800;line-height:1.05;letter-spacing:-.015em;color:var(--ink)}
+.cc-h1{font-size:var(--t-h1);font-weight:800;line-height:1.12;letter-spacing:-.012em;color:var(--ink)}
+.cc-h2{font-size:var(--t-h2);font-weight:700;line-height:1.2;color:var(--ink)}
+.cc-h3{font-size:var(--t-h3);font-weight:700;color:var(--ink)}
+.cc-lead{font-size:var(--t-lead);color:var(--text);line-height:1.45}
+.cc-small{font-size:var(--t-small)} .cc-micro{font-size:var(--t-micro);color:var(--faint)}
+.cc-muted{color:var(--text)}
+.cc-on-dark,.cc-on-dark .cc-display,.cc-on-dark .cc-h1,.cc-on-dark .cc-h2,.cc-on-dark .cc-h3,.cc-on-dark .cc-lead,.cc-on-dark .cc-eyebrow{color:#fff}
+.cc-stack>*+*{margin-top:var(--s-3)} .cc-stack-lg>*+*{margin-top:var(--s-5)}
+/* parts */
+.cc-masthead{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-5)}
+.cc-logo{width:var(--logo-w,42mm);height:auto;display:block}
+.cc-logo--sm{width:26mm} .cc-logo--lg{width:56mm}
+.cc-wordmark{font-weight:800;font-size:15pt;letter-spacing:-.02em;color:var(--brand)}
+.cc-on-dark .cc-wordmark{color:#fff}
+.cc-rule{border:0;border-top:var(--rule) solid var(--brand);margin:var(--s-4) 0}
+.cc-hair{border:0;border-top:var(--hair) solid var(--border);margin:var(--s-3) 0}
+.cc-list{padding-left:5mm} .cc-list li+li{margin-top:var(--s-1)} .cc-list li::marker{color:var(--brand)}
+.cc-cols-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5)}
+.cc-cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4)}
+.cc-card{border:var(--hair) solid var(--border);border-radius:var(--radius);padding:var(--s-4);break-inside:avoid}
+.cc-panel{background:var(--tint);border-radius:var(--radius);padding:var(--s-4);break-inside:avoid}
+.cc-callout{border-left:var(--rule) solid var(--brand);background:var(--tint);padding:var(--s-3) var(--s-4);border-radius:0 var(--radius) var(--radius) 0;break-inside:avoid}
+.cc-callout--alert{border-color:var(--alert);background:var(--alert-tint)}
+.cc-callout--ok{border-color:var(--ok);background:var(--ok-tint)}
+.cc-steps{list-style:none;padding:0;counter-reset:s}
+.cc-steps li{counter-increment:s;position:relative;padding-left:9mm;break-inside:avoid}
+.cc-steps li+li{margin-top:var(--s-3)}
+.cc-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:6mm;height:6mm;border-radius:50%;
+  background:var(--tint-deep);color:var(--brand-deep);font-weight:700;font-size:var(--t-small);display:flex;align-items:center;justify-content:center}
+.cc-table{width:100%;border-collapse:collapse;font-size:var(--t-small)}
+.cc-table th{background:var(--tint-deep);color:var(--brand-deep);text-align:left;font-size:var(--t-micro);letter-spacing:.12em;text-transform:uppercase;padding:2mm 3mm}
+.cc-table td{padding:2.2mm 3mm;border-bottom:var(--hair) solid var(--border);vertical-align:top}
+.cc-table .cc-num{text-align:right;white-space:nowrap;font-weight:600;color:var(--ink)}
+.cc-cta{display:inline-block;background:var(--brand);color:#fff;font-weight:700;padding:2.5mm 5mm;border-radius:var(--radius)}
+.cc-on-dark .cc-cta{background:#fff;color:var(--brand-deep)}
+.cc-contact{font-size:var(--t-small);line-height:1.5} .cc-contact strong{color:var(--ink)}
+.cc-footer{margin-top:auto;padding-top:var(--s-3)}
+.cc-footer__rule{border:0;border-top:1.5pt solid var(--brand);margin:0 0 var(--s-2)}
+.cc-locations{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5mm 3mm;font-size:6.2pt;line-height:1.35;color:var(--text)}
+.cc-locations b{display:block;color:var(--ink);font-weight:700}
+.cc-locations--3{grid-template-columns:repeat(3,1fr)}
+.cc-img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);display:block}

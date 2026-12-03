@@ -1,0 +1,4 @@
+/* Clinic Chimp platform brand pack. Variables only. Colours from the public site's tokens. */
+:root{--font:"Geist";--brand:#176B69;--brand-deep:#104E4D;--brand-mid:#6FA9A7;--tint:#F3F7F5;--tint-deep:#E3ECE8;
+--border:#D9DFD8;--ink:#182D2D;--ink-body:#243838;--text:#657271;--faint:#8A9594;--page:#FFFFFF;
+--alert:#B3261E;--alert-tint:#FDF3F2;--ok:#1E7A5A;--ok-tint:#F0F8F5}

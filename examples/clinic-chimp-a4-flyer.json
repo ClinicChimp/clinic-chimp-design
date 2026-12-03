@@ -1,0 +1,4 @@
+{ "template": "a4-flyer", "brand": "clinic-chimp", "slug": "sample-clinic-chimp-a4-flyer",
+  "data": { "eyebrow": "Sample layout", "headline": "Know your clinic's numbers", "lead": "Dashboards, coaching and patient audit for allied health clinics.",
+    "points": [ { "title": "Dashboards", "text": "Billing, rebooking and utilisation in one place." }, { "title": "Coaching", "text": "Monthly conversations backed by real figures." }, { "title": "Patient audit", "text": "See who has not rebooked and follow up." } ],
+    "cta": "clinicchimp.com", "contactLine": "Works with your practice management system" } }

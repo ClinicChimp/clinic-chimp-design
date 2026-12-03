@@ -1,0 +1,2 @@
+{ "template": "business-card", "brand": "mypod", "slug": "sample-mypod-business-card",
+  "data": { "name": "Sample Name", "role": "Podiatrist", "qualifications": "B.Pod", "phone": "(08) 0000 0000", "email": "name@example.com", "clinicLine": "Nine clinics across South Australia" } }

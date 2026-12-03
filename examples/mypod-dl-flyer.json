@@ -1,0 +1,4 @@
+{ "template": "dl-flyer", "brand": "mypod", "slug": "sample-mypod-dl-flyer",
+  "data": { "eyebrow": "Sample layout", "headline": "Custom foot orthoses", "lead": "Made for your feet, your shoes and your activity.",
+    "backTitle": "How it works", "backParagraphs": ["Your Podiatrist assesses how you stand, walk and run, then scans your feet in the clinic.", "Your orthoses are made to that prescription and fitted at a follow up visit."],
+    "points": ["3D scan, no plaster", "Fitted to your own shoes", "Reviewed after fitting"], "cta": "Ask your Podiatrist today", "contactLine": "Or call your nearest clinic" } }

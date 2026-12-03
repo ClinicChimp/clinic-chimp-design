@@ -1,0 +1,5 @@
+{ "template": "price-list", "brand": "mypod", "slug": "sample-mypod-price-list",
+  "data": { "eyebrow": "Fees", "title": "Price list", "lead": "SAMPLE LAYOUT ONLY. These fees are placeholders, not real prices.", "effectiveFrom": "1 January 2027",
+    "groups": [ { "heading": "Consultations", "items": [ { "name": "Initial consultation", "note": "Assessment and treatment plan", "price": "$00.00" }, { "name": "Standard consultation", "note": "Review and treatment", "price": "$00.00" } ] },
+                { "heading": "Orthoses", "items": [ { "name": "Custom foot orthoses", "note": "Per pair, includes fitting", "price": "$00.00" } ] } ],
+    "notes": ["Health fund rebates can be claimed on the spot.", "Please give 24 hours notice to change an appointment."] } }

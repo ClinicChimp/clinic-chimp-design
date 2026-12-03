@@ -212,19 +212,19 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-card-clinics{font-size:var(--t-micro);color:var(--text);margin-top:.8mm}
 .cc-card-mark{flex:none} .cc-card-mark .cc-logo{--logo-w:14mm}
 /* ---------- letterhead ---------- */
-.cc-letter-band{display:none}
-.cc-letter__head{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm}
+.cc-letter-band{position:absolute;left:0;right:0;bottom:0;height:calc(var(--bleed) + 20mm);padding:0 calc(var(--bleed) + var(--margin)) var(--bleed);display:flex;align-items:center;color:var(--text)}
+.cc-letter .cc-safe{bottom:calc(var(--bleed) + 26mm)}
+.cc-letter__head{display:flex;justify-content:space-between;align-items:center;gap:8mm}
 .cc-letter__logo .cc-logo{--logo-w:32mm}
-.cc-letter__from{text-align:right;font-size:7.6pt;line-height:1.5;color:var(--text)}
-.cc-letter__from p+p{margin-top:0}
-.cc-letter__clinic{color:var(--ink);font-weight:600}
-.cc-letter__meta{display:flex;flex-direction:column;gap:5mm;margin-top:10mm;font-size:var(--t-body)}
+.cc-letter__clinic{font-size:8pt;font-weight:500;color:var(--text)}
+.cc-letter__meta{display:flex;flex-direction:column;gap:6mm;margin-top:22mm;font-size:var(--t-body);line-height:1.5}
 .cc-letter__meta p+p{margin-top:0}
-.cc-letter__subject{font-weight:600;color:var(--ink);margin-top:2mm}
+.cc-letter__subject{font-weight:600;color:var(--ink);margin-top:6mm}
 .cc-letter__body{max-width:150mm;font-size:var(--t-body);line-height:1.6}
 .cc-letter__body p+p{margin-top:3.2mm}
 .cc-letter__sig{margin-top:12mm} .cc-letter__sig p+p{margin-top:0} .cc-letter__signame{font-weight:600;color:var(--ink)}
-.cc-letter__foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.4pt;color:var(--text)}
+.cc-letter__foot{flex:1;display:flex;justify-content:space-between;gap:5mm;font-size:7pt;line-height:1.5}
+.cc-letter__foot p+p{margin-top:0} .cc-letter__foot-brand p:first-child{font-weight:600}
 /* ---------- DL envelope ---------- */
 .cc-env__front{justify-content:flex-end}
 .cc-env__return{display:flex;align-items:flex-end;gap:5mm}
@@ -249,7 +249,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-bs__weight p{font-size:7.8pt;line-height:1.4;color:var(--ink-body)}
 .cc-bs__accent{margin-top:7mm;display:grid;grid-template-columns:28mm 1fr;gap:5mm;align-items:baseline}
 .cc-bs__accent span{font-size:8pt;color:var(--text)} .cc-bs__accent p{font-size:15pt;color:var(--deep)}
-.cc-bs__accent em{font-family:var(--font-display),Georgia,serif;font-style:italic}
+.cc-bs__accent b{font-weight:inherit;color:var(--accent-ink,var(--brand))}
 .cc-bs__foot{grid-column:1/-1}
 .cc-bs--colour,.cc-bs--logo{position:relative}
 .cc-bs__bands{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr)}
@@ -272,3 +272,13 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-env,.cc-card,.cc-letter,.cc-bs{display:block}
 .cc-bs__band:nth-child(1){background:var(--deep)} .cc-bs__band:nth-child(2){background:var(--brand-deep)} .cc-bs__band:nth-child(3){background:var(--brand)}
 .cc-bs__band:nth-child(4){background:var(--brand-mid)} .cc-bs__band:nth-child(5){background:var(--tint-deep)} .cc-bs__band:nth-child(6){background:var(--tint)} .cc-bs__band--accent{background:var(--accent)!important}
+
+/* profile-driven parts */
+.cc-logo--whiten{filter:brightness(0) invert(1)}
+.cc-card__who{display:flex;align-items:center;gap:3mm}
+.cc-card-photo{width:12mm;height:12mm;border-radius:50%;overflow:hidden;flex:none;background:var(--tint-deep);display:grid;place-items:center}
+.cc-card-photo img{width:100%;height:100%;object-fit:cover} .cc-card-photo span{font-size:9pt;font-weight:600;color:var(--brand);letter-spacing:-.02em}
+.cc-letter__foot b{font-weight:600;display:inline-block;width:3mm}
+/* statement: a few short lines set large, the last in the brand colour */
+.cc-statement{margin:1mm 0 3mm;font-size:24pt;line-height:1.02;letter-spacing:-.04em;font-weight:500;color:var(--ink);display:flex;flex-direction:column}
+.cc-statement span:last-child{color:var(--brand)}

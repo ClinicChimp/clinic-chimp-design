@@ -1,8 +1,8 @@
 {
   "template": "a4",
   "brand": "clinic-chimp",
-  "slug": "clinic-chimp-plantar-heel-pain-handout-graphic",
-  "_note": "The same content in the graphic style, to compare with the editorial version.",
+  "slug": "clinic-chimp-plantar-heel-pain-handout-editorial",
+  "_note": "Same content as the myPod handout, in the Clinic Chimp brand, to compare.",
   "data": {
     "eyebrow": "Heel pain",
     "title": "Plantar *heel pain*",
@@ -83,5 +83,5 @@
       }
     ]
   },
-  "style": "graphic"
+  "style": "editorial"
 }

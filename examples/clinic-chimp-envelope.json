@@ -1,0 +1,9 @@
+{
+  "template": "envelope",
+  "brand": "clinic-chimp",
+  "slug": "clinic-chimp-envelope",
+  "_note": "Return address comes from brand.json (placeholder).",
+  "data": {
+    "flapLine": "Five clinics across South Australia and Victoria"
+  }
+}

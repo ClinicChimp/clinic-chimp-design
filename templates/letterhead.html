@@ -1,10 +1,13 @@
-<!-- format: letterhead | A4 letter on the brand's letterhead. Fields: from{clinic, address, phone, email}, date, to[] (address lines), subject, salutation, paragraphs[], signoff, signature{name, role} -->
-<section class="cc-sheet cc-letter"><div class="cc-letter-band">{{> device}}</div><div class="cc-safe">
-  <header class="cc-letter__head"><div class="cc-letter__logo">{{> logo}}</div>
-    {{#from}}<div class="cc-letter__from"><p class="cc-letter__clinic">{{clinic}}</p><p>{{address}}</p><p>{{phone}}</p><p>{{email}}</p></div>{{/from}}</header>
+<!-- format: letterhead | A4 letter on the clinic's letterhead. Clinic details (address, phone, fax, email, website, ABN) and the signature come from the profile (clinic.*, user.*). Fields: date, to[] (address lines), subject, salutation, paragraphs[], signoff -->
+<section class="cc-sheet cc-letter"><div class="cc-safe">
+  <header class="cc-letter__head"><div class="cc-letter__logo">{{> logo}}</div></header>
   <div class="cc-letter__meta"><p>{{date}}</p><div>{{#to}}<p>{{.}}</p>{{/to}}</div></div>
   {{#subject}}<p class="cc-letter__subject">{{subject}}</p>{{/subject}}
   <div class="cc-letter__body"><p>{{salutation}}</p>{{#paragraphs}}<p>{{{.}}}</p>{{/paragraphs}}<p>{{signoff}}</p>
-    {{#signature}}<div class="cc-letter__sig"><p class="cc-letter__signame">{{name}}</p><p>{{role}}</p></div>{{/signature}}</div>
-  <footer class="cc-letter__foot"><span>{{brand.name}}</span><span>{{brand.website}}</span></footer>
-</div></section>
+    <div class="cc-letter__sig"><p class="cc-letter__signame">{{user.name}}</p><p>{{user.role}}{{#user.qualifications}}, {{user.qualifications}}{{/user.qualifications}}</p></div></div>
+</div><div class="cc-letter-band">{{> device}}<footer class="cc-letter__foot">
+  <div class="cc-letter__foot-brand"><p>{{clinic.name}}</p><p>ABN {{clinic.abn}}</p></div>
+  <div><p>{{clinic.address}}</p><p>{{clinic.address2}}</p></div>
+  <div><p><b>T</b>{{clinic.phone}}</p>{{#clinic.fax}}<p><b>F</b>{{clinic.fax}}</p>{{/clinic.fax}}</div>
+  <div><p>{{clinic.email}}</p><p>{{clinic.website}}</p></div>
+</footer></div></section>

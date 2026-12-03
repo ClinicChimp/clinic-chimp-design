@@ -1,20 +1,20 @@
 /* Graphic style, layered on core.css. Built to Konrad's reference board (docs/visual-references.md):
-   one clean sans (Instrument Sans) with large regular-weight headlines and tight spacing, a serif italic
-   (Instrument Serif) for one accent word, deep gradient colour fields with a fine grain, the brand's mark
+   one clean sans (Instrument Sans) with large regular-weight headlines and tight spacing, emphasis by colour only
+   (never italics), deep gradient colour fields with a fine grain, the brand's mark
    enlarged and cropped as a tonal device, one vivid accent colour, rounded tinted cards without borders.
    Layout rules still hold: no line under a coloured panel, no double lines, even spacing in boxes. */
 :root{--t-body:9pt;--t-small:8.2pt;--t-lead:11pt;--t-h1:44pt;--t-cover:36pt;--t-h2:18pt;--t-h3:10pt;--t-stat:44pt;
   --radius:3.2mm;--radius-sm:2.2mm;--gap:4.4mm;--gap-sm:2.8mm}
 body{color:var(--ink-body);font-weight:400;letter-spacing:-.003em}
 .cc-title,.cc-cover-title,.cc-h2,.cc-h3,.cc-cta strong,.cc-fact__value,.cc-timeline__value,.cc-card-name,.cc-cover__statement{font-family:var(--font),sans-serif}
-.cc-title em,.cc-cover-title em,.cc-cover__statement em{font-family:var(--font-display),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.cc-title em,.cc-cover-title em,.cc-cover__statement em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit}
 .cc-safe{gap:var(--gap)}
 strong,b{font-weight:600}
 
 /* colour fields: deep gradient with grain, the mark as a cropped tonal device */
 .cc-masthead,.cc-cover__field,.cc-panel-col--cover,.cc-cta,.cc-card-front{position:relative;overflow:hidden;isolation:isolate;color:#fff;
   background:radial-gradient(130% 120% at 0% 0%,var(--brand) 0%,var(--deep) 68%)}
-.cc-masthead::after,.cc-cover__field::after,.cc-panel-col--cover::after,.cc-cta::after,.cc-card-front::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1;pointer-events:none}
+.cc-masthead::after,.cc-cover__field::after,.cc-panel-col--cover::after,.cc-cta::after,.cc-card-front::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2;pointer-events:none}
 .cc-device{display:block;position:absolute;z-index:-1;pointer-events:none;opacity:.09}
 .cc-device img{height:100%;width:auto;display:block}
 .cc-device span{font-family:var(--font);font-weight:500;line-height:.75;color:#fff;letter-spacing:-.06em;display:block}
@@ -37,7 +37,7 @@ strong,b{font-weight:600}
 .cc-masthead__text{gap:4mm}
 .cc-masthead .cc-eyebrow{color:var(--accent);order:-1}
 .cc-title{font-weight:500;font-size:var(--t-h1);line-height:.97;letter-spacing:-.04em;color:#fff;max-width:160mm}
-.cc-title em{color:var(--accent);font-size:1.06em}
+.cc-title em{color:var(--accent)}
 .cc-masthead .cc-subtitle{color:rgba(255,255,255,.78);font-size:12pt;font-weight:400;line-height:1.35;max-width:120mm}
 .cc-masthead-rule{display:none}
 .cc-lead{color:var(--ink);font-size:var(--t-lead);line-height:1.45;font-weight:400;letter-spacing:-.01em;max-width:150mm}
@@ -130,7 +130,7 @@ strong,b{font-weight:600}
 
 /* business card: front is a deep field with the mark, back is white with the mark small in colour */
 .cc-card-front{color:#fff;position:absolute;inset:0}
-.cc-card-front .cc-device{right:-12mm;top:-8mm;height:150%;opacity:.1}
+.cc-card-front .cc-device{right:-40mm;top:-14mm;height:125%;opacity:.12}
 .cc-card-front .cc-device span{font-size:90mm}
 .cc-card__front .cc-logo{display:none} .cc-card__front .cc-logo--reverse{display:block;width:auto;height:15mm;max-width:52mm;object-fit:contain}
 .cc-card__front .cc-wordmark{color:#fff;font-size:14pt;font-weight:600}
@@ -142,27 +142,28 @@ strong,b{font-weight:600}
 .cc-card-lines{font-size:6.8pt;line-height:1.55}
 .cc-card-lines b{color:var(--text);font-weight:500;width:3.6mm}
 .cc-card-mark{width:9mm;height:12mm;background:var(--brand);-webkit-mask:var(--mark) right bottom/contain no-repeat;mask:var(--mark) right bottom/contain no-repeat}
-/* letterhead: white page, a deep band along the foot carrying the contact line */
-.cc-letter-band{display:block;position:absolute;left:0;right:0;bottom:0;height:calc(var(--bleed) + 16mm);overflow:hidden;isolation:isolate;
+/* letterhead: white page, a deep band along the foot carrying the contact line on the page margins */
+.cc-letter-band{display:flex;align-items:center;position:absolute;left:0;right:0;bottom:0;height:calc(var(--bleed) + 20mm);
+  padding:0 calc(var(--bleed) + var(--margin)) var(--bleed);overflow:hidden;isolation:isolate;color:#fff;
   background:radial-gradient(130% 400% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
-.cc-letter-band::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1}
-.cc-letter-band .cc-device{right:10mm;top:-30mm;height:400%;opacity:.12}
+.cc-letter-band::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2}
+.cc-letter-band .cc-device{right:-44mm;top:-18mm;height:320%;opacity:.08}
 .cc-letter-band .cc-device span{font-size:120mm}
-.cc-letter__logo .cc-logo{width:auto;height:12mm;max-width:50mm;object-fit:contain}
-.cc-letter__foot{position:absolute;left:0;right:0;bottom:calc(-1*var(--margin) + 6mm);color:rgba(255,255,255,.85);font-weight:500}
+.cc-letter__logo .cc-logo{width:auto;height:11mm;max-width:60mm;object-fit:contain}
+.cc-letter__foot{color:rgba(255,255,255,.82)} .cc-letter__foot-brand p:first-child{color:#fff}
 .cc-letter__subject{font-size:12pt;font-weight:500;letter-spacing:-.02em}
 /* envelope: white front, a deep flap side */
 .cc-env--flap{background:none}
 .cc-env-field{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(130% 160% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
-.cc-env-field::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1}
-.cc-env-field .cc-device{right:-16mm;top:-20mm;height:170%}
+.cc-env-field::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2}
+.cc-env-field .cc-device{right:-92mm;top:-22mm;height:135%;opacity:.1}
 .cc-env-field .cc-device span{font-size:150mm}
 .cc-env__flaplogo .cc-logo--reverse{width:auto;height:13mm;max-width:50mm;object-fit:contain}
 .cc-env__flapline{color:var(--accent);opacity:1;font-weight:500;letter-spacing:-.01em;font-size:11pt}
 .cc-env__logo .cc-logo{width:auto;height:10mm;max-width:40mm;object-fit:contain}
 /* brand sheets */
 .cc-bs__dark{background:radial-gradient(130% 130% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
-.cc-bs__dark::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1}
+.cc-bs__dark::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-2}
 .cc-bs__dark .cc-device{left:-20mm;bottom:-30mm;height:140%}
 .cc-bs__dark .cc-device span{font-size:260mm}
 .cc-bs__dark .cc-logo--reverse,.cc-bs__light .cc-logo{width:auto;height:30mm;max-width:90mm;object-fit:contain}

@@ -4,10 +4,6 @@
   "style": "graphic",
   "slug": "mypod-envelope-graphic",
   "data": {
-    "returnAddress": [
-      "myPod Podiatry",
-      "Example address, Marion SA 5043"
-    ],
     "flapLine": "Fourteen clinics across South Australia and Victoria"
   }
 }

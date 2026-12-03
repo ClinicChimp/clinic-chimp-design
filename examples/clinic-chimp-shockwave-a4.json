@@ -1,0 +1,219 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "slug": "clinic-chimp-shockwave-brochure",
+  "_note": "Default Clinic Chimp sample. Clinic names, addresses and phone numbers are made-up placeholders.",
+  "data": {
+    "eyebrow": "Heel and tendon pain",
+    "title": "*Shockwave*",
+    "subtitle": "Radial shockwave therapy",
+    "cta": {
+      "text": "Ask your Podiatrist whether shockwave suits your injury."
+    },
+    "showLocations": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "lead": true,
+            "paragraphs": [
+              "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, and it works alongside your exercises, footwear and load management rather than instead of them."
+            ]
+          },
+          {
+            "type": "hero",
+            "image": "shockwave-treatment.jpg",
+            "alt": "Shockwave applicator on a heel",
+            "height": "22mm"
+          },
+          {
+            "type": "facts",
+            "items": [
+              {
+                "value": "Approx 10 minutes",
+                "note": "of treatment at each visit"
+              },
+              {
+                "value": "Once a week",
+                "note": "for the length of the course"
+              },
+              {
+                "value": "Three then review",
+                "note": "often continued to six"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "heading": "What it is",
+            "divided": true,
+            "columns": true,
+            "paragraphs": [
+              "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your Podiatrist adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
+              "When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave works by creating a small, controlled inflammatory process, and the body responds the way it responds to a fresh injury. That is the point: it starts the repair process again."
+            ]
+          },
+          {
+            "type": "chips",
+            "label": "Conditions we treat with shockwave",
+            "items": [
+              "Plantar heel pain",
+              "Achilles tendinopathy",
+              "Patellar tendinopathy",
+              "Peroneal tendinopathy",
+              "Tibialis posterior tendinopathy",
+              "Morton's neuroma"
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "split",
+            "heading": "Is it right for you?",
+            "divided": true,
+            "image": "shockwave-conditions-diagram.jpg",
+            "alt": "Leg and foot diagram",
+            "caption": "Where shockwave is most often used.",
+            "paragraphs": [
+              "Shockwave suits problems that have been there longer than two to three months. In the first few weeks of an injury, other treatments work better.",
+              "Your Podiatrist assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
+            ]
+          },
+          {
+            "type": "features",
+            "heading": "How it works",
+            "items": [
+              {
+                "icon": "microscope.png",
+                "title": "Rebuilds the tissue",
+                "text": "Prompts the cells that build tendon and fascia to lay down better organised collagen."
+              },
+              {
+                "icon": "blood-vessel.png",
+                "title": "Improves blood flow",
+                "text": "Draws new blood vessels into tissue the body had stopped supplying."
+              },
+              {
+                "icon": "alarm.png",
+                "title": "Signals for help",
+                "text": "Starts a controlled inflammatory process, so the body treats the injury as fresh."
+              },
+              {
+                "icon": "pain-off.png",
+                "title": "Turns down the pain",
+                "text": "Releases endorphins and quietens over-sensitive nerve endings."
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "heading": "What a session is like",
+            "divided": true,
+            "items": [
+              {
+                "title": "Gel on the skin",
+                "text": "It lets the energy pass into the tissue instead of stopping at the surface."
+              },
+              {
+                "title": "A large muscle body first",
+                "text": "Easing the pull of these muscles first. It feels like a broad, dull thumping."
+              },
+              {
+                "title": "Then the sore area",
+                "text": "A smaller applicator over the injury itself. Most people call it a firm drumming."
+              },
+              {
+                "title": "Tell us the number",
+                "text": "We ask for a score out of ten, aiming for about five: uncomfortable but manageable."
+              }
+            ]
+          },
+          {
+            "type": "timeline",
+            "label": "The course",
+            "items": [
+              {
+                "value": "Approx 10 minutes",
+                "note": "Each session"
+              },
+              {
+                "value": "One session a week",
+                "note": "How often"
+              },
+              {
+                "value": "Three, then review",
+                "note": "The usual course"
+              },
+              {
+                "value": "8 to 12 weeks on",
+                "note": "Full effect"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "statement",
+            "lines": [
+              "Three sessions.",
+              "A review.",
+              "Then 8 to 12 weeks",
+              "for the effect to build."
+            ]
+          },
+          {
+            "type": "prose",
+            "heading": "After each treatment",
+            "divided": true,
+            "paragraphs": [
+              "Many people feel better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal."
+            ]
+          },
+          {
+            "type": "actions",
+            "label": "For the next 48 to 72 hours",
+            "do": {
+              "items": [
+                "Keep moving, let pain guide you",
+                "Paracetamol if you need it",
+                "Carry on with your exercises"
+              ]
+            },
+            "dont": {
+              "items": [
+                "Ice on the area",
+                "Nurofen, Voltaren or ibuprofen",
+                "Running, jumping, heavy lifting"
+              ],
+              "note": "Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
+            },
+            "call": {
+              "text": "pain much worse than described, heavy bruising or swelling, or numbness in the foot. Spreading redness, heat or fever needs same-day advice."
+            }
+          },
+          {
+            "type": "callout",
+            "kind": "alert",
+            "label": "Safety",
+            "paragraphs": [
+              "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
+            ]
+          }
+        ]
+      }
+    ],
+    "cover": {
+      "statement": [
+        "Heel pain.",
+        "Tendon pain.",
+        "Stalled healing."
+      ],
+      "sub": "Radial shockwave therapy at Clinic Chimp: what it is, who it suits and what to expect."
+    }
+  }
+}

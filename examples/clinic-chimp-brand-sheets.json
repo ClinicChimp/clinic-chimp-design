@@ -1,11 +1,10 @@
 {
   "template": "brand-sheets",
   "brand": "clinic-chimp",
-  "style": "graphic",
   "slug": "clinic-chimp-brand-sheets",
   "data": {
     "title": "Brand guidelines",
     "sample": "Clear advice, written plainly, for people on their feet all day.",
-    "logoNote": "Until Clinic Chimp has a drawn mark, its initial letter set very large stands in as the tonal device on covers, cards and the letterhead band. Replace it with the mark when one is designed."
+    "logoNote": "A placeholder until the real logo is designed. The chimp face is drawn from circles on a simple grid, so it stays sharp at any size. On covers, cards, the letterhead band and envelope flaps it is enlarged and cropped off the edge as a quiet tonal shape. A clinic that uploads its own SVG logo replaces it everywhere."
   }
 }

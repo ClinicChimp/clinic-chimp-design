@@ -10,20 +10,25 @@ Documents look the same because they are all built the same way:
 4. **Content** (a JSON file per document): the words, written to [`docs/writing-guide.md`](docs/writing-guide.md).
 5. **One renderer** (`scripts/render.mjs`): builds the PDF and a preview image per page, and fails if anything runs outside the safe area, a placeholder is left behind, or an em dash is used.
 
-## Style
+## Style and defaults
 
-Every brand uses the editorial style (`system/editorial.css`, see [`docs/design-brief.md`](docs/design-brief.md)): an oversized serif title with an italic accent (write `*word*` in the title), numbered sections, hairline structure and large serif numerals. `system/core.css` holds the shared structure underneath it.
+**Clinic Chimp in the graphic style is the default for everything** (Konrad, 2026-12-03). A content file with no `brand` uses `clinic-chimp`, and a brand with no `style` uses `graphic`.
 
-## Two styles
+- **Graphic** (`system/graphic.css`): the brand-studio look from the reference board in [`docs/visual-references.md`](docs/visual-references.md). One modern sans (Instrument Sans) with big regular-weight headlines, a deep brand field with a soft gradient and film grain, and the brand's mark, a crisp vector, enlarged and cropped off the edge as a tonal device. Sections are numbered `(01)`, with rounded tint cards and large numerals. **Emphasis is colour and scale only, never italics**: `*word*` in a title sets that word in the accent colour, in the same face and weight.
+- **Editorial** (`system/editorial.css`): serif display type, hairlines and white space. Kept for comparison.
 
-Every block works in both, so the same content file can be printed either way. A brand sets its default with `"style"`, and a document can override it with its own `"style"`.
+**Typography is fixed.** A clinic changes only its colours, by choosing a swatch set (`system/swatches/`) for the brand or per document with `"swatch"`. That is the one setting the platform will offer when generating documents.
 
-- **Editorial** (`system/editorial.css`): serif display type, hairlines and white space. The Clinic Chimp website look.
-- **Graphic** (`system/graphic.css`): the brand-studio look from the reference board in [`docs/visual-references.md`](docs/visual-references.md). One modern sans (Instrument Sans) with big regular-weight headlines, Instrument Serif italic in the accent colour for one word, a deep brand field with a soft gradient and film grain, the brand's own mark enlarged and cropped as a tonal device, `(01)` section numbers, rounded tint cards and large numerals. It brings its own fonts; a clinic can set its own with `fontsByStyle.graphic` in `brand.json`.
+## The sign-up profile
 
-The graphic style uses three extra brand values: `accent` (one vivid colour, from the swatch set if not given), `mark` (a white-on-transparent PNG of the logo's symbol, used as the device; without one the brand's initial is set huge) and the derived `deep` colour (the brand colour mixed toward black).
+Every document reads the details a clinic and its users enter when signing up to Clinic Chimp. Nothing in a template is typed by hand:
 
-Styles and their fonts are listed in `system/styles.json`.
+- `clinic.*`: name, address, address2, phone, fax, email, website, abn. From `brand.json` `"clinic"`.
+- `user.*`: name, role, qualifications, email, phone, photo. From the content file's `"user"`.
+- **Logo:** the clinic uploads an SVG. A white version is made automatically when no reverse logo is given.
+- `system/placeholders.json` holds made-up defaults for every field (phone numbers from ACMA's range reserved for fiction), so a template always renders. Never print the defaults on a real document.
+
+The Clinic Chimp logo (`brands/clinic-chimp/logo.svg`, `logo-reverse.svg`, `mark.svg`) is a placeholder: a geometric chimp face drawn by `scripts/clinic-chimp-logo.py`. Its clinic locations in `brand.json` are made up too.
 
 ## Onboarding a clinic
 
@@ -57,21 +62,22 @@ A single document can try another swatch set with `"swatch": "plum"` at the top 
 | `pair` | Two columns of blocks side by side | PACT pricing beside Medicare |
 | `clinics` | Every clinic with host and phone (DL panel) | PACT DL "Fourteen clinics" |
 | `cta` | The call to action band | Every flyer |
+| `statement` | Two to four short lines set large, the last in the brand colour (`lines`) | |
 | `swatches`, `specimen` | Colour chips and type samples, for style guides | |
 
 Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
 
-Images and icons are looked up in `brands/<brand>/images/` (icons in `images/icons/`) or next to the content file.
+Images and icons are looked up next to the content file, then in `brands/<brand>/images/`, then in the shared library `images/` (icons in `icons/`).
 
 ## Templates
 
 | Template | Format | Fields |
 |---|---|---|
-| `a4` | A4 handout or brochure | `pages[]`; optional `cover: {statement[], sub}` adds a full-colour cover sheet (the last statement line takes the accent) |
+| `a4` | A4 handout or brochure | `pages[]`; optional `cover: {statement[], sub}` adds a full-colour cover sheet (the last statement line takes the accent colour) |
 | `dl-trifold` | DL tri-fold, two sides | `panels` |
-| `business-card` | 90 x 55 mm, front and back | name, role, quals, phone, email, website, line |
-| `letterhead` | A4 letter | `from{clinic, address, phone, email}`, date, `to[]`, subject, salutation, `paragraphs[]`, signoff, `signature{name, role}` |
-| `envelope` | DL envelope, front and flap | `returnAddress[]`, flapLine |
+| `business-card` | 90 x 55 mm, front and back | showPhoto; person and clinic from the profile |
+| `letterhead` | A4 letter | date, `to[]`, subject, salutation, `paragraphs[]`, signoff; clinic details and signature from the profile |
+| `envelope` | DL envelope, front and flap | flapLine; return address from the profile |
 | `brand-sheets` | A4 landscape, three sheets | title, sample, logoNote: typeface, colour (hex, RGB, CMYK) and logo |
 
 ## Make a document
@@ -89,7 +95,7 @@ Output goes to `out/`: the PDF, the HTML it was made from, and a PNG of each pag
 | Pack | Used for |
 |---|---|
 | `mypod` | myPod Podiatry patient documents, flyers, price lists and stationery. Fourteen clinics, from the PACT DL brochure (Sep 2026) |
-| `clinic-chimp` | Clinic Chimp platform material, teal swatch set. No logo file yet, so the name is set as a wordmark |
+| `clinic-chimp` | The default brand: teal swatch set, placeholder vector logo and mark, made-up locations |
 | `example-clinic` | A made-up clinic, made with `new-brand.mjs` from a test logo |
 
 Add a clinic by copying a pack folder and changing its values.

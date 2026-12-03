@@ -15,7 +15,7 @@ Never copy another brand's logo, artwork, layout or wording. Take the principles
 - **Big headlines in a regular or medium weight**, not heavy bold. Size and tight spacing make them strong: leading about 0.95 to 1.05, tracking slightly negative. Heavy weights are for the odd short word only.
 - **Extreme contrast of scale.** A headline of 40 to 90 points sits next to body or caption text of 7 to 9 points. Nothing in between competes.
 - **Short stacked statements.** "Complete care. Every setting. Every step." Three short lines with full stops, the last one in the accent colour. This is how a cover or a back panel speaks.
-- **A serif or script only as a deliberate accent.** One elegant serif face for a quote or a single word (Nova's Luthon Southard beside Satoshi, the dental page's italic "care"). Never for body text.
+- **One face, emphasis by colour.** Konrad ruled out the serif italic accent word (2026-12-03: it looks AI-made). Use the accent or brand colour, or a step in scale, in the same face.
 - Small labels in sentence case or light tracking, like "(01) Risk vs adherence" or "Typography / Color palette". Quiet, not shouty caps everywhere.
 
 ### Colour

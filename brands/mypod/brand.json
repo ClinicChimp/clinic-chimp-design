@@ -137,5 +137,12 @@
     "accent": "#6FD0F5"
   },
   "_colourNote": "Sampled from the printed myPod flyers (Sep 2026).",
-  "mark": "mark.png"
+  "clinic": {
+    "address": "Example address",
+    "address2": "Marion SA 5043",
+    "phone": "(08) 8357 4988",
+    "fax": null,
+    "email": "marion@example.com",
+    "abn": "00 000 000 000"
+  }
 }

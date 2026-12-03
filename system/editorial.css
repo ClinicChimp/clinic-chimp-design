@@ -1,5 +1,5 @@
 /* Editorial style, layered on core.css. The Clinic Chimp look: light paper, a serif display face
-   with tight tracking and an italic accent, generous white space, hairline structure, large numerals.
+   with tight tracking and an accent word in colour, generous white space, hairline structure, large numerals.
    Patient clarity first: body text never below 9pt, strong contrast, one idea per block. */
 :root{--t-body:9pt;--t-small:8.2pt;--t-lead:11pt;--t-h1:34pt;--t-cover:34pt;--t-h2:15pt;--t-h3:9.8pt;--t-stat:44pt;
   --radius:1.4mm;--radius-sm:1mm;--gap:4mm}
@@ -19,7 +19,7 @@ body{letter-spacing:-.003em}
 .cc-masthead__text{gap:3mm}
 .cc-masthead__text .cc-eyebrow{display:none}
 .cc-title,.cc-cover-title{font-family:var(--font-display),Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:.98;color:var(--ink)}
-.cc-title em,.cc-cover-title em{font-style:italic;color:var(--brand)}
+.cc-title em,.cc-cover-title em{font-style:normal;color:var(--brand)}
 .cc-subtitle{font-family:var(--font-display),Georgia,serif;font-style:italic;font-weight:400;font-size:15pt;color:var(--text);letter-spacing:-.01em;line-height:1.2}
 .cc-masthead-rule{display:none}
 .cc-lead{color:var(--ink);font-size:var(--t-lead);line-height:1.5;max-width:150mm}

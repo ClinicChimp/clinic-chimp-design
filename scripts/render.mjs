@@ -17,12 +17,12 @@ const formats = JSON.parse(fs.readFileSync(path.join(root, 'system/formats.json'
 const tpl = fs.readFileSync(path.join(root, 'templates', doc.template + '.html'), 'utf8');
 const fmtKey = doc.format || (tpl.match(/<!-- format: ([a-z0-9-]+)/) || [])[1];
 const fmt = formats[fmtKey]; if (!fmt) throw new Error('Unknown format: ' + fmtKey);
-const brandDir = path.join(root, 'brands', doc.brand);
+const brandDir = path.join(root, 'brands', doc.brand || 'clinic-chimp');
 const brand = JSON.parse(fs.readFileSync(path.join(brandDir, 'brand.json'), 'utf8'));
 
 const mime = p => ({ '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf' })[path.extname(p).toLowerCase()];
 const dataUri = p => `data:${mime(p)};base64,${fs.readFileSync(p).toString('base64')}`;
-const findImage = (v, sub) => { for (const p of [path.resolve(path.dirname(file), v), path.join(brandDir, 'images', sub, v), path.join(brandDir, 'images', v)]) if (fs.existsSync(p)) return p; throw new Error(`Image not found: ${v}`); };
+const findImage = (v, sub) => { for (const p of [path.resolve(path.dirname(file), v), path.join(brandDir, 'images', sub, v), path.join(brandDir, 'images', v), path.join(root, 'images', sub, v), path.join(root, 'images', v)]) if (fs.existsSync(p)) return p; throw new Error(`Image not found: ${v}`); };
 brand.logoUri = brand.logo ? dataUri(path.join(brandDir, brand.logo)) : null;
 brand.logoReverseUri = brand.logoReverse ? dataUri(path.join(brandDir, brand.logoReverse)) : null;
 for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i === r.clinics.length - 1; });
@@ -31,7 +31,7 @@ for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i ==
 const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
   'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count'];
-const TYPES = ['prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen'];
+const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen'];
 const prep = (o, inBlock) => {
   if (Array.isArray(o)) return o.forEach(x => prep(x, inBlock));
   if (!o || typeof o !== 'object') return;
@@ -50,8 +50,15 @@ const prep = (o, inBlock) => {
   if (inBlock) for (const k of KEYS) if (!(k in o)) o[k] = null;
 };
 const data = structuredClone(doc.data);
+// The sign-up profile: clinic.* and user.* come from the platform (brand.json "clinic", the
+// document's "user"), over the made-up defaults in system/placeholders.json.
+const placeholders = JSON.parse(fs.readFileSync(path.join(root, 'system', 'placeholders.json'), 'utf8'));
+const clinic = { ...placeholders.clinic, name: brand.name, website: brand.website || placeholders.clinic.website, ...(brand.clinic || {}) };
+const user = { ...placeholders.user, ...(doc.user || {}) };
+user.photoUri = user.photo ? dataUri(path.resolve(path.dirname(file), user.photo)) : null;
+user.initials = user.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 if (data.pages) data.pages.forEach((p, i) => { p.first = i === 0; p.last = i === data.pages.length - 1; p.number = i + 1; p.pageCount = data.pages.length; });
-// *word* in a title becomes the accent (italic serif in the editorial style).
+// *word* in a title becomes the accent: the same type in the accent colour (never italic).
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 data.titleHtml = esc(data.title || '').replace(/\*([^*]+)\*/g, '<em>$1</em>'); data.docTitle = (data.title || '').replace(/\*/g, '');
 // Number the headed sections in reading order (shown as 01, 02 in the editorial style).
@@ -82,15 +89,14 @@ const swatchInfo = (name, h) => ({ name, hex: h.toUpperCase(), rgb: 'R' + hex2rg
 brand.ramp = [['Deep', vars.deep], ['Brand deep', vars['brand-deep'] || mix(vars.brand, '#000000', .25)], ['Brand', vars.brand], ['Brand mid', vars['brand-mid'] || mix(vars.brand, '#FFFFFF', .45)], ['Tint deep', vars['tint-deep'] || mix(vars.brand, '#FFFFFF', .82)], ['Tint', vars.tint || mix(vars.brand, '#FFFFFF', .94)]].map(([n, h]) => swatchInfo(n, h));
 brand.accentInfo = swatchInfo('Accent', vars.accent);
 brand.inkInfo = swatchInfo('Ink', vars.ink || '#182D2D');
-// The brand's graphic device: its mark (brands/<b>/mark.png, white on transparent), else its initial set huge.
+// The brand's graphic device: its mark (a white-on-transparent SVG or PNG). Without one there is no device.
 brand.markUri = brand.mark ? dataUri(path.join(brandDir, brand.mark)) : null;
-brand.initial = (brand.name || '?').trim()[0];
 const WEIGHT_NAMES = { 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold', 800: 'Extrabold' };
 const grainUri = dataUri(path.join(root, 'system/grain.png'));
 
 // Style: the document's own choice, else the brand's. A style may bring its own fonts (system/styles.json), unless the brand sets fontsByStyle.<style>.
 const styles = JSON.parse(fs.readFileSync(path.join(root, 'system/styles.json'), 'utf8'));
-const styleName = doc.style || brand.style || 'editorial';
+const styleName = doc.style || brand.style || 'graphic';
 if (!styles[styleName]) throw new Error(`Unknown style "${styleName}". Use one of: ${Object.keys(styles).filter(k => k[0] !== '_').join(', ')}`);
 const styleFonts = brand.fontsByStyle?.[styleName] || styles[styleName];
 if (styleFonts.font) { brand.font = styleFonts.font; brand.displayFont = styleFonts.displayFont || null; }
@@ -98,7 +104,7 @@ brand.fontFamily = brand.font.family; brand.displayFamily = (brand.displayFont |
 brand.weightList = (brand.font.weights || [400, 700]).map(w => ({ weight: w, name: WEIGHT_NAMES[w] || String(w) }));
 const partials = {}; const bdir = path.join(root, 'templates/blocks');
 for (const f of fs.readdirSync(bdir)) partials[path.basename(f, '.html')] = fs.readFileSync(path.join(bdir, f), 'utf8');
-const body = Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand }, partials);
+const body = Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand, clinic, user }, partials);
 
 const faces = [brand.font, ...(brand.displayFont ? [brand.displayFont] : [])];
 // A font is either a @fontsource package, or the clinic's own files in brands/<brand>/fonts ({ "files": { "400": "Name-Regular.woff2", "400italic": ... } }).

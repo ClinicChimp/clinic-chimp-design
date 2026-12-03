@@ -6,7 +6,7 @@
   },
   "graphic": {
     "label": "Graphic",
-    "about": "Brand-studio look from Konrad's reference board (docs/visual-references.md): one clean sans with big regular-weight headlines, a serif italic accent, deep gradient colour fields with grain, the brand's mark as a cropped tonal device, one vivid accent colour, rounded tinted cards.",
+    "about": "Brand-studio look from Konrad's reference board (docs/visual-references.md): one clean sans with big regular-weight headlines, emphasis by colour, never italics, deep gradient colour fields with grain, the brand's mark as a cropped tonal device, one vivid accent colour, rounded tinted cards.",
     "font": {
       "package": "@fontsource/instrument-sans",
       "family": "Instrument Sans",
@@ -17,15 +17,7 @@
         600,
         700
       ]
-    },
-    "displayFont": {
-      "package": "@fontsource/instrument-serif",
-      "family": "Instrument Serif",
-      "file": "instrument-serif",
-      "weights": [
-        400
-      ],
-      "italic": true
     }
-  }
+  },
+  "_default": "graphic"
 }

@@ -1,0 +1,22 @@
+{
+  "template": "letterhead",
+  "brand": "clinic-chimp",
+  "slug": "clinic-chimp-letterhead",
+  "_note": "A made-up letter to show the letterhead; contact details come from brand.json (placeholders). Never commit a real patient letter.",
+  "data": {
+    "date": "3 December 2026",
+    "to": [
+      "Dr Sam Example",
+      "Example Medical Centre",
+      "Example Street, Adelaide SA 5000"
+    ],
+    "subject": "Shockwave therapy at Clinic Chimp",
+    "salutation": "Dear Dr Example,",
+    "paragraphs": [
+      "Thank you for the patients you have referred to us this year. We now offer radial shockwave therapy at all five of our clinics, and I wanted to let you know who it suits.",
+      "It is for tendon and heel pain that has been there longer than three months and has not settled with load management, footwear and exercise. Most people have three sessions a week apart, then a review, and the effect builds over 8 to 12 weeks.",
+      "We assess every patient first. Nerve pain, bursitis and stress fractures can look similar and need different treatment, and we will write back to you with our findings and plan."
+    ],
+    "signoff": "Kind regards,"
+  }
+}

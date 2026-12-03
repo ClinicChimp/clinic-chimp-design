@@ -78,7 +78,7 @@ if (opt('font-dir')) {
   font = { package: pkg, family: opt('font-family') || pkg.split('/')[1], file: pkg.split('/')[1], weights: [400, 500, 600, 700] };
 }
 
-const brand = { name: opt('name'), style: 'editorial', swatch: 'custom', colours, _colourSource: source, font,
+const brand = { name: opt('name'), style: 'graphic', swatch: 'custom', colours, _colourSource: source, font,
   displayFont: { package: '@fontsource/newsreader', family: 'Newsreader', file: 'newsreader', weights: [400, 500], italic: true },
   logo: 'logo' + logoExt, logoReverse: opt('logo-reverse') ? 'logo-reverse' + path.extname(opt('logo-reverse')).toLowerCase() : null,
   website: opt('website') || '', clinicCountWords: '', regionsLine: '', regions: [] };

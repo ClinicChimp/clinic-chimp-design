@@ -1,0 +1,21 @@
+{
+  "_note": "Defaults for every field a clinic or user enters when signing up to Clinic Chimp. Templates read clinic.* and user.*; the platform fills them from the profile, and these made-up values stand in until then. Phone and fax numbers are from ACMA's range reserved for fiction. Never print these on a real document.",
+  "clinic": {
+    "name": "Clinic Chimp",
+    "address": "Level 2, 100 Example Street",
+    "address2": "Adelaide SA 5000",
+    "phone": "(08) 7010 0123",
+    "fax": "(08) 7010 0124",
+    "email": "hello@clinicchimp.com",
+    "website": "www.clinicchimp.com",
+    "abn": "00 000 000 000"
+  },
+  "user": {
+    "name": "Alex Sample",
+    "role": "Podiatrist",
+    "qualifications": "B.Pod (Hons)",
+    "email": "alex@clinicchimp.com",
+    "phone": "0491 570 006",
+    "photo": null
+  }
+}

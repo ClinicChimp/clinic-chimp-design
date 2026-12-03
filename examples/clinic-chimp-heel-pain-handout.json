@@ -2,7 +2,7 @@
   "template": "a4",
   "brand": "clinic-chimp",
   "slug": "clinic-chimp-plantar-heel-pain-handout",
-  "_note": "Same content as the myPod handout, in the Clinic Chimp brand, to compare.",
+  "_note": "Default Clinic Chimp sample.",
   "data": {
     "eyebrow": "Heel pain",
     "title": "Plantar *heel pain*",

@@ -6,7 +6,8 @@ Konrad's standing brief (3 December 2026) for every website, document, PDF and m
 
 ## What that means in print
 
-- **Editorial, not template.** An oversized serif display title with one italic accent word, a quiet top bar, numbered sections, hairline structure, large serif numerals for facts and steps, generous white space. This is `system/editorial.css`, which every brand uses.
+- **No italics for emphasis (Konrad, 2026-12-03).** An italic accent word reads as AI-made. Emphasis comes from colour and scale in the same face. Clinic Chimp in the graphic style is the default; `system/editorial.css` is kept for comparison.
+- **No raster or fuzzy logo in backgrounds.** The device is the brand's mark as a crisp vector, cropped off the edge. Grain inside colour fields is wanted.
 - **Type does the work.** Newsreader for display, the brand's sans for reading. No decoration that a patient has to read around: no gradients behind text, no icons standing in for words.
 - **Light.** White page, warm paper tints, one brand colour used sparingly for accents and the call to action.
 - **Patient clarity wins.** Body text at 9 point or more, strong contrast (brand colours are checked against WCAG AA), one idea per block, safety advice always in an alert box.

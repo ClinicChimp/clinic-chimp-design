@@ -1,0 +1,12 @@
+{
+  "template": "business-card",
+  "brand": "clinic-chimp",
+  "slug": "clinic-chimp-business-card",
+  "_note": "Sample person.",
+  "data": {
+    "name": "Alex Sample",
+    "role": "Podiatrist",
+    "email": "alex@clinicchimp.com",
+    "qualifications": "B.Pod (Hons)"
+  }
+}

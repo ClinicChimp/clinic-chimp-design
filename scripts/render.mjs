@@ -103,6 +103,43 @@ const problems = await page.evaluate(() => {
       for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio')) continue; const e = el.getBoundingClientRect();
         if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || e.right > r.right + 1)) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
     }
+    // No rule may sit just under a coloured panel (Konrad, 2026-12-03: looks too busy).
+    const bg = c => c && c !== 'transparent' && !/rgba\(.*, 0\)$/.test(c);
+    const paper = getComputedStyle(s).backgroundColor;
+    const filled0 = [...s.querySelectorAll('*')].filter(el => { const c = getComputedStyle(el).backgroundColor; return bg(c) && c !== paper && c !== 'rgb(255, 255, 255)' && el.getBoundingClientRect().height > 20; });
+    const filled = filled0;
+    // Boxes must have even spacing: the same space above and below, and a label sitting closer to its text than to the box edge.
+    for (const box of s.querySelectorAll('.cc-callout, .cc-action, .cc-cta, .cc-medicare')) { const b = box.getBoundingClientRect(); const k = [...box.children].filter(c => c.getBoundingClientRect().height); if (!k.length) continue;
+      const f = k[0].getBoundingClientRect(), l = k[k.length - 1].getBoundingClientRect(); const top = f.top - b.top, bottom = b.bottom - l.bottom;
+      const name = (box.innerText || '').trim().slice(0, 30);
+      if (Math.abs(top - bottom) > 4) out.push(`page ${i + 1}: uneven space above and below the text in a box (${name}...)`);
+      if (k[1] && k[0].classList.contains('cc-eyebrow') && k[1].getBoundingClientRect().top - f.bottom > top) out.push(`page ${i + 1}: the label in a box is further from its text than from the box edge (${name}...)`); }
+    for (const el of s.querySelectorAll('*')) { const cs = getComputedStyle(el); if (filled0.includes(el) || (parseFloat(cs.borderLeftWidth) > 0 && parseFloat(cs.borderRightWidth) > 0)) continue; if (!(parseFloat(cs.borderTopWidth) > 0) || !bg(cs.borderTopColor) || cs.borderTopStyle === 'none') continue;
+      const e = el.getBoundingClientRect(); if (!e.width) continue;
+      for (const f of filled) { if (f.contains(el) || el.contains(f)) continue; const r = f.getBoundingClientRect(); const gap = e.top - r.bottom; const overlap = Math.min(e.right, r.right) - Math.max(e.left, r.left);
+        if (gap >= -1 && gap < 38 && overlap > e.width * 0.5) { out.push(`page ${i + 1}: a rule sits just under a coloured panel (${(f.innerText || '').trim().slice(0, 40)}...); leave white space instead`); break; } } }
+    // Never two rules stacked close together (a double line).
+    const rules = [];
+    for (const el of s.querySelectorAll('*')) { const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); if (!r.width || el.closest('.cc-swatch__chip')) continue;
+      const boxed = parseFloat(cs.borderLeftWidth) > 0 && parseFloat(cs.borderRightWidth) > 0;
+      if (boxed) continue;
+      if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && bg(cs.borderTopColor)) rules.push({ y: r.top, l: r.left, r: r.right, el });
+      if (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomStyle !== 'none' && bg(cs.borderBottomColor)) rules.push({ y: r.bottom, l: r.left, r: r.right, el }); }
+    let dbl = false;
+    for (const a of rules) for (const b of rules) if (!dbl && a !== b && b.y > a.y + 1 && b.y - a.y < 30 && Math.min(a.r, b.r) - Math.max(a.l, b.l) > Math.min(a.r - a.l, b.r - b.l) * 0.6) {
+      const between = document.elementsFromPoint ? [...s.querySelectorAll('p,h1,h2,h3,li,img,span')].some(t => { const q = t.getBoundingClientRect(); return q.height && q.top >= a.y - 1 && q.bottom <= b.y + 1 && q.top < b.y - 2; }) : false;
+      if (!between) { out.push(`page ${i + 1}: two rules sit ${Math.round((b.y - a.y) / 3.78)} mm apart with nothing between them (a double line); remove one`); dbl = true; } }
+    // Numbered blocks and feature lists: every item has the same number of heading lines and of text lines.
+    const lh = el => { const cs = getComputedStyle(el); let v = parseFloat(cs.lineHeight); if (isNaN(v)) v = parseFloat(cs.fontSize) * 1.4; else if (v < 4) v *= parseFloat(cs.fontSize); return v; };
+    const lines = el => el ? Math.round(el.getBoundingClientRect().height / lh(el)) : 0;
+    for (const set of s.querySelectorAll('.cc-steps, .cc-features')) { const items = [...set.querySelectorAll(':scope > li, :scope > .cc-feature')]; if (items.length < 2) continue;
+      const h = new Set(items.map(it => lines(it.querySelector('.cc-h3')))), b = new Set(items.map(it => lines(it.querySelector('p'))));
+      const name = (set.querySelector('.cc-h3')?.innerText || '').trim().slice(0, 30);
+      if (h.size > 1) out.push(`page ${i + 1}: headings in "${name}..." run to different numbers of lines (${[...h].join(', ')}); make them match`);
+      if (b.size > 1) out.push(`page ${i + 1}: text under "${name}..." runs to different numbers of lines (${[...b].join(', ')}); make every item the same length`); }
+    // Text set in columns: the columns end on the same line.
+    for (const c of s.querySelectorAll('.cc-cols-2')) { const ps = [...c.children]; const cols = {}; for (const q of ps) { const r = q.getBoundingClientRect(); const k = Math.round(r.left); cols[k] = Math.max(cols[k] || 0, r.bottom); }
+      const ends = Object.values(cols); if (ends.length > 1 && Math.max(...ends) - Math.min(...ends) > lh(ps[0]) * 0.5) out.push(`page ${i + 1}: the two columns of "${(ps[0].innerText || '').slice(0, 30)}..." end ${Math.round((Math.max(...ends) - Math.min(...ends)) / lh(ps[0]))} line(s) apart; balance them`); }
     for (const el of s.querySelectorAll('*')) if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow === 'hidden' && !el.classList.contains('cc-sheet')) out.push(`page ${i + 1}: text is cut off`);
   });
   const t = document.body.innerText;

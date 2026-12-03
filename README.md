@@ -88,6 +88,7 @@ PDFs are RGB. A CMYK conversion step can be added if a print shop insists.
 
 - Never add styles to a template or to content. If a layout needs something new, add a block to `system/core.css` and `templates/blocks/` in its own PR so every document can use it.
 - Every document is written to `docs/writing-guide.md` and gets its editing pass.
+- Every document meets the layout rules in `docs/design-brief.md` (no line under a coloured panel, no double lines, even box spacing, matching item and column lengths). The renderer checks them.
 - No patient details in this repository, ever. Photos of a patient need their consent and are kept out of the repository.
 - "myPod Podiatry" appears on clinic documents. "Clinic Chimp" is the platform.
 

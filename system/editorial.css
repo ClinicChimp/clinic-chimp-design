@@ -70,8 +70,16 @@ body{letter-spacing:-.003em}
 .cc-locations{border-top:var(--hair) solid var(--ink)}
 .cc-locations__rows{font-size:7.6pt}
 .cc-eyebrow--muted{color:var(--text)}
-.cc-callout{padding:3mm 4mm}
+.cc-callout{padding:3.6mm 4mm;gap:1.6mm}
+/* rule: boxes have even spacing. Same space above and below the content, and the gap between a box's label and its text is smaller than that */
+.cc-callout>*,.cc-action>*{margin:0}
+.cc-callout>p+p{margin-top:.4mm}
 .cc-folio{padding-top:1.6mm}
 /* folio sits in the bottom margin, outside the type area */
-.cc-folio{position:absolute;left:0;right:0;bottom:-8mm;margin:0}
+.cc-folio{position:absolute;left:0;right:0;bottom:-8mm;margin:0;border-top:0;padding-top:0}
+/* rule: never a hairline directly under a coloured panel; the block after a filled panel starts on white space */
+.cc-cta+*,.cc-medicare+*,.cc-callout+*,.cc-hero+*{border-top-color:transparent}
 .cc-topbar .cc-logo{width:auto;height:9mm;max-width:45mm;object-fit:contain}
+.cc-actions{align-items:start}
+/* rule: never two lines together; a divided block straight after the top bar or another rule drops its own */
+:is(.cc-topbar,.cc-masthead-rule,.cc-facts,.cc-block:has(>.cc-facts:last-child))+.cc-block--divided{border-top:0;padding-top:0}

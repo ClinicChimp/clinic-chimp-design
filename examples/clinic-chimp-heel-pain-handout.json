@@ -27,7 +27,7 @@
             "divided": true,
             "columns": true,
             "paragraphs": [
-              "The plantar fascia is a thick band of tissue running from your heel bone to the base of your toes. It holds up the arch every time you stand, walk or run. When it takes more load than it can recover from, the attachment at the heel becomes sore and thickened.",
+              "The plantar fascia is a thick band of tissue from your heel bone to your toes. It holds up your arch. When it takes more load than it can recover from, the heel end gets sore and thickened.",
               "The pain is often worst with the first steps out of bed or after sitting, because the tissue stiffens while you rest. It eases as you warm up, then builds again by the end of a long day on your feet."
             ]
           },
@@ -61,8 +61,14 @@
               },
               {
                 "title": "Change the load, not stop",
-                "text": "Swap some walking or running for cycling or swimming while it settles. If the basics have not helped after six to eight weeks, orthoses, taping or shockwave are the next step."
+                "text": "Swap some walking or running for cycling or swimming for a few weeks while it settles."
               }
+            ]
+          },
+          {
+            "type": "prose",
+            "paragraphs": [
+              "If these have not helped after six to eight weeks, orthoses, taping or shockwave are the next step."
             ]
           },
           {

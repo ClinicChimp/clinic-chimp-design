@@ -26,16 +26,16 @@
         "bottom": [ { "type": "callout", "kind": "info", "label": "Worth knowing", "paragraphs": ["Shockwave is not a quick fix, and not a substitute for the rest of your treatment. It gives the tissue a reason to repair; your foot orthoses, exercises and footwear are what carry it through."] } ] },
       { "eyebrow": "How it works", "heading": "Four things at once", "blocks": [
           { "type": "features", "cols": 1, "items": [
-            { "icon": "microscope.png", "title": "Rebuilds the tissue", "text": "Prompts the cells that build tendon and fascia to lay down better organised collagen, and breaks down calcium." },
+            { "icon": "microscope.png", "title": "Rebuilds the tissue", "text": "Prompts the cells that build tendon and fascia to lay down better organised collagen." },
             { "icon": "blood-vessel.png", "title": "Improves blood flow", "text": "Draws new blood vessels into tissue the body had stopped supplying." },
             { "icon": "alarm.png", "title": "Signals for help", "text": "Starts a controlled inflammatory process, so the body treats the injury as fresh." },
             { "icon": "pain-off.png", "title": "Turns down the pain", "text": "Releases endorphins and quietens over-sensitive nerve endings." } ] } ] },
       { "eyebrow": "On the day", "heading": "What a session is like", "blocks": [
           { "type": "steps", "cols": 1, "ruled": true, "items": [
             { "title": "Gel on the skin", "text": "It lets the energy pass into the tissue instead of stopping at the surface." },
-            { "title": "A large muscle body first", "text": "Easing the pull of those muscles makes the rest more effective. It feels like a broad, dull thumping." },
-            { "title": "Then the sore area", "text": "A smaller applicator over the injury itself, which most people describe as a firm drumming." },
-            { "title": "Tell us the number", "text": "We ask for a score out of ten as we go, aiming for about five: uncomfortable but manageable." } ] } ],
+            { "title": "A large muscle body first", "text": "Easing the pull of these muscles first. It feels like a broad, dull thumping." },
+            { "title": "Then the sore area", "text": "A smaller applicator over the injury itself. Most people call it a firm drumming." },
+            { "title": "Tell us the number", "text": "We ask for a score out of ten, aiming for about five: uncomfortable but manageable." } ] } ],
         "bottom": [ { "type": "timeline", "vertical": true, "label": "The course", "items": [
             { "value": "Approx 10 minutes", "note": "Each session" }, { "value": "One session a week", "note": "How often" }, { "value": "Three, then review", "note": "The usual course" }, { "value": "8 to 12 weeks on", "note": "Full effect" } ] } ] }
     ]

@@ -6,7 +6,7 @@
 html,body{margin:0;padding:0}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
 :root{
-  --t-micro:6.6pt; --t-eyebrow:6.8pt; --t-small:8.3pt; --t-body:9.4pt; --t-lead:10.6pt;
+  --t-meta:5.8pt; --t-micro:6.6pt; --t-eyebrow:6.8pt; --t-small:8.3pt; --t-body:9.4pt; --t-lead:10.6pt;
   --t-h3:9.6pt; --t-h2:13pt; --t-subtitle:12.4pt; --t-h1:22pt; --t-cover:30pt; --t-stat:34pt;
   --gap:4.2mm; --gap-sm:2.5mm; --gap-lg:6.5mm;
   --radius:2.2mm; --radius-sm:1.2mm; --hair:0.6pt;
@@ -35,7 +35,9 @@ body{font-family:var(--font),"Segoe UI",sans-serif;font-size:var(--t-body);line-
 .cc-lead{font-size:var(--t-lead);line-height:1.55;color:var(--text)}
 .cc-h2{font-size:var(--t-h2);font-weight:700;line-height:1.2;color:var(--ink)}
 .cc-h3{font-size:var(--t-h3);font-weight:700;line-height:1.3;color:var(--ink)}
-.cc-small{font-size:var(--t-small)} .cc-caption{font-size:var(--t-micro);color:var(--text);line-height:1.4}
+.cc-small{font-size:var(--t-small)}
+/* meta: the smallest type style, a sub-subheading for codes, sizes and reference details (hex values, item codes, dates) */
+.cc-meta{font-size:var(--t-meta);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text);line-height:1.3;font-variant-numeric:tabular-nums} .cc-caption{font-size:var(--t-micro);color:var(--text);line-height:1.4}
 .cc-muted{color:var(--text)}
 p+p{margin-top:2mm}
 strong,b{font-weight:600;color:var(--ink)}
@@ -193,5 +195,6 @@ strong,b{font-weight:600;color:var(--ink)}
 /* style guide parts */
 .cc-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
 .cc-swatch__chip{height:16mm;border-radius:var(--radius-sm);border:var(--hair) solid rgba(0,0,0,.08);margin-bottom:1.6mm}
-.cc-swatch .cc-caption{margin-top:.4mm}
+.cc-swatch .cc-meta{margin-top:1mm}
+.cc-swatch .cc-caption{margin-top:1.8mm}
 .cc-specimen{display:flex;flex-direction:column;gap:1.4mm}

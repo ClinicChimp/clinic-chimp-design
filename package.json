@@ -5,7 +5,8 @@
   "description": "Design system, brand packs and print templates for Clinic Chimp documents",
   "scripts": {
     "render": "node scripts/render.mjs",
-    "samples": "for f in examples/*.json; do node scripts/render.mjs \"$f\" --crop --out samples-out || exit 1; done"
+    "samples": "for f in examples/*.json; do node scripts/render.mjs \"$f\" --crop --out samples-out || exit 1; done",
+    "test": "for f in tests/profiles/*.json examples/*.json; do node scripts/render.mjs \"$f\" --out /tmp/cc-test-out > /dev/null || { echo \"FAILED: $f\"; exit 1; }; done; echo all documents pass"
   },
   "dependencies": {
     "@fontsource/geist": "^5.2.8",

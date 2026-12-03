@@ -171,9 +171,10 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-cta strong{color:#fff;font-size:10.2pt;font-weight:700;display:block;line-height:1.35}
 .cc-cta span{font-size:var(--t-small);opacity:.9;display:block;margin-top:1.2mm}
 .cc-locations{border-top:1pt solid var(--brand);padding-top:2.6mm;display:grid;grid-template-columns:1fr auto;gap:4mm;align-items:end}
-.cc-locations__rows{display:grid;grid-template-columns:auto 1fr;gap:1.6mm 6mm;font-size:var(--t-small);color:var(--text)}
-.cc-locations__rows .cc-eyebrow{padding-top:.4mm}
-.cc-locations__rows>.cc-eyebrow--muted{grid-column:1/-1}
+.cc-locations__rows{display:grid;grid-template-columns:max-content 1fr;gap:1.4mm 6mm;align-items:baseline;font-size:var(--t-small);line-height:1.4;color:var(--text)}
+.cc-locations__count,.cc-locations__note{grid-column:1/-1} .cc-locations__count{font-weight:600;color:var(--ink)}
+.cc-locations__region{font-weight:600;color:var(--brand)}
+.cc-locations__towns span+span::before{content:" · "}
 .cc-badge{display:inline-block;border-radius:99px;padding:1.4mm 4.2mm;color:#fff;font-weight:700;font-size:6.6pt;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
 .cc-badge--private{background:var(--badge-private)} .cc-badge--concession{background:var(--badge-concession)}
 .cc-clinic-list{display:flex;flex-direction:column;gap:1.6mm}
@@ -184,7 +185,7 @@ strong,b{font-weight:600;color:var(--ink)}
 
 /* business card */
 .cc-card-name{font-size:12pt;font-weight:700;color:var(--ink);line-height:1.15}
-.cc-card-lines{font-size:7.2pt;line-height:1.6;color:var(--ink-body)} .cc-card-lines b{color:var(--brand);font-weight:700;display:inline-block;width:4.2mm}
+.cc-card-lines{font-size:6.8pt;line-height:1.5;color:var(--ink-body)} .cc-card-lines b{color:var(--brand);font-weight:700;display:inline-block;width:4.2mm}
 /* narrow DL panels */
 .cc-panel-col .cc-fact{padding:2.4mm 1.4mm} .cc-panel-col .cc-fact__value{font-size:8.4pt}
 .cc-panel-col .cc-lead{font-size:9.8pt}
@@ -223,8 +224,6 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-letter__body{max-width:150mm;font-size:var(--t-body);line-height:1.6}
 .cc-letter__body p+p{margin-top:3.2mm}
 .cc-letter__sig{margin-top:12mm} .cc-letter__sig p+p{margin-top:0} .cc-letter__signame{font-weight:600;color:var(--ink)}
-.cc-letter__foot{flex:1;display:flex;justify-content:space-between;gap:5mm;font-size:7pt;line-height:1.5}
-.cc-letter__foot p+p{margin-top:0} .cc-letter__foot-brand p:first-child{font-weight:600}
 /* ---------- DL envelope ---------- */
 .cc-env__front{justify-content:flex-end}
 .cc-env__return{display:flex;align-items:flex-end;gap:5mm}
@@ -278,7 +277,16 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-card__who{display:flex;align-items:center;gap:3mm}
 .cc-card-photo{width:12mm;height:12mm;border-radius:50%;overflow:hidden;flex:none;background:var(--tint-deep);display:grid;place-items:center}
 .cc-card-photo img{width:100%;height:100%;object-fit:cover} .cc-card-photo span{font-size:9pt;font-weight:600;color:var(--brand);letter-spacing:-.02em}
-.cc-letter__foot b{font-weight:600;display:inline-block;width:3mm}
 /* statement: a few short lines set large, the last in the brand colour */
 .cc-statement{margin:1mm 0 3mm;font-size:24pt;line-height:1.02;letter-spacing:-.04em;font-weight:500;color:var(--ink);display:flex;flex-direction:column}
 .cc-statement span:last-child{color:var(--brand)}
+
+/* contact details from the profile: every line optional, each group keeps its column */
+.cc-kv{display:flex;gap:1.4mm} .cc-kv b{flex:none;width:3mm;font-weight:600}
+.cc-contact{display:grid;grid-template-columns:42mm 46mm auto;column-gap:6mm;font-size:7.2pt;line-height:1.5;color:var(--text);align-items:start}
+.cc-contact p+p{margin-top:0}
+.cc-contact__name{font-weight:600;color:var(--ink)}
+.cc-contact__group:nth-child(1){grid-column:1} .cc-contact__group:not(:first-child):not(.cc-contact__lines){grid-column:2} .cc-contact__lines{grid-column:3;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);column-gap:6mm;justify-content:start}
+.cc-letter__foot{flex:1;display:block} .cc-letter__foot .cc-contact{font-size:7pt;color:inherit}
+.cc-safe .cc-kv+.cc-kv,.cc-kv+.cc-kv{margin-top:0} .cc-letter__foot .cc-kv b{color:#fff;opacity:.55}
+.cc-card-lines p+p,.cc-card-address p+p{margin-top:0} .cc-card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm} .cc-card__foot{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:end} .cc-card-address{font-size:var(--t-micro);line-height:1.5;color:var(--text)} .cc-card-clinic{font-weight:600;color:var(--ink)}

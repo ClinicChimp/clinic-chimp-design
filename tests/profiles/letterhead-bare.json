@@ -1,0 +1,35 @@
+{
+  "template": "letterhead",
+  "slug": "test-letterhead-bare",
+  "_note": "Test: a profile with details missing. Must render cleanly; not a sample.",
+  "clinic": {
+    "address": null,
+    "address2": null,
+    "phone": null,
+    "fax": null,
+    "email": null,
+    "website": null,
+    "abn": null,
+    "tagline": null
+  },
+  "user": {
+    "name": "Alex Sample",
+    "role": null,
+    "qualifications": null,
+    "phone": null,
+    "email": null
+  },
+  "data": {
+    "date": "3 December 2026",
+    "to": [
+      "Dr Sam Example",
+      "Example Medical Centre"
+    ],
+    "subject": "A test letter",
+    "salutation": "Dear Dr Example,",
+    "paragraphs": [
+      "This letter checks how the letterhead looks when the clinic has left details out."
+    ],
+    "signoff": "Kind regards,"
+  }
+}

@@ -14,43 +14,12 @@
   "logo": "logo.svg",
   "logoReverse": "logo-reverse.svg",
   "website": "www.clinicchimp.com",
-  "clinicCountWords": "Five",
-  "regionsLine": "South Australia and Victoria",
-  "regions": [
-    {
-      "name": "South Australia",
-      "clinics": [
-        {
-          "name": "Adelaide",
-          "phone": "(08) 7010 0123"
-        },
-        {
-          "name": "Norwood",
-          "phone": "(08) 7010 0145"
-        },
-        {
-          "name": "Glenelg",
-          "phone": "(08) 7010 0167"
-        }
-      ]
-    },
-    {
-      "name": "Victoria",
-      "clinics": [
-        {
-          "name": "Melbourne",
-          "phone": "(03) 7010 0123"
-        },
-        {
-          "name": "Richmond",
-          "phone": "(03) 7010 0145"
-        }
-      ]
-    }
-  ],
+  "clinicCountWords": "",
+  "regionsLine": "",
+  "regions": [],
   "style": "graphic",
   "swatch": "clinic-chimp-teal",
   "colours": {},
   "mark": "mark.svg",
-  "_placeholderNote": "Clinic contact details come from system/placeholders.json until the platform fills them from the clinic's profile. The locations below are made up (phone numbers from ACMA's fiction range)."
+  "_placeholderNote": "Clinic contact details come from system/placeholders.json until the platform fills them from the clinic's profile."
 }

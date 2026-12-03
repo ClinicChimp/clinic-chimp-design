@@ -1,0 +1,96 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "slug": "test-handout-bare",
+  "_note": "Test: handout for a clinic with no contact details.",
+  "data": {
+    "eyebrow": "Heel pain",
+    "title": "Plantar *heel pain*",
+    "subtitle": "Why your heel hurts first thing, and what settles it",
+    "cta": {
+      "text": "Ask your Podiatrist which parts of this plan suit you."
+    },
+    "showLocations": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "lead": true,
+            "paragraphs": [
+              "Plantar heel pain usually settles, but it settles slowly: most people improve over three to six months. The plan below is what shortens that."
+            ]
+          },
+          {
+            "type": "prose",
+            "heading": "What is happening",
+            "divided": true,
+            "columns": true,
+            "paragraphs": [
+              "The plantar fascia is a thick band of tissue from your heel bone to your toes. It holds up your arch. When it takes more load than it can recover from, the heel end gets sore and thickened.",
+              "The pain is often worst with the first steps out of bed or after sitting, because the tissue stiffens while you rest. It eases as you warm up, then builds again by the end of a long day on your feet."
+            ]
+          },
+          {
+            "type": "chips",
+            "label": "Things that add to the load",
+            "items": [
+              "Long hours standing",
+              "A jump in walking or running",
+              "Tight calves",
+              "Worn-out shoes",
+              "Hard floors"
+            ]
+          },
+          {
+            "type": "steps",
+            "heading": "What helps",
+            "divided": true,
+            "items": [
+              {
+                "title": "Supportive shoes, all day",
+                "text": "Including around the house. Going barefoot on hard floors is often what keeps it sore."
+              },
+              {
+                "title": "Calf and arch stretches",
+                "text": "Before your first steps in the morning and after long sits, so the tissue is not stretched cold."
+              },
+              {
+                "title": "Strengthening, as shown",
+                "text": "Slow heel raises build the tissue's capacity. Your Podiatrist sets the dose and when to progress it."
+              },
+              {
+                "title": "Change the load, not stop",
+                "text": "Swap some walking or running for cycling or swimming for a few weeks while it settles."
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "paragraphs": [
+              "If these have not helped after six to eight weeks, orthoses, taping or shockwave are the next step."
+            ]
+          },
+          {
+            "type": "callout",
+            "kind": "alert",
+            "label": "See us sooner if",
+            "paragraphs": [
+              "the pain started with a sudden injury, wakes you at night, comes with swelling, numbness or tingling, or you feel unwell."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "clinic": {
+    "address": null,
+    "address2": null,
+    "phone": null,
+    "fax": null,
+    "email": null,
+    "website": null,
+    "abn": null,
+    "tagline": null
+  }
+}

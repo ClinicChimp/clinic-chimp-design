@@ -19,7 +19,7 @@ These are checked by `scripts/render.mjs` on every render, and a render that bre
 
 1. **Never a line under a coloured panel.** White space separates a filled box (call to action, callout, price box) from what follows. The page folio has no rule.
 2. **Never two lines together.** A divided section straight after the top bar or a ruled block drops its own rule.
-3. **Even spacing inside boxes.** The same space above and below the content, and a box's label sits closer to its text than to the box edge. Boxes in a row hug their content rather than stretching with empty space at the bottom.
+3. **Even spacing inside boxes.** The same space above and below the content, and a box's label sits closer to its text than to the box edge. Boxes side by side in a row are always the same height (Konrad, 2026-12-03); the content sits at the top and any extra space falls at the bottom of the shorter boxes.
 4. **Numbered and listed items match.** In a set of steps or features, every heading runs to the same number of lines, and every item's text does too. Rewrite the words to fit; never pad or shrink.
 5. **Columns end together.** Text set in two columns ends on the same line in each column.
 6. **A small meta style for reference details.** Codes, hex values, item numbers and similar details sit in `cc-meta` (small tracked capitals), below the item's heading and clearly separated from any description.

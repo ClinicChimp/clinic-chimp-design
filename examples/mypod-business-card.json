@@ -2,14 +2,12 @@
   "template": "business-card",
   "brand": "mypod",
   "slug": "mypod-business-card",
-  "data": {
-    "clinicLine": "Fourteen clinics across South Australia and Victoria"
-  },
+  "data": {},
   "user": {
     "name": "Alex Sample",
     "role": "Podiatrist",
     "qualifications": "B.Pod (Hons)",
-    "phone": "(08) 8357 4988",
+    "phone": null,
     "email": "alex@example.com"
   }
 }

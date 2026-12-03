@@ -1,7 +1,7 @@
-<!-- format: dl-envelope | DL envelope, front and flap side. The return address comes from the profile (clinic.*). Fields: flapLine (a short line printed on the flap) -->
+<!-- format: dl-envelope | DL envelope, front and flap side. The return address comes from the profile (clinic.*). The flap carries the clinic's slogan (clinic.tagline) when it has one. No fields. -->
 <section class="cc-sheet cc-env cc-env--front"><div class="cc-safe cc-env__front">
-  <div class="cc-env__return"><div class="cc-env__logo">{{> logo}}</div><div class="cc-env__address"><p>{{clinic.address}}</p><p>{{clinic.address2}}</p></div></div>
+  <div class="cc-env__return"><div class="cc-env__logo">{{> logo}}</div>{{#clinic.addressLines.length}}<div class="cc-env__address">{{#clinic.addressLines}}<p>{{.}}</p>{{/clinic.addressLines}}</div>{{/clinic.addressLines.length}}</div>
 </div></section>
 <section class="cc-sheet cc-env cc-env--flap"><div class="cc-env-field">{{> device}}</div><div class="cc-safe cc-env__flap">
-  <div class="cc-env__flaplogo">{{> logos}}</div>{{#flapLine}}<p class="cc-env__flapline">{{flapLine}}</p>{{/flapLine}}
+  <div class="cc-env__flaplogo">{{> logos}}</div>{{#clinic.tagline}}<p class="cc-env__flapline">{{clinic.tagline}}</p>{{/clinic.tagline}}
 </div></section>

@@ -53,10 +53,25 @@ const data = structuredClone(doc.data);
 // The sign-up profile: clinic.* and user.* come from the platform (brand.json "clinic", the
 // document's "user"), over the made-up defaults in system/placeholders.json.
 const placeholders = JSON.parse(fs.readFileSync(path.join(root, 'system', 'placeholders.json'), 'utf8'));
-const clinic = { ...placeholders.clinic, name: brand.name, website: brand.website || placeholders.clinic.website, ...(brand.clinic || {}) };
+const clinic0 = { ...placeholders.clinic, name: brand.name, website: brand.website || placeholders.clinic.website, ...(brand.clinic || {}) };
+const clinic = { ...clinic0, ...(doc.clinic || {}) };
 const user = { ...placeholders.user, ...(doc.user || {}) };
+// Any profile field may be missing. Build the lines each template prints from what is present only,
+// so nothing leaves a stray label, separator or gap.
+const has = v => v !== null && v !== undefined && String(v).trim() !== '';
+for (const o of [clinic, user]) for (const k of Object.keys(o)) if (typeof o[k] === 'string') o[k] = o[k].trim();
+clinic.addressLines = [clinic.address, clinic.address2].filter(has);
+clinic.addressOneLine = clinic.addressLines.join(', ') || null;
+clinic.abnLine = has(clinic.abn) ? `ABN ${clinic.abn}` : null;
+const kv = pairs => pairs.filter(([, v]) => has(v)).map(([k, v]) => ({ k, v }));
+clinic.contactLines = kv([['T', clinic.phone], ['F', clinic.fax], ['E', clinic.email], ['W', clinic.website]]);
+clinic.hasContact = clinic.contactLines.length > 0;
+user.cardLines = kv([['M', user.phone], ['T', clinic.phone], ['F', clinic.fax], ['E', user.email || clinic.email], ['W', clinic.website]]);
+user.roleLine = [user.role, user.qualifications].filter(has).join(', ') || null;
+// The line under a call to action: the website, else the phone number, else nothing.
+clinic.reachLine = has(clinic.website) ? clinic.website : has(clinic.phone) ? clinic.phone : null;
 user.photoUri = user.photo ? dataUri(path.resolve(path.dirname(file), user.photo)) : null;
-user.initials = user.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+user.initials = (user.name || '').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 if (data.pages) data.pages.forEach((p, i) => { p.first = i === 0; p.last = i === data.pages.length - 1; p.number = i + 1; p.pageCount = data.pages.length; });
 // *word* in a title becomes the accent: the same type in the accent colour (never italic).
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -145,7 +160,14 @@ const problems = await page.evaluate(() => {
     const filled0 = [...s.querySelectorAll('*')].filter(el => { const c = getComputedStyle(el).backgroundColor; return bg(c) && c !== paper && c !== 'rgb(255, 255, 255)' && el.getBoundingClientRect().height > 20; });
     const filled = filled0;
     // Boxes must have even spacing: the same space above and below, and a label sitting closer to its text than to the box edge.
-    for (const box of s.querySelectorAll('.cc-callout, .cc-action, .cc-cta, .cc-medicare')) { const b = box.getBoundingClientRect(); const k = [...box.children].filter(c => c.getBoundingClientRect().height); if (!k.length) continue;
+    // Boxes side by side in a row are the same height (Konrad, 2026-12-03).
+    for (const row of s.querySelectorAll('.cc-actions, .cc-facts, .cc-features')) { const tops = {};
+      for (const c of row.children) { const r = c.getBoundingClientRect(); if (!r.height) continue; const k = Math.round(r.top / 4); (tops[k] ||= []).push(r.height); }
+      for (const hs of Object.values(tops)) if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 1.5) { out.push(`page ${i + 1}: boxes side by side are different heights (${(row.innerText || '').trim().slice(0, 30)}...)`); break; } }
+    // In a row, only the tallest box sets the spacing; the others share its height.
+    const contentH = b => { const k = [...b.children].filter(c => c.getBoundingClientRect().height); return k.length ? k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top : 0; };
+    const shorterInRow = b => { const row = b.parentElement; if (!row || !row.matches('.cc-actions')) return false; return [...row.children].some(o => o !== b && contentH(o) > contentH(b) + 1); };
+    for (const box of s.querySelectorAll('.cc-callout, .cc-action, .cc-cta, .cc-medicare')) { if (shorterInRow(box)) continue; const b = box.getBoundingClientRect(); const k = [...box.children].filter(c => c.getBoundingClientRect().height); if (!k.length) continue;
       const f = k[0].getBoundingClientRect(), l = k[k.length - 1].getBoundingClientRect(); const top = f.top - b.top, bottom = b.bottom - l.bottom;
       const name = (box.innerText || '').trim().slice(0, 30);
       if (Math.abs(top - bottom) > 4) out.push(`page ${i + 1}: uneven space above and below the text in a box (${name}...)`);
@@ -186,6 +208,11 @@ const problems = await page.evaluate(() => {
   if (/—|–/.test(t)) out.push('em or en dash found (house style uses a hyphen)');
   if (/\bpodiatrist|\bpodiatry/.test(t.replace(/myPod/g, ''))) out.push('"Podiatrist" or "Podiatry" not capitalised');
   if (/!/.test(t)) out.push('exclamation mark found (not used in house style)');
+  // Missing profile details must leave nothing behind: no empty labelled line, no stray separator, no "undefined".
+  if (/\b(undefined|null|NaN)\b/.test(t)) out.push('a missing detail printed as "undefined" or "null"');
+  for (const kv of document.querySelectorAll('.cc-kv')) if (!(kv.querySelector('span')?.innerText || '').trim()) out.push(`a labelled line with no value ("${kv.innerText.trim()}")`);
+  for (const line of t.split('\n').map(l => l.trim()).filter(Boolean)) if (/^[·,|/]|[·|/]$|· ·|, ,|^ABN$/.test(line)) out.push(`a stray separator or label: "${line.slice(0, 40)}"`);
+  for (const el of document.querySelectorAll('p, span, li, div')) if (!el.children.length && el.getBoundingClientRect().height && !el.innerText.trim() && !el.closest('.cc-device, .cc-card-mark, .cc-card-photo, .cc-swatch, .cc-bs__band') && getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(el).backgroundImage === 'none' && getComputedStyle(el).position !== 'absolute' && getComputedStyle(el).borderTopWidth === '0px' && !el.matches('.cc-timeline *, .cc-crop, [class*="dot"], [class*="rule"], [class*="stripe"], [class*="band"]')) { out.push(`an empty line takes up space (${el.className || el.tagName})`); break; }
   return [...new Set(out)].slice(0, 20);
 });
 await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true });

@@ -169,3 +169,6 @@ strong,b{font-weight:600}
 .cc-bs__band:first-child{background:var(--deep)}
 .cc-card-mark--none{background:none;-webkit-mask:none;mask:none;width:auto;height:auto}
 .cc-card-mark--none .cc-wordmark{font-size:8pt;font-weight:600;color:var(--brand)}
+/* no small grey captions under figures (Konrad, 2026-12-03); the caption text stays in the image's alt text */
+.cc-figure figcaption{display:none}
+.cc-block>.cc-h2+ol.cc-steps{padding-top:2.5mm}

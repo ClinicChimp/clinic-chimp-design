@@ -44,7 +44,7 @@ A single document can try another swatch set with `"swatch": "plum"` at the top 
 
 ## Blocks
 
-Any block may take `heading`, `kicker` (a short line under the heading) and `wide` (heading above a full-width body). Facts take `value`, `unit` and `note`. Hero and split images take `tone`: `brand` (duotone, full bleed) or `paper` (a diagram on the tint). A document takes `compact: true` for a one-page handout. See docs/design-brief.md, "The page system".
+Any block may take `heading` (one line) and `kicker` (a short line under it, on every section or none). A hero or split with `slot` instead of an image reserves room for a later picture (shown with `--proof`). Content writes `{profession}`, `{professions}` and `{discipline}`, never a profession by name. Facts take `value`, `unit` and `note`. Hero and split images take `tone`: `brand` (duotone, full bleed) or `paper` (a diagram on the tint). A document takes `compact: true` for a one-page handout. See docs/design-brief.md, "The page system".
 
 
 | Block | Use | From the flyers |

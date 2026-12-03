@@ -11,7 +11,7 @@ let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromiu
 
 const args = process.argv.slice(2); const file = args.find(a => !a.startsWith('--') && a.endsWith('.json'));
 if (!file) { console.error('usage: render.mjs <content.json> [--crop] [--out dir]'); process.exit(2); }
-const crop = args.includes('--crop'); const outDir = args.includes('--out') ? args[args.indexOf('--out') + 1] : path.join(root, 'out');
+const crop = args.includes('--crop'); const proof = args.includes('--proof'); const outDir = args.includes('--out') ? args[args.indexOf('--out') + 1] : path.join(root, 'out');
 const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
 const formats = JSON.parse(fs.readFileSync(path.join(root, 'system/formats.json'), 'utf8'));
 const tpl = fs.readFileSync(path.join(root, 'templates', doc.template + '.html'), 'utf8');
@@ -30,7 +30,7 @@ for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i ==
 // Keys a block partial may read. Missing ones are set to null so Mustache never borrows a value from the page or document.
 const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
-  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide'];
+  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot'];
 const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen'];
 const prep = (o, inBlock) => {
   if (Array.isArray(o)) return o.forEach(x => prep(x, inBlock));
@@ -56,6 +56,14 @@ const placeholders = JSON.parse(fs.readFileSync(path.join(root, 'system', 'place
 const clinic0 = { ...placeholders.clinic, name: brand.name, website: brand.website || placeholders.clinic.website, ...(brand.clinic || {}) };
 const clinic = { ...clinic0, ...(doc.clinic || {}) };
 const user = { ...placeholders.user, ...(doc.user || {}) };
+// The clinic's profession: content writes {profession}, {professions} and {discipline}, never a named one,
+// because a physiotherapy or chiropractic clinic uses the same documents.
+clinic.professionPlural ||= clinic.profession ? clinic.profession + 's' : '';
+const tokens = { profession: clinic.profession, professions: clinic.professionPlural, discipline: clinic.discipline };
+const fillTokens = o => { if (Array.isArray(o)) return o.forEach((x, i) => typeof x === 'string' ? (o[i] = fill(x)) : fillTokens(x)); if (o && typeof o === 'object') for (const k of Object.keys(o)) typeof o[k] === 'string' ? (o[k] = fill(o[k])) : fillTokens(o[k]); };
+const fill = s => s.replace(/\{(profession|professions|discipline)\}/g, (m, k) => { if (!tokens[k]) throw new Error(`The profile has no ${k} for ${m}`); return tokens[k]; });
+fillTokens(data);
+if (!(brand.clinic && brand.clinic.profession) && /Podiatr|Physiotherap|Chiropract/.test(JSON.stringify(doc.data))) throw new Error('This content names a profession. Write {profession}, {professions} or {discipline} so any clinic can use it.');
 // Any profile field may be missing. Build the lines each template prints from what is present only,
 // so nothing leaves a stray label, separator or gap.
 const has = v => v !== null && v !== undefined && String(v).trim() !== '';
@@ -136,7 +144,7 @@ ${fonts}
 ${fs.readFileSync(path.join(root, 'system/core.css'), 'utf8')}
 ${fs.readFileSync(path.join(root, 'system', styleName + '.css'), 'utf8')}
 ${brandCss}
-</style></head><body>${body}</body></html>`;
+</style></head><body class="cc-style-${styleName}${proof ? ' cc-proof' : ''}">${body}</body></html>`;
 
 fs.mkdirSync(outDir, { recursive: true });
 const base = path.join(outDir, doc.slug);
@@ -184,7 +192,7 @@ const problems = await page.evaluate(() => {
       if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && bg(cs.borderTopColor)) rules.push({ y: r.top, l: r.left, r: r.right, el });
       if (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomStyle !== 'none' && bg(cs.borderBottomColor)) rules.push({ y: r.bottom, l: r.left, r: r.right, el }); }
     let dbl = false;
-    for (const a of rules) for (const b of rules) if (!dbl && a !== b && b.y > a.y + 1 && b.y - a.y < 30 && Math.min(a.r, b.r) - Math.max(a.l, b.l) > Math.min(a.r - a.l, b.r - b.l) * 0.6) {
+    for (const a of rules) for (const b of rules) if (!dbl && a !== b && b.y > a.y + 1 && b.y - a.y < (document.body.classList.contains('cc-style-graphic') ? 80 : 30) && Math.min(a.r, b.r) - Math.max(a.l, b.l) > Math.min(a.r - a.l, b.r - b.l) * 0.6) {
       const between = document.elementsFromPoint ? [...s.querySelectorAll('p,h1,h2,h3,li,img,span')].some(t => { const q = t.getBoundingClientRect(); return q.height && q.top >= a.y - 1 && q.bottom <= b.y + 1 && q.top < b.y - 2; }) : false;
       if (!between) { out.push(`page ${i + 1}: two rules sit ${Math.round((b.y - a.y) / 3.78)} mm apart with nothing between them (a double line); remove one`); dbl = true; } }
     // Numbered blocks and feature lists: every item has the same number of heading lines and of text lines.
@@ -198,6 +206,9 @@ const problems = await page.evaluate(() => {
     for (const set of s.querySelectorAll('.cc-facts')) { const items = [...set.querySelectorAll('.cc-fact')]; if (items.length < 2) continue;
       const v = new Set(items.map(it => lines(it.querySelector('.cc-fact__value')))), n = new Set(items.map(it => lines(it.querySelector('.cc-fact__note'))));
       if (v.size > 1 || n.size > 1) out.push(`page ${i + 1}: the facts row "${(items[0].innerText || '').trim().slice(0, 25)}..." has values or notes of different lengths; make them match`); }
+    // Graphic style: lines only between sections. No rule inside a section's body (Konrad, 2026-12-03: too many lines reads as AI-made).
+    if (document.body.classList.contains('cc-style-graphic')) for (const el of s.querySelectorAll('.cc-block__body *')) { const cs = getComputedStyle(el); if (parseFloat(cs.borderLeftWidth) > 0 && parseFloat(cs.borderRightWidth) > 0) continue;
+      if ((parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && bg(cs.borderTopColor)) || (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomStyle !== 'none' && bg(cs.borderBottomColor))) { out.push(`page ${i + 1}: a rule inside a section (${(el.innerText || '').trim().slice(0, 30)}...); use space, not lines`); break; } }
     // Text set in columns: the columns end on the same line.
     for (const c of s.querySelectorAll('.cc-cols-2')) { const ps = [...c.children]; const cols = {}; for (const q of ps) { const r = q.getBoundingClientRect(); const k = Math.round(r.left); cols[k] = Math.max(cols[k] || 0, r.bottom); }
       const ends = Object.values(cols); if (ends.length > 1 && Math.max(...ends) - Math.min(...ends) > lh(ps[0]) * 0.5) out.push(`page ${i + 1}: the two columns of "${(ps[0].innerText || '').slice(0, 30)}..." end ${Math.round((Math.max(...ends) - Math.min(...ends)) / lh(ps[0]))} line(s) apart; balance them`); }
@@ -205,6 +216,13 @@ const problems = await page.evaluate(() => {
   });
   const t = document.body.innerText;
   if (/\[\[|\{\{|lorem ipsum|\bTODO\b|\bTBC\b/i.test(t)) out.push('placeholder text left in the document');
+  // Section headings: every hanging heading sits on one line, and either every section has a subheading line or none does (Konrad, 2026-12-03).
+  const heads = [...document.querySelectorAll('.cc-block--headed:not(.cc-block--wide) > .cc-block__head .cc-h2')].filter(h => getComputedStyle(h.closest('.cc-block')).display === 'grid');
+  for (const h of heads) { const n = Math.round(h.getBoundingClientRect().height / (parseFloat(getComputedStyle(h).lineHeight) || parseFloat(getComputedStyle(h).fontSize) * 1.1)); if (n > 1) out.push(`heading "${h.innerText.trim()}" runs to ${n} lines; section headings stay on one line (shorten it)`); }
+  const kick = [...document.querySelectorAll('.cc-block--headed > .cc-block__head')].filter(hd => !hd.closest('.cc-panel-col')).map(hd => !!hd.querySelector('.cc-block__kicker'));
+  const lay = [...document.querySelectorAll('.cc-block--headed')].filter(b => !b.closest('.cc-panel-col, .cc-pair')).map(b => getComputedStyle(b).display);
+  if (new Set(lay).size > 1) out.push('some section headings hang in the left column and others sit above their text; place every heading the same way (drop "wide")');
+  if (new Set(kick).size > 1) out.push(`${kick.filter(Boolean).length} of ${kick.length} sections have a subheading line; give every section one, or none`);
   if (/—|–/.test(t)) out.push('em or en dash found (house style uses a hyphen)');
   if (/\bpodiatrist|\bpodiatry/.test(t.replace(/myPod/g, ''))) out.push('"Podiatrist" or "Podiatry" not capitalised');
   if (/!/.test(t)) out.push('exclamation mark found (not used in house style)');

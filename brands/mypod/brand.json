@@ -138,6 +138,9 @@
   },
   "_colourNote": "Sampled from the printed myPod flyers (Sep 2026).",
   "clinic": {
+    "profession": "Podiatrist",
+    "professionPlural": "Podiatrists",
+    "discipline": "Podiatry",
     "address": "Example address",
     "address2": "Marion SA 5043",
     "phone": "(08) 8357 4988",

@@ -28,15 +28,23 @@ These are checked by `scripts/render.mjs` on every render, and a render that bre
 
 These templates are the parts every future brochure, flyer and catalogue is built from, so the parts themselves must look finished.
 
-- **Swiss editorial grid.** A section hangs its heading (and an optional `kicker` line) in a 44 mm left column and sets its body on the right, under one fine rule. `"wide": true` puts the heading above a full-width body (steps in four columns, do and do not cards).
+- **Swiss editorial grid.** A section hangs its heading in a 44 mm left column and sets its body on the right, under one fine rule. Every section in a document places its heading the same way: don't mix hanging headings with `"wide": true` ones.
 - **Display type does the work.** The first page after a cover is white with the title at 78 pt. Statements run at 32 to 40 pt; a statement that ends a page sits on the page's foot.
-- **Numbers, not boxes.** Facts are large light numerals with a small unit in the brand colour (`value`, `unit`, `note`) under one heavy rule. Steps carry large light numerals above a fine rule.
-- **Index lists.** Lists of terms (chips) are set as a ruled index in two columns, not as pills.
+- **Numbers, not boxes.** Facts are large light numerals with a small unit in the brand colour (`value`, `unit`, `note`) with no rule of their own. Steps carry large light numerals, no rule.
+- **Index lists.** Lists of terms (chips) are set in two columns with a small brand dot, not as pills or ruled lines.
 - **Duotone photography.** `"tone": "brand"` turns a photograph into the brand's deep colour and a pale tint, bled across the full page width; `"tone": "paper"` sets a diagram on the tint. Every photograph then belongs to the same family whatever its source.
 - **A closing field.** The last page ends in deep colour bled to three edges, carrying the call to action at display size and the clinic's details on the same grid as the sections.
 - **Tinted cards** only where content is a set of equal parts (how it works, do and do not, safety), always the same height in a row.
 - **Compact documents** (`"compact": true`, one-page handouts) stack the headings and tighten the scale; the language is the same.
+- **Lines are rationed (Konrad, 2026-12-03: too many lines is a hallmark of AI design).** One fine rule above each section and nothing else: no lines inside a section, and never a line straight under another line or under a coloured panel. The render check fails both.
+- **Headings are consistent.** A section heading fits on one line (shorten it, e.g. "Conditions", not "Conditions we treat"), and either every section has a `kicker` line or none does. The render check fails a two-line heading, mixed kickers and mixed heading placement.
+- **Image slots, never filler.** Where a picture may come later, write `{"type": "hero", "slot": "Treatment photo"}` (or a `split` with no image). Nothing prints until an image is added; `--proof` shows a dashed frame so the space can be judged. Never put a placeholder diagram or stock picture in its place.
+- **Profession is a placeholder.** Any clinic may be Podiatry, Physiotherapy, Chiropractic or another discipline, so content writes `{profession}`, `{professions}` and `{discipline}` (from `clinic.profession`, `professionPlural`, `discipline`; defaults Podiatrist, Podiatrists, Podiatry). The render refuses content that names a profession literally unless the brand fixes one.
 - **DL panels flow from the top.** Nothing is pinned to the foot of an inside panel, which left holes mid-panel.
+
+## The Clinic Chimp mark (Konrad, 2026-12-03)
+
+A geometric chimp face: round head, two ears, a face window, and two C's for eyes, so the face reads CC. The C's are round-ended rings open to the right, like the wordmark's C. Built by `scripts/clinic-chimp-logo.py` into `logo.svg`, `logo-reverse.svg` and `mark.svg`; always vector, never a raster or a blurred copy.
 
 ## Colour
 

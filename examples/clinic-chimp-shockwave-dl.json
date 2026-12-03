@@ -8,7 +8,7 @@
     "title": "Shockwave",
     "subtitle": "Radial shockwave therapy",
     "cta": {
-      "text": "Ask your Podiatrist whether shockwave suits your injury."
+      "text": "Ask your {profession} whether shockwave suits your injury."
     },
     "cover": {
       "lead": "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, and it works alongside your exercises, footwear and load management rather than instead of them.",
@@ -51,15 +51,14 @@
             "type": "prose",
             "paragraphs": [
               "Shockwave suits problems that have been there longer than two to three months. In the first few weeks of an injury, other treatments work better.",
-              "Your Podiatrist assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
+              "Your {profession} assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
             ]
           },
           {
             "type": "hero",
-            "image": "shockwave-conditions-diagram.jpg",
             "alt": "Where shockwave is most often used in the foot and leg",
-            "tone": "paper",
-            "height": "44mm"
+            "height": "44mm",
+            "slot": "Where shockwave is used (diagram)"
           }
         ],
         "bottom": [
@@ -75,7 +74,7 @@
       },
       {
         "eyebrow": "Afterwards",
-        "heading": "After each treatment",
+        "heading": "Aftercare",
         "blocks": [
           {
             "type": "prose",
@@ -124,7 +123,7 @@
           {
             "type": "prose",
             "paragraphs": [
-              "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your Podiatrist adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
+              "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your {profession} adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
               "When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave creates a small, controlled inflammatory process, and the body responds the way it responds to a fresh injury."
             ]
           },

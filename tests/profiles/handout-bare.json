@@ -8,7 +8,7 @@
     "title": "Plantar *heel pain*",
     "subtitle": "Why your heel hurts first thing, and what settles it",
     "cta": {
-      "text": "Ask your Podiatrist which parts of this plan suit you."
+      "text": "Ask your {profession} which parts of this plan suit you."
     },
     "showLocations": true,
     "pages": [
@@ -57,7 +57,7 @@
               },
               {
                 "title": "Strengthening, as shown",
-                "text": "Slow heel raises build the tissue's capacity. Your Podiatrist sets the dose and when to progress it."
+                "text": "Slow heel raises build the tissue's capacity. Your {profession} sets the dose and when to progress it."
               },
               {
                 "title": "Change the load, not stop",

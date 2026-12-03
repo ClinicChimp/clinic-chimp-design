@@ -44,7 +44,6 @@
           {
             "type": "facts",
             "heading": "The course",
-            "kicker": "The effect builds for 8 to 12 weeks after the last session.",
             "items": [
               {
                 "value": "10",
@@ -66,14 +65,13 @@
           {
             "type": "split",
             "heading": "Is it right for you?",
-            "image": "shockwave-conditions-diagram.jpg",
             "alt": "Leg and foot diagram",
             "caption": "Where shockwave is most often used.",
             "paragraphs": [
               "Shockwave suits problems that have been there longer than two to three months. In the first few weeks of an injury, other treatments work better.",
               "Your Podiatrist assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
             ],
-            "tone": "paper"
+            "slot": "Where shockwave is used (diagram)"
           },
           {
             "type": "chips",
@@ -85,8 +83,7 @@
               "Tibialis posterior tendinopathy",
               "Morton's neuroma"
             ],
-            "heading": "Conditions we treat",
-            "kicker": "Long-standing tendon, fascia and nerve problems in the foot and leg."
+            "heading": "Conditions"
           },
           {
             "type": "features",
@@ -112,16 +109,11 @@
                 "title": "Turns down the pain",
                 "text": "Releases endorphins and quietens over-sensitive nerve endings."
               }
-            ],
-            "kicker": "What happens in the tissue after each session."
-          }
-        ]
-      },
-      {
-        "blocks": [
+            ]
+          },
           {
             "type": "steps",
-            "heading": "What a session is like",
+            "heading": "Each session",
             "items": [
               {
                 "title": "Gel on the skin",
@@ -140,8 +132,19 @@
                 "text": "We ask for a score out of ten and aim for about five: firm but manageable."
               }
             ],
-            "wide": true,
-            "cols": 4
+            "cols": 2
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "heading": "Aftercare",
+            "paragraphs": [
+              "",
+              "For the next 48 to 72 hours, follow the advice below."
+            ]
           },
           {
             "type": "actions",
@@ -163,9 +166,7 @@
             "call": {
               "text": "Pain much worse than described, heavy bruising or swelling, or numbness in the foot. Spreading redness, heat or fever needs same-day advice."
             },
-            "heading": "For the next 48 to 72 hours",
-            "wide": true,
-            "kicker": "Many people feel better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal."
+            "heading": "Do and do not"
           },
           {
             "type": "callout",

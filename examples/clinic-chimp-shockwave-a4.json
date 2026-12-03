@@ -8,7 +8,7 @@
     "title": "*Shockwave*",
     "subtitle": "Radial shockwave therapy",
     "cta": {
-      "text": "Ask your Podiatrist whether shockwave suits your injury."
+      "text": "Ask your {profession} whether shockwave suits your injury."
     },
     "showLocations": true,
     "pages": [
@@ -33,7 +33,7 @@
             "heading": "What it is",
             "columns": true,
             "paragraphs": [
-              "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your Podiatrist adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
+              "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your {profession} adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
               "When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave works by creating a small, controlled inflammatory process, and the body responds the way it responds to a fresh injury. That is the point: it starts the repair process again."
             ]
           }
@@ -44,7 +44,6 @@
           {
             "type": "facts",
             "heading": "The course",
-            "kicker": "The effect builds for 8 to 12 weeks after the last session.",
             "items": [
               {
                 "value": "10",
@@ -66,14 +65,12 @@
           {
             "type": "split",
             "heading": "Is it right for you?",
-            "image": "shockwave-conditions-diagram.jpg",
             "alt": "Leg and foot diagram",
-            "caption": "Where shockwave is most often used.",
             "paragraphs": [
               "Shockwave suits problems that have been there longer than two to three months. In the first few weeks of an injury, other treatments work better.",
-              "Your Podiatrist assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
+              "Your {profession} assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
             ],
-            "tone": "paper"
+            "slot": "Where shockwave is used (diagram)"
           },
           {
             "type": "chips",
@@ -85,8 +82,7 @@
               "Tibialis posterior tendinopathy",
               "Morton's neuroma"
             ],
-            "heading": "Conditions we treat",
-            "kicker": "Long-standing tendon, fascia and nerve problems in the foot and leg."
+            "heading": "Conditions"
           },
           {
             "type": "features",
@@ -112,16 +108,11 @@
                 "title": "Turns down the pain",
                 "text": "Releases endorphins and quietens over-sensitive nerve endings."
               }
-            ],
-            "kicker": "What happens in the tissue after each session."
-          }
-        ]
-      },
-      {
-        "blocks": [
+            ]
+          },
           {
             "type": "steps",
-            "heading": "What a session is like",
+            "heading": "Each session",
             "items": [
               {
                 "title": "Gel on the skin",
@@ -140,14 +131,18 @@
                 "text": "We ask for a score out of ten and aim for about five: firm but manageable."
               }
             ],
-            "wide": true,
-            "cols": 4
-          },
+            "cols": 2
+          }
+        ]
+      },
+      {
+        "blocks": [
           {
             "type": "prose",
-            "heading": "After each treatment",
+            "heading": "Aftercare",
             "paragraphs": [
-              "Many people feel better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal."
+              "Many people feel better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal.",
+              "For the next 48 to 72 hours, follow the advice below."
             ]
           },
           {
@@ -170,8 +165,7 @@
             "call": {
               "text": "Pain much worse than described, heavy bruising or swelling, or numbness in the foot. Spreading redness, heat or fever needs same-day advice."
             },
-            "heading": "For the next 48 to 72 hours",
-            "wide": true
+            "heading": "Do and do not"
           },
           {
             "type": "callout",

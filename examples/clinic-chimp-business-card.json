@@ -5,7 +5,7 @@
   "_note": "Sample person.",
   "data": {
     "name": "Alex Sample",
-    "role": "Podiatrist",
+    "role": "{profession}",
     "email": "alex@clinicchimp.com",
     "qualifications": "B.Pod (Hons)"
   }

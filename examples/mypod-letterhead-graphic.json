@@ -1,0 +1,33 @@
+{
+  "template": "letterhead",
+  "brand": "mypod",
+  "style": "graphic",
+  "slug": "mypod-letterhead-graphic",
+  "_note": "A made-up letter to show the letterhead. Never commit a real patient letter.",
+  "data": {
+    "from": {
+      "clinic": "myPod Podiatry Marion",
+      "address": "Example address, Marion SA 5043",
+      "phone": "(08) 8357 4988",
+      "email": "marion@example.com"
+    },
+    "date": "3 December 2026",
+    "to": [
+      "Dr Sam Example",
+      "Example Medical Centre",
+      "Example Street, Adelaide SA 5000"
+    ],
+    "subject": "Shockwave therapy at myPod Podiatry",
+    "salutation": "Dear Dr Example,",
+    "paragraphs": [
+      "Thank you for the patients you have referred to us this year. We now offer radial shockwave therapy at all fourteen of our clinics, and I wanted to let you know who it suits.",
+      "It is for tendon and heel pain that has been there longer than three months and has not settled with load management, footwear and exercise. Most people have three sessions a week apart, then a review, and the effect builds over 8 to 12 weeks.",
+      "We assess every patient first. Nerve pain, bursitis and stress fractures can look similar and need different treatment, and we will write back to you with our findings and plan."
+    ],
+    "signoff": "Kind regards,",
+    "signature": {
+      "name": "Alex Sample",
+      "role": "Podiatrist, myPod Podiatry"
+    }
+  }
+}

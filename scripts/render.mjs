@@ -59,22 +59,6 @@ let sec = 0; const number = o => { if (Array.isArray(o)) return o.forEach(number
 number(data.pages || [data.inside, data.outside]);
 prep(data, false);
 
-const partials = {}; const bdir = path.join(root, 'templates/blocks');
-for (const f of fs.readdirSync(bdir)) partials[path.basename(f, '.html')] = fs.readFileSync(path.join(bdir, f), 'utf8');
-const body = Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand }, partials);
-
-// Style: the document's own choice, else the brand's. A style may bring its own fonts (system/styles.json), unless the brand sets fontsByStyle.<style>.
-const styles = JSON.parse(fs.readFileSync(path.join(root, 'system/styles.json'), 'utf8'));
-const styleName = doc.style || brand.style || 'editorial';
-if (!styles[styleName]) throw new Error(`Unknown style "${styleName}". Use one of: ${Object.keys(styles).filter(k => k[0] !== '_').join(', ')}`);
-const styleFonts = brand.fontsByStyle?.[styleName] || styles[styleName];
-if (styleFonts.font) { brand.font = styleFonts.font; brand.displayFont = styleFonts.displayFont || null; }
-const faces = [brand.font, ...(brand.displayFont ? [brand.displayFont] : [])];
-// A font is either a @fontsource package, or the clinic's own files in brands/<brand>/fonts ({ "files": { "400": "Name-Regular.woff2", "400italic": ... } }).
-const fonts = faces.flatMap(f => {
-  if (f.files) return Object.entries(f.files).map(([k, file]) => `@font-face{font-family:"${f.family}";font-weight:${parseInt(k)};font-style:${k.includes('italic') ? 'italic' : 'normal'};src:url(${dataUri(path.join(brandDir, 'fonts', file))})}`);
-  const dir = path.dirname(require.resolve(f.package + '/package.json')) + '/files';
-  return f.weights.flatMap(w => (f.italic ? ['normal', 'italic'] : ['normal']).map(st => `@font-face{font-family:"${f.family}";font-weight:${w};font-style:${st};src:url(${dataUri(`${dir}/${f.file}-latin-${w}-${st}.woff2`)}) format("woff2")}`)); }).join('\n');
 // Colours: shared base, then the brand's swatch set (or the document's own choice), then the brand's own overrides.
 const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const swatchName = doc.swatch || brand.swatch || 'clinic-chimp-teal';
@@ -82,7 +66,47 @@ const swatch = swatchName === 'custom' ? {} : readJson(path.join(root, 'system/s
 const { _note, ...baseColours } = readJson(path.join(root, 'system/swatches/_base.json'));
 const vars = { ...baseColours, ...swatch, ...(doc.swatch ? {} : brand.colours || {}) };
 vars['cta-bg'] ??= vars.brand;
-const brandCss = `:root{--font:"${brand.font.family}";--font-display:"${(brand.displayFont || brand.font).family}";${Object.entries(vars).map(([k, v]) => `--${k}:${v}`).join(';')}}`;
+
+// Derived colours. deep: a near-black version of the brand for full-bleed fields. accent: one vivid colour used sparingly.
+const hex2rgb = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const rgb2hex = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+const mix = (a, b, t) => rgb2hex(hex2rgb(a).map((v, i) => v + (hex2rgb(b)[i] - v) * t));
+const rgb2hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s2 = 0; const l = (mx + mn) / 2;
+  if (mx !== mn) { const d = mx - mn; s2 = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s2, l]; };
+const hsl2hex = (h, s2, l) => { const f = n => { const k = (n + h / 30) % 12; const a = s2 * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return rgb2hex([f(0) * 255, f(8) * 255, f(4) * 255]); };
+vars.deep ??= mix(vars['brand-deep'] || vars.brand, '#000000', .45);
+if (!vars.accent) { const [h] = rgb2hsl(hex2rgb(vars.brand)); vars.accent = hsl2hex(h, .75, .72); }
+const cmyk = h => { const [r, g, b] = hex2rgb(h).map(v => v / 255); const k = 1 - Math.max(r, g, b); if (k >= 1) return 'C0 M0 Y0 K100'; return ['C', 'M', 'Y'].map((n, i) => n + Math.round((1 - [r, g, b][i] - k) / (1 - k) * 100)).join(' ') + ' K' + Math.round(k * 100); };
+const lum = h => { const c = hex2rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const swatchInfo = (name, h) => ({ name, hex: h.toUpperCase(), rgb: 'R' + hex2rgb(h).join(' G').replace(/ G(\d+) G/, ' G$1 B'), cmyk: cmyk(h), light: lum(h) > .4 });
+brand.ramp = [['Deep', vars.deep], ['Brand deep', vars['brand-deep'] || mix(vars.brand, '#000000', .25)], ['Brand', vars.brand], ['Brand mid', vars['brand-mid'] || mix(vars.brand, '#FFFFFF', .45)], ['Tint deep', vars['tint-deep'] || mix(vars.brand, '#FFFFFF', .82)], ['Tint', vars.tint || mix(vars.brand, '#FFFFFF', .94)]].map(([n, h]) => swatchInfo(n, h));
+brand.accentInfo = swatchInfo('Accent', vars.accent);
+brand.inkInfo = swatchInfo('Ink', vars.ink || '#182D2D');
+// The brand's graphic device: its mark (brands/<b>/mark.png, white on transparent), else its initial set huge.
+brand.markUri = brand.mark ? dataUri(path.join(brandDir, brand.mark)) : null;
+brand.initial = (brand.name || '?').trim()[0];
+const WEIGHT_NAMES = { 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold', 800: 'Extrabold' };
+const grainUri = dataUri(path.join(root, 'system/grain.png'));
+
+// Style: the document's own choice, else the brand's. A style may bring its own fonts (system/styles.json), unless the brand sets fontsByStyle.<style>.
+const styles = JSON.parse(fs.readFileSync(path.join(root, 'system/styles.json'), 'utf8'));
+const styleName = doc.style || brand.style || 'editorial';
+if (!styles[styleName]) throw new Error(`Unknown style "${styleName}". Use one of: ${Object.keys(styles).filter(k => k[0] !== '_').join(', ')}`);
+const styleFonts = brand.fontsByStyle?.[styleName] || styles[styleName];
+if (styleFonts.font) { brand.font = styleFonts.font; brand.displayFont = styleFonts.displayFont || null; }
+brand.fontFamily = brand.font.family; brand.displayFamily = (brand.displayFont || brand.font).family;
+brand.weightList = (brand.font.weights || [400, 700]).map(w => ({ weight: w, name: WEIGHT_NAMES[w] || String(w) }));
+const partials = {}; const bdir = path.join(root, 'templates/blocks');
+for (const f of fs.readdirSync(bdir)) partials[path.basename(f, '.html')] = fs.readFileSync(path.join(bdir, f), 'utf8');
+const body = Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand }, partials);
+
+const faces = [brand.font, ...(brand.displayFont ? [brand.displayFont] : [])];
+// A font is either a @fontsource package, or the clinic's own files in brands/<brand>/fonts ({ "files": { "400": "Name-Regular.woff2", "400italic": ... } }).
+const fonts = faces.flatMap(f => {
+  if (f.files) return Object.entries(f.files).map(([k, file]) => `@font-face{font-family:"${f.family}";font-weight:${parseInt(k)};font-style:${k.includes('italic') ? 'italic' : 'normal'};src:url(${dataUri(path.join(brandDir, 'fonts', file))})}`);
+  const dir = path.dirname(require.resolve(f.package + '/package.json')) + '/files';
+  return f.weights.flatMap(w => (f.italic ? ['normal', 'italic'] : ['normal']).map(st => `@font-face{font-family:"${f.family}";font-weight:${w};font-style:${st};src:url(${dataUri(`${dir}/${f.file}-latin-${w}-${st}.woff2`)}) format("woff2")}`)); }).join('\n');
+const brandCss = `:root{--grain:url(${grainUri});${brand.markUri ? `--mark:url(${brand.markUri});` : ''}--font:"${brand.font.family}";--font-display:"${(brand.displayFont || brand.font).family}";${Object.entries(vars).map(([k, v]) => `--${k}:${v}`).join(';')}}`;
 const W = fmt.width + 2 * fmt.bleed, H = fmt.height + 2 * fmt.bleed;
 const html = `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>${doc.slug}</title><style>
 ${fonts}
@@ -106,7 +130,7 @@ const problems = await page.evaluate(() => {
   document.querySelectorAll('.cc-sheet').forEach((s, i) => {
     for (const box of s.querySelectorAll('.cc-safe, .cc-panel-col')) {
       const r = box.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(box).paddingBottom);
-      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead')) continue; const e = el.getBoundingClientRect();
+      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead, .cc-device, .cc-letter__foot')) continue; const e = el.getBoundingClientRect();
         if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || e.right > r.right + 1)) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
     }
     // No rule may sit just under a coloured panel (Konrad, 2026-12-03: looks too busy).
@@ -143,10 +167,13 @@ const problems = await page.evaluate(() => {
       const name = (set.querySelector('.cc-h3')?.innerText || '').trim().slice(0, 30);
       if (h.size > 1) out.push(`page ${i + 1}: headings in "${name}..." run to different numbers of lines (${[...h].join(', ')}); make them match`);
       if (b.size > 1) out.push(`page ${i + 1}: text under "${name}..." runs to different numbers of lines (${[...b].join(', ')}); make every item the same length`); }
+    for (const set of s.querySelectorAll('.cc-facts')) { const items = [...set.querySelectorAll('.cc-fact')]; if (items.length < 2) continue;
+      const v = new Set(items.map(it => lines(it.querySelector('.cc-fact__value')))), n = new Set(items.map(it => lines(it.querySelector('.cc-fact__note'))));
+      if (v.size > 1 || n.size > 1) out.push(`page ${i + 1}: the facts row "${(items[0].innerText || '').trim().slice(0, 25)}..." has values or notes of different lengths; make them match`); }
     // Text set in columns: the columns end on the same line.
     for (const c of s.querySelectorAll('.cc-cols-2')) { const ps = [...c.children]; const cols = {}; for (const q of ps) { const r = q.getBoundingClientRect(); const k = Math.round(r.left); cols[k] = Math.max(cols[k] || 0, r.bottom); }
       const ends = Object.values(cols); if (ends.length > 1 && Math.max(...ends) - Math.min(...ends) > lh(ps[0]) * 0.5) out.push(`page ${i + 1}: the two columns of "${(ps[0].innerText || '').slice(0, 30)}..." end ${Math.round((Math.max(...ends) - Math.min(...ends)) / lh(ps[0]))} line(s) apart; balance them`); }
-    for (const el of s.querySelectorAll('*')) if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow === 'hidden' && !el.classList.contains('cc-sheet')) out.push(`page ${i + 1}: text is cut off`);
+    for (const el of s.querySelectorAll('*')) if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow === 'hidden' && !el.classList.contains('cc-sheet') && !el.querySelector(':scope > .cc-device')) out.push(`page ${i + 1}: text is cut off`);
   });
   const t = document.body.innerText;
   if (/\[\[|\{\{|lorem ipsum|\bTODO\b|\bTBC\b/i.test(t)) out.push('placeholder text left in the document');

@@ -133,7 +133,9 @@
     "badge-private": "#6B3FA0",
     "badge-concession": "#C2620E",
     "line-strong": "#C6D6E2",
-    "cta-bg": "#187CB5"
+    "cta-bg": "#187CB5",
+    "accent": "#6FD0F5"
   },
-  "_colourNote": "Sampled from the printed myPod flyers (Sep 2026)."
+  "_colourNote": "Sampled from the printed myPod flyers (Sep 2026).",
+  "mark": "mark.png"
 }

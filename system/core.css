@@ -46,7 +46,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-masthead{display:grid;grid-template-columns:1fr auto;gap:var(--gap);align-items:start}
 .cc-masthead__text{display:flex;flex-direction:column;gap:1.4mm}
 .cc-masthead__text .cc-eyebrow{margin-bottom:.6mm}
-.cc-logo{width:var(--logo-w,26mm);height:auto;display:block} .cc-logo--reverse{display:none}
+.cc-logo{width:var(--logo-w,26mm);height:auto;display:block} .cc-logo--reverse{display:none} .cc-device,.cc-cover{display:none}
 .cc-logo--lg{--logo-w:31mm} .cc-logo--card{--logo-w:46mm}
 .cc-wordmark{font-weight:700;font-size:13pt;letter-spacing:-.02em;color:var(--brand)}
 .cc-masthead-rule{height:2.2pt;background:var(--brand);width:83%;margin-top:-1mm}
@@ -198,3 +198,77 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-swatch .cc-meta{margin-top:1mm}
 .cc-swatch .cc-caption{margin-top:1.8mm}
 .cc-specimen{display:flex;flex-direction:column;gap:1.4mm}
+
+/* ---------- business card ---------- */
+.cc-card-front{position:absolute;inset:0}
+.cc-card__front{align-items:center;justify-content:center}
+.cc-card__front .cc-logo{--logo-w:46mm}
+.cc-card--back{background:var(--tint)}
+.cc-card-stripe{position:absolute;left:0;top:0;bottom:0;width:calc(var(--bleed) + 2.4mm);background:var(--brand)}
+.cc-card__back{gap:0;padding-left:2mm;justify-content:space-between}
+.cc-card-role{font-size:var(--t-eyebrow);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-top:1.2mm}
+.cc-card-quals{font-size:var(--t-micro);color:var(--text);margin-top:.6mm}
+.cc-card__foot{display:flex;justify-content:space-between;align-items:flex-end;gap:3mm}
+.cc-card-clinics{font-size:var(--t-micro);color:var(--text);margin-top:.8mm}
+.cc-card-mark{flex:none} .cc-card-mark .cc-logo{--logo-w:14mm}
+/* ---------- letterhead ---------- */
+.cc-letter-band{display:none}
+.cc-letter__head{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm}
+.cc-letter__logo .cc-logo{--logo-w:32mm}
+.cc-letter__from{text-align:right;font-size:7.6pt;line-height:1.5;color:var(--text)}
+.cc-letter__from p+p{margin-top:0}
+.cc-letter__clinic{color:var(--ink);font-weight:600}
+.cc-letter__meta{display:flex;flex-direction:column;gap:5mm;margin-top:10mm;font-size:var(--t-body)}
+.cc-letter__meta p+p{margin-top:0}
+.cc-letter__subject{font-weight:600;color:var(--ink);margin-top:2mm}
+.cc-letter__body{max-width:150mm;font-size:var(--t-body);line-height:1.6}
+.cc-letter__body p+p{margin-top:3.2mm}
+.cc-letter__sig{margin-top:12mm} .cc-letter__sig p+p{margin-top:0} .cc-letter__signame{font-weight:600;color:var(--ink)}
+.cc-letter__foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.4pt;color:var(--text)}
+/* ---------- DL envelope ---------- */
+.cc-env__front{justify-content:flex-end}
+.cc-env__return{display:flex;align-items:flex-end;gap:5mm}
+.cc-env__logo .cc-logo{--logo-w:24mm}
+.cc-env__address{font-size:7.2pt;line-height:1.5;color:var(--text)} .cc-env__address p+p{margin-top:0}
+.cc-env--flap{background:var(--brand)}
+.cc-env__flap{align-items:center;justify-content:center;gap:4mm;color:#fff;text-align:center}
+.cc-env__flaplogo .cc-logo{display:none} .cc-env__flaplogo .cc-logo--reverse{display:block;--logo-w:30mm}
+.cc-env__flaplogo .cc-wordmark{color:#fff}
+.cc-env__flapline{font-size:10pt;opacity:.85}
+/* ---------- brand sheets ---------- */
+.cc-w-300{font-weight:300} .cc-w-400{font-weight:400} .cc-w-500{font-weight:500} .cc-w-600{font-weight:600} .cc-w-700{font-weight:700} .cc-w-800{font-weight:800}
+.cc-bs__label{font-size:8pt;font-weight:600;color:var(--ink)}
+.cc-bs__foot{font-size:7.4pt;color:var(--text)}
+.cc-bs__grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:8mm}
+.cc-bs__left{display:flex;flex-direction:column;justify-content:space-between}
+.cc-bs__aa{font-size:150pt;line-height:.8;letter-spacing:-.05em;font-weight:500;color:var(--deep);margin-left:-2mm}
+.cc-bs__family{font-size:36pt;font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--deep)}
+.cc-bs__weights{margin-top:9mm;display:flex;flex-direction:column;gap:4mm}
+.cc-bs__weight{display:grid;grid-template-columns:28mm 1fr;gap:5mm;align-items:baseline}
+.cc-bs__weight span{font-size:15pt;letter-spacing:-.02em;color:var(--deep)}
+.cc-bs__weight p{font-size:7.8pt;line-height:1.4;color:var(--ink-body)}
+.cc-bs__accent{margin-top:7mm;display:grid;grid-template-columns:28mm 1fr;gap:5mm;align-items:baseline}
+.cc-bs__accent span{font-size:8pt;color:var(--text)} .cc-bs__accent p{font-size:15pt;color:var(--deep)}
+.cc-bs__accent em{font-family:var(--font-display),Georgia,serif;font-style:italic}
+.cc-bs__foot{grid-column:1/-1}
+.cc-bs--colour,.cc-bs--logo{position:relative}
+.cc-bs__bands{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.cc-bs__band{display:flex;flex-direction:column;justify-content:flex-end;padding:0 4mm 12mm;color:#fff;gap:3mm}
+.cc-bs__band--light{color:var(--deep)}
+.cc-bs__bandname{font-size:10pt;font-weight:500;letter-spacing:-.01em}
+.cc-meta-block{font-size:6.6pt;line-height:1.5;letter-spacing:.02em;opacity:.85;font-variant-numeric:tabular-nums} .cc-meta-block p+p{margin-top:0}
+.cc-bs__colourhead{position:absolute!important;inset:0 0 auto 0!important;height:26mm;padding:0 var(--margin)!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between}
+.cc-bs--colour .cc-bs__bands{top:26mm}
+.cc-bs__colourhead .cc-bs__foot{grid-column:auto}
+.cc-bs__halves{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.cc-bs__dark{position:relative;overflow:hidden;isolation:isolate;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.cc-bs__dark .cc-logo{display:none} .cc-bs__dark .cc-logo--reverse{display:block;--logo-w:62mm}
+.cc-bs__dark .cc-wordmark{color:#fff;font-size:24pt}
+.cc-bs__light{display:flex;align-items:center;justify-content:center} .cc-bs__light .cc-logo{--logo-w:62mm}
+.cc-bs__light .cc-wordmark{font-size:24pt}
+.cc-bs__logohead{justify-content:space-between}
+.cc-bs__logohead .cc-bs__label{color:#fff}
+.cc-bs__note{margin-left:calc(50% + var(--margin));max-width:100mm;font-size:8.4pt;line-height:1.55;color:var(--ink-body)}
+.cc-env,.cc-card,.cc-letter,.cc-bs{display:block}
+.cc-bs__band:nth-child(1){background:var(--deep)} .cc-bs__band:nth-child(2){background:var(--brand-deep)} .cc-bs__band:nth-child(3){background:var(--brand)}
+.cc-bs__band:nth-child(4){background:var(--brand-mid)} .cc-bs__band:nth-child(5){background:var(--tint-deep)} .cc-bs__band:nth-child(6){background:var(--tint)} .cc-bs__band--accent{background:var(--accent)!important}

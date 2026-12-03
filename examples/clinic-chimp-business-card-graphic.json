@@ -1,0 +1,13 @@
+{
+  "template": "business-card",
+  "brand": "clinic-chimp",
+  "style": "graphic",
+  "slug": "clinic-chimp-business-card-graphic",
+  "_note": "Sample person.",
+  "data": {
+    "name": "Alex Sample",
+    "role": "Clinical lead",
+    "phone": "0400 000 000",
+    "email": "alex@example.com"
+  }
+}

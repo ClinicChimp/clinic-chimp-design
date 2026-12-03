@@ -1,9 +1,12 @@
-<!-- format: business-card | Two sides. Fields: name, role, qualifications, phone, email, clinicLine -->
-<section class="cc-sheet"><div class="cc-safe" style="align-items:center;justify-content:center">{{> logo}}</div></section>
-<section class="cc-sheet"><div class="cc-bg" style="background:var(--tint)"></div><div class="cc-bg" style="left:0;right:auto;width:calc(var(--bleed) + 2.4mm);background:var(--brand)"></div>
-  <div class="cc-safe" style="gap:0;padding-left:2mm">
-    <p class="cc-card-name">{{name}}</p><p class="cc-eyebrow" style="margin-top:1.2mm">{{role}}</p>{{#qualifications}}<p class="cc-caption" style="margin-top:.6mm">{{qualifications}}</p>{{/qualifications}}
-    <div class="cc-card-lines" style="margin-top:auto">{{#phone}}<div><b>T</b>{{phone}}</div>{{/phone}}{{#email}}<div><b>E</b>{{email}}</div>{{/email}}<div><b>W</b>{{brand.website}}</div></div>
-    {{#clinicLine}}<p class="cc-caption" style="margin-top:1mm">{{clinicLine}}</p>{{/clinicLine}}
+<!-- format: business-card | Two sides: the front carries the logo (and, in the graphic style, the brand's colour field and mark); the back carries the person. Fields: name, role, qualifications, phone, email, clinicLine -->
+<section class="cc-sheet cc-card cc-card--front"><div class="cc-card-front">{{> device}}</div>
+  <div class="cc-safe cc-card__front">{{> logos}}</div></section>
+<section class="cc-sheet cc-card cc-card--back"><div class="cc-card-stripe"></div>
+  <div class="cc-safe cc-card__back">
+    <div><p class="cc-card-name">{{name}}</p><p class="cc-card-role">{{role}}</p>{{#qualifications}}<p class="cc-card-quals">{{qualifications}}</p>{{/qualifications}}</div>
+    <div class="cc-card__foot">
+      <div class="cc-card-lines">{{#phone}}<div><b>T</b>{{phone}}</div>{{/phone}}{{#email}}<div><b>E</b>{{email}}</div>{{/email}}<div><b>W</b>{{brand.website}}</div>{{#clinicLine}}<div class="cc-card-clinics">{{clinicLine}}</div>{{/clinicLine}}</div>
+      <div class="cc-card-mark{{^brand.markUri}} cc-card-mark--none{{/brand.markUri}}">{{^brand.markUri}}{{> logo}}{{/brand.markUri}}</div>
+    </div>
   </div>
 </section>

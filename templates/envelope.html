@@ -1,0 +1,7 @@
+<!-- format: dl-envelope | DL envelope, front and flap side. Fields: returnAddress[] (lines), flapLine (a short line printed on the flap) -->
+<section class="cc-sheet cc-env cc-env--front"><div class="cc-safe cc-env__front">
+  <div class="cc-env__return"><div class="cc-env__logo">{{> logo}}</div><div class="cc-env__address">{{#returnAddress}}<p>{{.}}</p>{{/returnAddress}}</div></div>
+</div></section>
+<section class="cc-sheet cc-env cc-env--flap"><div class="cc-env-field">{{> device}}</div><div class="cc-safe cc-env__flap">
+  <div class="cc-env__flaplogo">{{> logos}}</div>{{#flapLine}}<p class="cc-env__flapline">{{flapLine}}</p>{{/flapLine}}
+</div></section>

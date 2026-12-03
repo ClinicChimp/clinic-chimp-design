@@ -1,0 +1,15 @@
+{
+  "template": "business-card",
+  "brand": "mypod",
+  "style": "graphic",
+  "slug": "mypod-business-card-graphic",
+  "_note": "Sample person; not a real staff member.",
+  "data": {
+    "name": "Alex Sample",
+    "role": "Podiatrist",
+    "qualifications": "B.Pod (Hons)",
+    "phone": "(08) 8357 4988",
+    "email": "alex@example.com",
+    "clinicLine": "Fourteen clinics across South Australia and Victoria"
+  }
+}

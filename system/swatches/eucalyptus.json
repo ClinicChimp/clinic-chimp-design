@@ -9,6 +9,7 @@
     "tint": "#F4F8F5",
     "tint-deep": "#E1EAE2",
     "line-strong": "#CAD8CC",
-    "cta-bg": "#4A6B4F"
+    "cta-bg": "#4A6B4F",
+    "accent": "#D3E37A"
   }
 }

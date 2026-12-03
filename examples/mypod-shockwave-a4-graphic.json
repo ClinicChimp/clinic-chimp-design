@@ -2,7 +2,7 @@
   "template": "a4",
   "brand": "mypod",
   "slug": "mypod-shockwave-a4-graphic",
-  "_note": "The same content in the graphic style, to compare with the editorial version.",
+  "_note": "The Shockwave flyer as a four-page brochure in the graphic style: cover, then three pages.",
   "data": {
     "eyebrow": "Heel and tendon pain",
     "title": "*Shockwave*",
@@ -10,7 +10,7 @@
     "cta": {
       "text": "Ask your myPod Podiatrist whether shockwave suits your injury."
     },
-    "showLocations": false,
+    "showLocations": true,
     "pages": [
       {
         "blocks": [
@@ -35,7 +35,7 @@
                 "note": "of treatment at each visit"
               },
               {
-                "value": "One session a week",
+                "value": "Once a week",
                 "note": "for the length of the course"
               },
               {
@@ -65,7 +65,11 @@
               "Tibialis posterior tendinopathy",
               "Morton's neuroma"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "blocks": [
           {
             "type": "split",
             "heading": "Is it right for you?",
@@ -85,11 +89,7 @@
             "paragraphs": [
               "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
             ]
-          }
-        ]
-      },
-      {
-        "blocks": [
+          },
           {
             "type": "features",
             "heading": "How it works",
@@ -138,7 +138,11 @@
                 "text": "We ask for a score out of ten, aiming for about five: uncomfortable but manageable."
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "blocks": [
           {
             "type": "timeline",
             "label": "The course",
@@ -193,7 +197,15 @@
           }
         ]
       }
-    ]
+    ],
+    "cover": {
+      "statement": [
+        "Heel pain.",
+        "Tendon pain.",
+        "Stalled healing."
+      ],
+      "sub": "Radial shockwave therapy at myPod Podiatry: what it is, who it suits and what to expect."
+    }
   },
   "style": "graphic"
 }

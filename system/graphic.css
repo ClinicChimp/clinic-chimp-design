@@ -1,93 +1,171 @@
-/* Graphic style, layered on core.css. A bolder brochure look: heavy grotesque headings, a full-colour
-   masthead, filled number badges and colour tiles in place of rules. Same blocks and content as editorial.
+/* Graphic style, layered on core.css. Built to Konrad's reference board (docs/visual-references.md):
+   one clean sans (Instrument Sans) with large regular-weight headlines and tight spacing, a serif italic
+   (Instrument Serif) for one accent word, deep gradient colour fields with a fine grain, the brand's mark
+   enlarged and cropped as a tonal device, one vivid accent colour, rounded tinted cards without borders.
    Layout rules still hold: no line under a coloured panel, no double lines, even spacing in boxes. */
-:root{--t-body:9pt;--t-small:8.2pt;--t-lead:11pt;--t-h1:40pt;--t-cover:34pt;--t-h2:16pt;--t-h3:10pt;--t-stat:44pt;
-  --radius:3mm;--radius-sm:2mm;--gap:4.4mm}
-body{letter-spacing:.004em}
+:root{--t-body:9pt;--t-small:8.2pt;--t-lead:11pt;--t-h1:44pt;--t-cover:36pt;--t-h2:18pt;--t-h3:10pt;--t-stat:44pt;
+  --radius:3.2mm;--radius-sm:2.2mm;--gap:4.4mm;--gap-sm:2.8mm}
+body{color:var(--ink-body);font-weight:400;letter-spacing:-.003em}
+.cc-title,.cc-cover-title,.cc-h2,.cc-h3,.cc-cta strong,.cc-fact__value,.cc-timeline__value,.cc-card-name,.cc-cover__statement{font-family:var(--font),sans-serif}
+.cc-title em,.cc-cover-title em,.cc-cover__statement em{font-family:var(--font-display),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 .cc-safe{gap:var(--gap)}
-.cc-title,.cc-cover-title,.cc-h2,.cc-h3,.cc-cta strong,.cc-fact__value,.cc-timeline__value,.cc-stat__value,.cc-card-name{font-family:var(--font-display),var(--font),sans-serif}
-/* top bar on later pages: logo and eyebrow, no rule */
-.cc-topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:1mm}
-.cc-topbar .cc-logo{width:auto;height:9mm;max-width:45mm;object-fit:contain}
-.cc-topbar .cc-wordmark{font-family:var(--font-display);font-size:12pt;font-weight:800;color:var(--brand);letter-spacing:-.02em}
-.cc-topbar>span:last-child{font-size:6.8pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
-.cc-safe:has(>.cc-masthead)>.cc-topbar{display:none}
+strong,b{font-weight:600}
 
-/* masthead: a full-bleed colour band */
-.cc-masthead{background:var(--brand);color:#fff;margin:calc(-1*(var(--bleed) + var(--margin))) calc(-1*(var(--bleed) + var(--margin))) 1mm;
-  padding:calc(var(--bleed) + var(--margin)) calc(var(--bleed) + var(--margin)) 9mm;grid-template-columns:1fr auto;align-items:start}
-.cc-masthead__text{gap:2.6mm;padding-top:3mm}
-.cc-masthead .cc-eyebrow{color:#fff;opacity:.78}
-.cc-masthead .cc-logo{display:none} .cc-masthead .cc-logo--reverse{display:block;width:auto;height:13mm;max-width:50mm;object-fit:contain}
-.cc-masthead .cc-wordmark{color:#fff;font-family:var(--font-display);font-weight:800;font-size:13pt}
-.cc-title{font-weight:800;font-size:var(--t-h1);line-height:.96;letter-spacing:-.035em;color:#fff}
-.cc-title em,.cc-cover-title em{font-style:normal;color:var(--tint-deep)}
-.cc-masthead .cc-subtitle{color:#fff;opacity:.9;font-size:13pt;font-weight:500;line-height:1.3}
+/* colour fields: deep gradient with grain, the mark as a cropped tonal device */
+.cc-masthead,.cc-cover__field,.cc-panel-col--cover,.cc-cta,.cc-card-front{position:relative;overflow:hidden;isolation:isolate;color:#fff;
+  background:radial-gradient(130% 120% at 0% 0%,var(--brand) 0%,var(--deep) 68%)}
+.cc-masthead::after,.cc-cover__field::after,.cc-panel-col--cover::after,.cc-cta::after,.cc-card-front::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1;pointer-events:none}
+.cc-device{display:block;position:absolute;z-index:-1;pointer-events:none;opacity:.09}
+.cc-device img{height:100%;width:auto;display:block}
+.cc-device span{font-family:var(--font);font-weight:500;line-height:.75;color:#fff;letter-spacing:-.06em;display:block}
+
+/* top bar on later pages: logo and label, no rule */
+.cc-topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:1mm}
+.cc-topbar .cc-logo{width:auto;height:8mm;max-width:42mm;object-fit:contain}
+.cc-topbar .cc-wordmark{font-size:11pt;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.cc-topbar>span:last-child{font-size:7.4pt;font-weight:500;color:var(--text)}
+.cc-safe:has(>.cc-masthead)>.cc-topbar{display:none}
+.cc-logo--reverse{display:none}
+
+/* masthead on the first page: a full-bleed deep field */
+.cc-masthead{margin:calc(-1*(var(--bleed) + var(--margin))) calc(-1*(var(--bleed) + var(--margin))) 2mm;
+  padding:calc(var(--bleed) + var(--margin)) calc(var(--bleed) + var(--margin)) 10mm;display:flex;flex-direction:column-reverse;gap:12mm;min-height:74mm;justify-content:space-between}
+.cc-masthead .cc-device{right:-14mm;top:-10mm;height:135%}
+.cc-masthead .cc-device span{font-size:150mm}
+.cc-masthead__logo .cc-logo{display:none} .cc-masthead__logo .cc-logo--reverse{display:block;width:auto;height:10mm;max-width:46mm;object-fit:contain}
+.cc-masthead__logo .cc-wordmark{color:#fff;font-size:12pt;font-weight:600}
+.cc-masthead__text{gap:4mm}
+.cc-masthead .cc-eyebrow{color:var(--accent);order:-1}
+.cc-title{font-weight:500;font-size:var(--t-h1);line-height:.97;letter-spacing:-.04em;color:#fff;max-width:160mm}
+.cc-title em{color:var(--accent);font-size:1.06em}
+.cc-masthead .cc-subtitle{color:rgba(255,255,255,.78);font-size:12pt;font-weight:400;line-height:1.35;max-width:120mm}
 .cc-masthead-rule{display:none}
-.cc-lead{color:var(--ink);font-size:var(--t-lead);line-height:1.5;font-weight:500;max-width:160mm}
-/* sections: space, not rules; the number is a filled badge */
-.cc-block--divided{border-top:0;padding-top:1mm}
-.cc-h2{font-weight:800;font-size:var(--t-h2);letter-spacing:-.02em;line-height:1.1;display:flex;gap:2.6mm;align-items:center}
-.cc-num{display:inline-flex;align-items:center;justify-content:center;width:7.4mm;height:7.4mm;border-radius:50%;background:var(--brand);color:#fff;
-  font-family:var(--font-display);font-size:8pt;font-weight:800;letter-spacing:0;flex:none}
-.cc-h3{font-weight:700;letter-spacing:-.01em}
-.cc-eyebrow{letter-spacing:.16em;font-weight:800}
-/* facts: colour tiles with big numbers */
+.cc-lead{color:var(--ink);font-size:var(--t-lead);line-height:1.45;font-weight:400;letter-spacing:-.01em;max-width:150mm}
+
+/* section heads: a small (01) label, then a large regular-weight heading */
+.cc-block--divided{border-top:0;padding-top:1.5mm}
+.cc-h2{font-weight:500;font-size:var(--t-h2);letter-spacing:-.03em;line-height:1.05;display:flex;gap:3mm;align-items:baseline;color:var(--ink)}
+.cc-num{display:inline;font-size:7.4pt;font-weight:500;letter-spacing:0;color:var(--text);transform:translateY(-.3mm)}
+.cc-num::before{content:"("} .cc-num::after{content:")"}
+.cc-h3{font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.cc-eyebrow{font-size:7.6pt;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--brand-deep,var(--brand))}
+.cc-eyebrow--muted{color:var(--text)}
+.cc-meta{letter-spacing:.06em}
+
+/* facts: rounded tinted cards, large numbers */
 .cc-facts{gap:3mm}
-.cc-fact{background:var(--tint-deep);border-radius:var(--radius);text-align:left;padding:4mm 4.4mm}
-.cc-fact__value{font-weight:800;font-size:13pt;letter-spacing:-.025em;color:var(--brand-deep);line-height:1.05}
-.cc-fact__note{font-size:7.4pt;margin-top:1.6mm;color:var(--ink-body)}
-.cc-panel-col .cc-fact{padding:3mm 2.6mm} .cc-panel-col .cc-fact__value{font-size:9.6pt}
-/* chips: filled */
-.cc-chip{border:0;background:var(--tint-deep);color:var(--brand-deep);font-weight:700;padding:1.4mm 3.6mm}
-/* callouts: tinted cards */
-.cc-callout{background:var(--tint);border:0;border-radius:var(--radius);padding:4mm 4.6mm;gap:1.6mm}
+.cc-fact{background:var(--tint);border-radius:var(--radius);text-align:left;padding:4.4mm 4.6mm}
+.cc-fact__value{font-weight:500;font-size:16pt;letter-spacing:-.035em;color:var(--ink);line-height:1.02}
+.cc-fact__note{font-size:7.6pt;margin-top:2mm;color:var(--text)}
+.cc-panel-col .cc-fact{padding:3.2mm 3mm} .cc-panel-col .cc-fact__value{font-size:11pt}
+.cc-chip{border:0;background:var(--tint);color:var(--ink);font-weight:500;padding:1.5mm 3.8mm}
+/* callouts */
+.cc-callout{background:var(--tint);border:0;border-radius:var(--radius);padding:4.6mm 5mm;gap:1.8mm}
 .cc-callout--alert{background:var(--alert-tint)} .cc-callout--ok{background:var(--ok-tint)}
+.cc-callout--alert .cc-eyebrow{color:var(--alert)} .cc-callout--ok .cc-eyebrow{color:var(--ok)}
 .cc-callout--plain{background:none;border:1pt solid var(--tint-deep)}
 .cc-callout>*,.cc-action>*{margin:0} .cc-callout>p+p{margin-top:.4mm}
-/* features: cards */
+/* features */
 .cc-features{gap:3mm}
-.cc-feature{background:var(--tint);border-radius:var(--radius);padding:4mm}
+.cc-feature{background:var(--tint);border-radius:var(--radius);padding:4.4mm}
 .cc-icon{border:0;background:#fff;width:10mm;height:10mm}
-/* steps: filled number badges */
-.cc-steps{gap:4mm 8mm}
-.cc-steps li{padding-left:10mm}
-.cc-steps li::before{content:counter(s);top:-.4mm;width:7mm;height:7mm;border-radius:50%;background:var(--brand);color:#fff;
-  font-family:var(--font-display);font-weight:800;font-size:9pt;display:flex;align-items:center;justify-content:center}
-.cc-steps--ruled li+li{border-top:0;padding-top:0}
-.cc-steps--ruled li+li::before{top:-.4mm}
-.cc-steps--ruled{gap:4mm}
+/* steps: large light numerals */
+.cc-steps{gap:5mm 9mm}
+.cc-steps li{padding-left:11mm}
+.cc-steps li::before{content:counter(s,decimal-leading-zero);background:none;color:var(--brand);font-weight:400;font-size:17pt;letter-spacing:-.04em;
+  width:auto;height:auto;top:-1.6mm;line-height:1}
+.cc-steps--ruled li+li{border-top:0;padding-top:0} .cc-steps--ruled li+li::before{top:-1.6mm}
 /* timeline */
-.cc-timeline{background:var(--tint);border-radius:var(--radius);padding:4mm 4.6mm}
-.cc-timeline__value{font-weight:800;font-size:12pt;letter-spacing:-.02em;color:var(--brand-deep)}
+.cc-timeline{background:var(--tint);border-radius:var(--radius);padding:4.4mm 5mm}
+.cc-timeline__value{font-weight:500;font-size:12.5pt;letter-spacing:-.03em;color:var(--ink)}
+.cc-timeline__note{letter-spacing:.02em;text-transform:none;font-weight:500;font-size:7pt;color:var(--text)}
 /* do / do not */
-.cc-action{border:0;border-radius:var(--radius);padding:4mm}
+.cc-action{border:0;border-radius:var(--radius);padding:4.4mm}
 .cc-actions{align-items:start}
 .cc-action__note{border-top:0;padding-top:0}
-/* call to action */
-.cc-cta{background:var(--cta-bg);border-radius:var(--radius);padding:5mm 6mm}
-.cc-cta strong{font-weight:800;font-size:14pt;letter-spacing:-.02em;line-height:1.15}
-.cc-cta span{font-weight:600;margin-top:2mm}
+/* call to action: a deep field */
+.cc-cta{border-radius:var(--radius);padding:6mm 6.4mm 5.6mm}
+.cc-cta strong{font-weight:500;font-size:15pt;letter-spacing:-.03em;line-height:1.1;color:#fff}
+.cc-cta span{font-weight:500;margin-top:2.4mm;color:var(--accent);opacity:1}
 .cc-hero{border-radius:var(--radius)}
 .cc-locations{border-top:0;padding-top:0}
-/* DL cover panel: a full colour panel */
-.cc-panel-col:has(.cc-cover-title){background:var(--brand);color:#fff}
-.cc-panel-col:has(.cc-cover-title) .cc-logo{display:none}
-.cc-panel-col:has(.cc-cover-title) .cc-logo--reverse{display:block;width:auto;height:13mm;max-width:45mm;object-fit:contain}
-.cc-panel-col:has(.cc-cover-title) .cc-wordmark{color:#fff}
-.cc-panel-col:has(.cc-cover-title) .cc-eyebrow{color:#fff;opacity:.78}
-.cc-cover-title{font-weight:800;line-height:.96;letter-spacing:-.035em;color:#fff}
-.cc-panel-col:has(.cc-cover-title) .cc-subtitle{color:#fff;opacity:.9;font-weight:500}
-.cc-panel-col:has(.cc-cover-title) .cc-short-rule{background:#fff;opacity:.5}
-.cc-panel-col:has(.cc-cover-title) .cc-lead{color:#fff}
-.cc-panel-col:has(.cc-cover-title) .cc-cta{background:#fff;color:var(--brand-deep)}
-.cc-panel-col:has(.cc-cover-title) .cc-cta strong{color:var(--brand-deep)}
-.cc-panel-col:has(.cc-cover-title) .cc-fact{background:rgba(255,255,255,.14)}
-.cc-panel-col:has(.cc-cover-title) .cc-fact__value,.cc-panel-col:has(.cc-cover-title) .cc-fact__note{color:#fff}
-.cc-short-rule{height:3pt;width:12mm;border-radius:2pt}
-/* folio: in the margin, no rule */
+.cc-locations__rows .cc-eyebrow{padding-top:0}
+/* DL cover panel */
+.cc-panel-col--cover .cc-device{right:-22mm;bottom:-8mm;height:86%}
+.cc-panel-col--cover .cc-device span{font-size:180mm}
+.cc-panel-col--cover .cc-logo{display:none}
+.cc-panel-col--cover .cc-logo--reverse{display:block;width:auto;height:11mm;max-width:42mm;object-fit:contain}
+.cc-panel-col--cover .cc-wordmark{color:#fff}
+.cc-panel-col--cover .cc-eyebrow{color:var(--accent)}
+.cc-cover-title{font-weight:500;line-height:.97;letter-spacing:-.04em;color:#fff}
+.cc-cover-title em{color:var(--accent)}
+.cc-panel-col--cover .cc-subtitle{color:rgba(255,255,255,.78);font-weight:400}
+.cc-panel-col--cover .cc-short-rule{display:none}
+.cc-panel-col--cover .cc-lead{color:rgba(255,255,255,.92);font-size:10pt}
+.cc-panel-col--cover .cc-cta{background:#fff;color:var(--ink)} .cc-panel-col--cover .cc-cta::after{display:none}
+.cc-panel-col--cover .cc-cta strong{color:var(--ink)} .cc-panel-col--cover .cc-cta span{color:var(--brand)}
+.cc-panel-col--cover .cc-fact{background:rgba(255,255,255,.1)}
+.cc-panel-col--cover .cc-fact__value{color:#fff} .cc-panel-col--cover .cc-fact__note{color:rgba(255,255,255,.75)}
+.cc-panel-col--cover .cc-hero{opacity:.98}
+/* full-page cover: stacked statements, last line in the accent */
+.cc-cover{display:block}
+.cc-cover__field{position:absolute;inset:0}
+.cc-cover__field .cc-device{right:-38mm;bottom:-30mm;height:118%}
+.cc-cover__field .cc-device span{font-size:330mm}
+.cc-cover .cc-safe{color:#fff;justify-content:space-between}
+.cc-cover__top{display:flex;justify-content:space-between;align-items:center}
+.cc-cover__top .cc-logo{display:none} .cc-cover__top .cc-logo--reverse{display:block;width:auto;height:12mm;max-width:50mm;object-fit:contain}
+.cc-cover__top .cc-wordmark{color:#fff;font-size:13pt;font-weight:600}
+.cc-cover__top>span{font-size:8pt;font-weight:500;color:rgba(255,255,255,.75)}
+.cc-cover__statement{font-weight:500;font-size:50pt;line-height:.98;letter-spacing:-.045em;margin-top:auto;display:flex;flex-direction:column}
+.cc-cover__statement span:last-child{color:var(--accent)}
+.cc-cover__sub{font-size:12pt;line-height:1.4;color:rgba(255,255,255,.8);max-width:115mm;margin-top:6mm}
+.cc-cover__foot{display:flex;justify-content:space-between;font-size:7.6pt;font-weight:500;color:rgba(255,255,255,.7);margin-top:18mm}
+/* folio */
 .cc-folio{position:absolute;left:0;right:0;bottom:-8mm;margin:0;border-top:0;padding-top:0;display:flex;justify-content:space-between;
-  font-size:6.4pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+  font-size:7pt;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text)}
 /* layout rules */
 .cc-cta+*,.cc-medicare+*,.cc-callout+*,.cc-hero+*{border-top-color:transparent}
-.cc-swatch .cc-h3{font-weight:800}
+.cc-swatch .cc-h3{font-weight:600}
+
+/* business card: front is a deep field with the mark, back is white with the mark small in colour */
+.cc-card-front{color:#fff;position:absolute;inset:0}
+.cc-card-front .cc-device{right:-12mm;top:-8mm;height:150%;opacity:.1}
+.cc-card-front .cc-device span{font-size:90mm}
+.cc-card__front .cc-logo{display:none} .cc-card__front .cc-logo--reverse{display:block;width:auto;height:15mm;max-width:52mm;object-fit:contain}
+.cc-card__front .cc-wordmark{color:#fff;font-size:14pt;font-weight:600}
+.cc-card--back{background:#fff}
+.cc-card-stripe{display:none}
+.cc-card__back{padding-left:0}
+.cc-card-name{font-family:var(--font);font-weight:600;font-size:11pt;letter-spacing:-.02em;text-transform:none}
+.cc-card-role{font-size:7pt;font-weight:500;letter-spacing:0;text-transform:none;color:var(--brand);margin-top:.8mm}
+.cc-card-lines{font-size:6.8pt;line-height:1.55}
+.cc-card-lines b{color:var(--text);font-weight:500;width:3.6mm}
+.cc-card-mark{width:9mm;height:12mm;background:var(--brand);-webkit-mask:var(--mark) right bottom/contain no-repeat;mask:var(--mark) right bottom/contain no-repeat}
+/* letterhead: white page, a deep band along the foot carrying the contact line */
+.cc-letter-band{display:block;position:absolute;left:0;right:0;bottom:0;height:calc(var(--bleed) + 16mm);overflow:hidden;isolation:isolate;
+  background:radial-gradient(130% 400% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
+.cc-letter-band::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1}
+.cc-letter-band .cc-device{right:10mm;top:-30mm;height:400%;opacity:.12}
+.cc-letter-band .cc-device span{font-size:120mm}
+.cc-letter__logo .cc-logo{width:auto;height:12mm;max-width:50mm;object-fit:contain}
+.cc-letter__foot{position:absolute;left:0;right:0;bottom:calc(-1*var(--margin) + 6mm);color:rgba(255,255,255,.85);font-weight:500}
+.cc-letter__subject{font-size:12pt;font-weight:500;letter-spacing:-.02em}
+/* envelope: white front, a deep flap side */
+.cc-env--flap{background:none}
+.cc-env-field{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(130% 160% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
+.cc-env-field::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1}
+.cc-env-field .cc-device{right:-16mm;top:-20mm;height:170%}
+.cc-env-field .cc-device span{font-size:150mm}
+.cc-env__flaplogo .cc-logo--reverse{width:auto;height:13mm;max-width:50mm;object-fit:contain}
+.cc-env__flapline{color:var(--accent);opacity:1;font-weight:500;letter-spacing:-.01em;font-size:11pt}
+.cc-env__logo .cc-logo{width:auto;height:10mm;max-width:40mm;object-fit:contain}
+/* brand sheets */
+.cc-bs__dark{background:radial-gradient(130% 130% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
+.cc-bs__dark::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.55;z-index:-1}
+.cc-bs__dark .cc-device{left:-20mm;bottom:-30mm;height:140%}
+.cc-bs__dark .cc-device span{font-size:260mm}
+.cc-bs__dark .cc-logo--reverse,.cc-bs__light .cc-logo{width:auto;height:30mm;max-width:90mm;object-fit:contain}
+.cc-bs__band:first-child{background:var(--deep)}
+.cc-card-mark--none{background:none;-webkit-mask:none;mask:none;width:auto;height:auto}
+.cc-card-mark--none .cc-wordmark{font-size:8pt;font-weight:600;color:var(--brand)}

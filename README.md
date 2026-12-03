@@ -6,7 +6,7 @@ Documents look the same because they are all built the same way:
 
 1. **One design system** (`system/core.css`, `system/formats.json`), rebuilt from the printed myPod flyers so new documents match what the clinics already hand out: page sizes, one type scale, one spacing scale and a fixed set of blocks.
 2. **Swatch sets and brand packs.** `system/swatches/` holds ready-made colour sets, with Clinic Chimp teal as the default. `brands/<brand>/brand.json` names a set (or its own colours), the fonts, the logo and the clinic locations. A pack only sets values. It never adds layout.
-3. **Page templates** (`templates/a4.html`, `dl-trifold.html`, `business-card.html`) and **blocks** (`templates/blocks/`). A document is a list of blocks placed on pages or DL panels.
+3. **Page templates** (`templates/a4.html`, `dl-trifold.html`, `business-card.html`, `letterhead.html`, `envelope.html`, `brand-sheets.html`) and **blocks** (`templates/blocks/`). A document is a list of blocks placed on pages or DL panels.
 4. **Content** (a JSON file per document): the words, written to [`docs/writing-guide.md`](docs/writing-guide.md).
 5. **One renderer** (`scripts/render.mjs`): builds the PDF and a preview image per page, and fails if anything runs outside the safe area, a placeholder is left behind, or an em dash is used.
 
@@ -19,7 +19,9 @@ Every brand uses the editorial style (`system/editorial.css`, see [`docs/design-
 Every block works in both, so the same content file can be printed either way. A brand sets its default with `"style"`, and a document can override it with its own `"style"`.
 
 - **Editorial** (`system/editorial.css`): serif display type, hairlines and white space. The Clinic Chimp website look.
-- **Graphic** (`system/graphic.css`): a bolder brochure look. Heavy grotesque headings (Bricolage Grotesque, with Plus Jakarta Sans for reading), a full-colour masthead and cover panel, filled number badges, and colour tiles in place of rules. It brings its own fonts; a clinic can set its own with `fontsByStyle.graphic` in `brand.json`.
+- **Graphic** (`system/graphic.css`): the brand-studio look from the reference board in [`docs/visual-references.md`](docs/visual-references.md). One modern sans (Instrument Sans) with big regular-weight headlines, Instrument Serif italic in the accent colour for one word, a deep brand field with a soft gradient and film grain, the brand's own mark enlarged and cropped as a tonal device, `(01)` section numbers, rounded tint cards and large numerals. It brings its own fonts; a clinic can set its own with `fontsByStyle.graphic` in `brand.json`.
+
+The graphic style uses three extra brand values: `accent` (one vivid colour, from the swatch set if not given), `mark` (a white-on-transparent PNG of the logo's symbol, used as the device; without one the brand's initial is set huge) and the derived `deep` colour (the brand colour mixed toward black).
 
 Styles and their fonts are listed in `system/styles.json`.
 
@@ -60,6 +62,17 @@ A single document can try another swatch set with `"swatch": "plum"` at the top 
 Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
 
 Images and icons are looked up in `brands/<brand>/images/` (icons in `images/icons/`) or next to the content file.
+
+## Templates
+
+| Template | Format | Fields |
+|---|---|---|
+| `a4` | A4 handout or brochure | `pages[]`; optional `cover: {statement[], sub}` adds a full-colour cover sheet (the last statement line takes the accent) |
+| `dl-trifold` | DL tri-fold, two sides | `panels` |
+| `business-card` | 90 x 55 mm, front and back | name, role, quals, phone, email, website, line |
+| `letterhead` | A4 letter | `from{clinic, address, phone, email}`, date, `to[]`, subject, salutation, `paragraphs[]`, signoff, `signature{name, role}` |
+| `envelope` | DL envelope, front and flap | `returnAddress[]`, flapLine |
+| `brand-sheets` | A4 landscape, three sheets | title, sample, logoNote: typeface, colour (hex, RGB, CMYK) and logo |
 
 ## Make a document
 

@@ -23,16 +23,16 @@
           "type": "facts",
           "items": [
             {
-              "value": "Approx 10 minutes",
-              "note": "of treatment at each visit"
+              "value": "10 min",
+              "note": "each visit"
             },
             {
-              "value": "One session a week",
-              "note": "for the length of the course"
+              "value": "Weekly",
+              "note": "sessions"
             },
             {
-              "value": "Three then review",
-              "note": "often continued to six"
+              "value": "3 to 6",
+              "note": "in a course"
             }
           ]
         }

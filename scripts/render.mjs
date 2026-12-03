@@ -20,7 +20,7 @@ const fmt = formats[fmtKey]; if (!fmt) throw new Error('Unknown format: ' + fmtK
 const brandDir = path.join(root, 'brands', doc.brand);
 const brand = JSON.parse(fs.readFileSync(path.join(brandDir, 'brand.json'), 'utf8'));
 
-const mime = p => ({ '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' })[path.extname(p).toLowerCase()];
+const mime = p => ({ '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf' })[path.extname(p).toLowerCase()];
 const dataUri = p => `data:${mime(p)};base64,${fs.readFileSync(p).toString('base64')}`;
 const findImage = (v, sub) => { for (const p of [path.resolve(path.dirname(file), v), path.join(brandDir, 'images', sub, v), path.join(brandDir, 'images', v)]) if (fs.existsSync(p)) return p; throw new Error(`Image not found: ${v}`); };
 brand.logoUri = brand.logo ? dataUri(path.join(brandDir, brand.logo)) : null;
@@ -28,10 +28,10 @@ brand.logoReverseUri = brand.logoReverse ? dataUri(path.join(brandDir, brand.log
 for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i === r.clinics.length - 1; });
 
 // Keys a block partial may read. Missing ones are set to null so Mustache never borrows a value from the page or document.
-const KEYS = ['heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
+const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
   'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count'];
-const TYPES = ['prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta'];
+const TYPES = ['prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen'];
 const prep = (o, inBlock) => {
   if (Array.isArray(o)) return o.forEach(x => prep(x, inBlock));
   if (!o || typeof o !== 'object') return;
@@ -41,7 +41,7 @@ const prep = (o, inBlock) => {
     o.count ??= o.type === 'actions' ? ['do', 'dont', 'call'].filter(k => o[k]).length : (o.items || []).length;
     o.cols ??= 2; inBlock = true;
   }
-  if (Array.isArray(o.blocks) || Array.isArray(o.bottom)) inBlock = true; // pages and DL panels
+  if ((Array.isArray(o.blocks) || Array.isArray(o.bottom)) && !('first' in o)) inBlock = true; // DL panels (not A4 pages, which read the document's title)
   for (const [k, v] of Object.entries(o)) {
     if ((k === 'image' || k === 'icon') && typeof v === 'string' && !v.startsWith('data:')) o[k] = dataUri(findImage(v, k === 'icon' ? 'icons' : ''));
     if (Array.isArray(v)) o['has' + k[0].toUpperCase() + k.slice(1)] = v.length > 0;
@@ -50,22 +50,41 @@ const prep = (o, inBlock) => {
   if (inBlock) for (const k of KEYS) if (!(k in o)) o[k] = null;
 };
 const data = structuredClone(doc.data);
-if (data.pages) data.pages.forEach((p, i) => { p.first = i === 0; p.last = i === data.pages.length - 1; });
+if (data.pages) data.pages.forEach((p, i) => { p.first = i === 0; p.last = i === data.pages.length - 1; p.number = i + 1; p.pageCount = data.pages.length; });
+// *word* in a title becomes the accent (italic serif in the editorial style).
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+data.titleHtml = esc(data.title || '').replace(/\*([^*]+)\*/g, '<em>$1</em>'); data.docTitle = (data.title || '').replace(/\*/g, '');
+// Number the headed sections in reading order (shown as 01, 02 in the editorial style).
+let sec = 0; const number = o => { if (Array.isArray(o)) return o.forEach(number); if (!o || typeof o !== 'object') return; if (o.type && o.heading) o.num ??= String(++sec).padStart(2, '0'); for (const v of Object.values(o)) number(v); };
+number(data.pages || [data.inside, data.outside]);
 prep(data, false);
 
 const partials = {}; const bdir = path.join(root, 'templates/blocks');
 for (const f of fs.readdirSync(bdir)) partials[path.basename(f, '.html')] = fs.readFileSync(path.join(bdir, f), 'utf8');
 const body = Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand }, partials);
 
-const fontDir = path.dirname(require.resolve(brand.font.package + '/package.json')) + '/files';
-const fonts = brand.font.weights.map(w => `@font-face{font-family:"${brand.font.family}";font-weight:${w};src:url(${dataUri(`${fontDir}/${brand.font.file}-latin-${w}-normal.woff2`)}) format("woff2")}`).join('\n');
+const faces = [brand.font, ...(brand.displayFont ? [brand.displayFont] : [])];
+// A font is either a @fontsource package, or the clinic's own files in brands/<brand>/fonts ({ "files": { "400": "Name-Regular.woff2", "400italic": ... } }).
+const fonts = faces.flatMap(f => {
+  if (f.files) return Object.entries(f.files).map(([k, file]) => `@font-face{font-family:"${f.family}";font-weight:${parseInt(k)};font-style:${k.includes('italic') ? 'italic' : 'normal'};src:url(${dataUri(path.join(brandDir, 'fonts', file))})}`);
+  const dir = path.dirname(require.resolve(f.package + '/package.json')) + '/files';
+  return f.weights.flatMap(w => (f.italic ? ['normal', 'italic'] : ['normal']).map(st => `@font-face{font-family:"${f.family}";font-weight:${w};font-style:${st};src:url(${dataUri(`${dir}/${f.file}-latin-${w}-${st}.woff2`)}) format("woff2")}`)); }).join('\n');
+// Colours: shared base, then the brand's swatch set (or the document's own choice), then the brand's own overrides.
+const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const swatchName = doc.swatch || brand.swatch || 'clinic-chimp-teal';
+const swatch = swatchName === 'custom' ? {} : readJson(path.join(root, 'system/swatches', swatchName + '.json')).colours;
+const { _note, ...baseColours } = readJson(path.join(root, 'system/swatches/_base.json'));
+const vars = { ...baseColours, ...swatch, ...(doc.swatch ? {} : brand.colours || {}) };
+vars['cta-bg'] ??= vars.brand;
+const brandCss = `:root{--font:"${brand.font.family}";--font-display:"${(brand.displayFont || brand.font).family}";${Object.entries(vars).map(([k, v]) => `--${k}:${v}`).join(';')}}`;
 const W = fmt.width + 2 * fmt.bleed, H = fmt.height + 2 * fmt.bleed;
 const html = `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>${doc.slug}</title><style>
 ${fonts}
 @page{size:${W}mm ${H}mm;margin:0}
 :root{--trim-w:${fmt.width}mm;--trim-h:${fmt.height}mm;--bleed:${fmt.bleed}mm;--margin:${fmt.margin}mm}
 ${fs.readFileSync(path.join(root, 'system/core.css'), 'utf8')}
-${fs.readFileSync(path.join(brandDir, 'brand.css'), 'utf8')}
+${brand.style ? fs.readFileSync(path.join(root, 'system', brand.style + '.css'), 'utf8') : ''}
+${brandCss}
 </style></head><body>${body}</body></html>`;
 
 fs.mkdirSync(outDir, { recursive: true });
@@ -81,8 +100,8 @@ const problems = await page.evaluate(() => {
   document.querySelectorAll('.cc-sheet').forEach((s, i) => {
     for (const box of s.querySelectorAll('.cc-safe, .cc-panel-col')) {
       const r = box.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(box).paddingBottom);
-      for (const el of box.querySelectorAll('*')) { const e = el.getBoundingClientRect();
-        if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || e.right > r.right + 1)) { out.push(`page ${i + 1}: content runs past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
+      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio')) continue; const e = el.getBoundingClientRect();
+        if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || e.right > r.right + 1)) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
     }
     for (const el of s.querySelectorAll('*')) if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow === 'hidden' && !el.classList.contains('cc-sheet')) out.push(`page ${i + 1}: text is cut off`);
   });

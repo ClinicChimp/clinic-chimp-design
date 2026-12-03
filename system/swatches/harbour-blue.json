@@ -1,0 +1,14 @@
+{
+  "name": "harbour-blue",
+  "label": "Harbour blue",
+  "note": "Clear clinical blue for practices with blue branding.",
+  "colours": {
+    "brand": "#1F5F99",
+    "brand-deep": "#16446E",
+    "brand-mid": "#749EC3",
+    "tint": "#F3F6F9",
+    "tint-deep": "#DDE6EE",
+    "line-strong": "#CAD1D8",
+    "cta-bg": "#1F5F99"
+  }
+}

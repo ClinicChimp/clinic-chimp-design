@@ -98,5 +98,42 @@
         }
       ]
     }
-  ]
+  ],
+  "style": "editorial",
+  "displayFont": {
+    "package": "@fontsource/newsreader",
+    "family": "Newsreader",
+    "file": "newsreader",
+    "weights": [
+      400,
+      500
+    ],
+    "italic": true
+  },
+  "swatch": "custom",
+  "colours": {
+    "brand": "#187CB5",
+    "brand-deep": "#12608E",
+    "brand-mid": "#68A9CE",
+    "tint": "#F2F8FC",
+    "tint-deep": "#E2EEF5",
+    "border": "#DBE6EE",
+    "ink": "#10222E",
+    "ink-body": "#1C2B36",
+    "text": "#63717D",
+    "page": "#FFFFFF",
+    "alert": "#B3261E",
+    "alert-tint": "#FDF3F2",
+    "alert-line": "#EFCECB",
+    "ok": "#1E7A5A",
+    "ok-tint": "#F0F8F5",
+    "ok-line": "#CFE7DD",
+    "medicare-1": "#0A8F4D",
+    "medicare-2": "#06733B",
+    "badge-private": "#6B3FA0",
+    "badge-concession": "#C2620E",
+    "line-strong": "#C6D6E2",
+    "cta-bg": "#187CB5"
+  },
+  "_colourNote": "Sampled from the printed myPod flyers (Sep 2026)."
 }

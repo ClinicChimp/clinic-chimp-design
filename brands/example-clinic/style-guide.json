@@ -1,0 +1,104 @@
+{
+  "template": "a4",
+  "brand": "example-clinic",
+  "slug": "example-clinic-style-guide",
+  "data": {
+    "eyebrow": "Style guide",
+    "title": "Harbourside Foot Clinic *style guide*",
+    "subtitle": "Colours, type and parts for every printed document",
+    "cta": {
+      "text": "Every document is built from these parts. Nothing is styled by hand."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "lead": true,
+            "paragraphs": [
+              "These are the colours, type and layout parts Clinic Chimp uses for Harbourside Foot Clinic's handouts, flyers, price lists and stationery. The brand colour comes from the logo (#e07040)."
+            ]
+          },
+          {
+            "type": "swatches",
+            "heading": "Colour",
+            "divided": true,
+            "items": [
+              {
+                "title": "Brand",
+                "value": "#C35120",
+                "note": "Headings, accents, links, call to action"
+              },
+              {
+                "title": "Brand deep",
+                "value": "#8C3A17",
+                "note": "Small text on tints"
+              },
+              {
+                "title": "Brand mid",
+                "value": "#D3A48F",
+                "note": "Rules and timeline lines"
+              },
+              {
+                "title": "Tint",
+                "value": "#F9F5F3",
+                "note": "Panels and callouts"
+              }
+            ]
+          },
+          {
+            "type": "specimen",
+            "heading": "Type",
+            "divided": true,
+            "display": "Harbourside <em>in print</em>",
+            "displayNote": "Display: Newsreader, regular and italic",
+            "headingSample": "Section heading",
+            "bodySample": "Body text is set at 9 point with generous line spacing, so it stays easy to read for every patient.",
+            "bodyNote": "Body: Geist"
+          },
+          {
+            "type": "facts",
+            "heading": "Parts",
+            "divided": true,
+            "items": [
+              {
+                "value": "3 to 6 months",
+                "note": "fact tiles"
+              },
+              {
+                "value": "Once a week",
+                "note": "for key numbers"
+              },
+              {
+                "value": "Two visits",
+                "note": "at a glance"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "title": "Numbered steps",
+                "text": "For anything a patient does in order."
+              },
+              {
+                "title": "Short and specific",
+                "text": "One action per step, with the reason."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "kind": "alert",
+            "label": "Safety and urgent advice",
+            "paragraphs": [
+              "Alert callouts are kept for what a patient must act on."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

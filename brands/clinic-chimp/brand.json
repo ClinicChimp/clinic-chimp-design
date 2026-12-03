@@ -16,5 +16,18 @@
   "website": "clinicchimp.com",
   "clinicCountWords": "",
   "regionsLine": "",
-  "regions": []
+  "regions": [],
+  "style": "editorial",
+  "displayFont": {
+    "package": "@fontsource/newsreader",
+    "family": "Newsreader",
+    "file": "newsreader",
+    "weights": [
+      400,
+      500
+    ],
+    "italic": true
+  },
+  "swatch": "clinic-chimp-teal",
+  "colours": {}
 }

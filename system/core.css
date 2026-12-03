@@ -186,3 +186,12 @@ strong,b{font-weight:600;color:var(--ink)}
 /* narrow DL panels */
 .cc-panel-col .cc-fact{padding:2.4mm 1.4mm} .cc-panel-col .cc-fact__value{font-size:8.4pt}
 .cc-panel-col .cc-lead{font-size:9.8pt}
+/* parts that only the editorial style shows */
+.cc-topbar,.cc-folio{display:none}
+.cc-num{display:none}
+.cc-title em,.cc-cover-title em{font-style:normal;color:var(--brand)}
+/* style guide parts */
+.cc-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.cc-swatch__chip{height:16mm;border-radius:var(--radius-sm);border:var(--hair) solid rgba(0,0,0,.08);margin-bottom:1.6mm}
+.cc-swatch .cc-caption{margin-top:.4mm}
+.cc-specimen{display:flex;flex-direction:column;gap:1.4mm}

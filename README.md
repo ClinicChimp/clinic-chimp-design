@@ -5,10 +5,24 @@ The single source for every printed or PDF document made for Clinic Chimp and th
 Documents look the same because they are all built the same way:
 
 1. **One design system** (`system/core.css`, `system/formats.json`), rebuilt from the printed myPod flyers so new documents match what the clinics already hand out: page sizes, one type scale, one spacing scale and a fixed set of blocks.
-2. **Brand packs** (`brands/<brand>/`): colours, font, logo, clinic locations. A pack only sets values. It never adds layout.
+2. **Swatch sets and brand packs.** `system/swatches/` holds ready-made colour sets, with Clinic Chimp teal as the default. `brands/<brand>/brand.json` names a set (or its own colours), the fonts, the logo and the clinic locations. A pack only sets values. It never adds layout.
 3. **Page templates** (`templates/a4.html`, `dl-trifold.html`, `business-card.html`) and **blocks** (`templates/blocks/`). A document is a list of blocks placed on pages or DL panels.
 4. **Content** (a JSON file per document): the words, written to [`docs/writing-guide.md`](docs/writing-guide.md).
 5. **One renderer** (`scripts/render.mjs`): builds the PDF and a preview image per page, and fails if anything runs outside the safe area, a placeholder is left behind, or an em dash is used.
+
+## Style
+
+Every brand uses the editorial style (`system/editorial.css`, see [`docs/design-brief.md`](docs/design-brief.md)): an oversized serif title with an italic accent (write `*word*` in the title), numbered sections, hairline structure and large serif numerals. `system/core.css` holds the shared structure underneath it.
+
+## Onboarding a clinic
+
+```
+node scripts/new-brand.mjs harbourside --name "Harbourside Foot Clinic" --logo ~/logo.png --website www.example.com.au
+```
+
+This makes `brands/harbourside/`, takes the brand colour from the logo (darkened if needed so text in it passes WCAG AA on white), builds the full palette, and renders `harbourside-style-guide.pdf`. Options: `--colour "#1F5F99"` or `--swatch eucalyptus` to choose colours instead, `--font-package @fontsource/inter --font-family Inter` or `--font-dir <folder of .woff2>` for the clinic's own fonts, `--logo-reverse` for a white logo. Then add the clinic's locations to `regions` in `brand.json`. `brands/example-clinic` is a made-up clinic created this way.
+
+A single document can try another swatch set with `"swatch": "plum"` at the top of its content file.
 
 ## Blocks
 
@@ -31,7 +45,8 @@ Documents look the same because they are all built the same way:
 | `medicare` | The green Medicare price panel | PACT Medicare panel |
 | `pair` | Two columns of blocks side by side | PACT pricing beside Medicare |
 | `clinics` | Every clinic with host and phone (DL panel) | PACT DL "Fourteen clinics" |
-| `cta` | The blue "Ask your myPod Podiatrist" band | Every flyer |
+| `cta` | The call to action band | Every flyer |
+| `swatches`, `specimen` | Colour chips and type samples, for style guides | |
 
 Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
 
@@ -52,7 +67,8 @@ Output goes to `out/`: the PDF, the HTML it was made from, and a PNG of each pag
 | Pack | Used for |
 |---|---|
 | `mypod` | myPod Podiatry patient documents, flyers, price lists and stationery. Fourteen clinics, from the PACT DL brochure (Sep 2026) |
-| `clinic-chimp` | Clinic Chimp platform material. No logo file yet, so the name is set as a wordmark |
+| `clinic-chimp` | Clinic Chimp platform material, teal swatch set. No logo file yet, so the name is set as a wordmark |
+| `example-clinic` | A made-up clinic, made with `new-brand.mjs` from a test logo |
 
 Add a clinic by copying a pack folder and changing its values.
 

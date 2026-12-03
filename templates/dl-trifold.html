@@ -5,7 +5,7 @@ Each panel: {eyebrow, heading, blocks[], bottom[]}. Outside reads: inner flap, b
   {{#outside}}{{> panel}}{{/outside}}
   <div class="cc-panel-col">
     <div style="display:flex;justify-content:flex-end">{{> logo}}</div>
-    <div class="cc-panel-head" style="margin-top:3mm"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-cover-title">{{title}}</h1>{{#subtitle}}<p class="cc-subtitle" style="font-size:9.4pt">{{subtitle}}</p>{{/subtitle}}<div class="cc-short-rule"></div></div>
+    <div class="cc-panel-head" style="margin-top:3mm"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-cover-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="cc-subtitle" style="font-size:9.4pt">{{subtitle}}</p>{{/subtitle}}<div class="cc-short-rule"></div></div>
     {{#cover}}{{#lead}}<p class="cc-lead">{{lead}}</p>{{/lead}}{{#blocks}}{{> block}}{{/blocks}}{{/cover}}
     <div class="cc-end">{{#cta}}<div class="cc-cta"><strong>{{text}}</strong><span>{{#sub}}{{sub}}{{/sub}}{{^sub}}{{brand.website}}{{/sub}}</span></div>{{/cta}}</div>
   </div>

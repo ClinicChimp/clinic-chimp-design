@@ -2,14 +2,16 @@
 Fields: eyebrow, title, subtitle, pages[{blocks[]}], cta{text, sub}, showLocations, badge (private|concession), footnote -->
 {{#pages}}
 <section class="cc-sheet"><div class="cc-safe">
+  <div class="cc-topbar">{{> logo}}<span>{{eyebrow}}</span></div>
   {{#first}}
   <header class="cc-masthead">
-    <div class="cc-masthead__text"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-title">{{title}}</h1>{{#subtitle}}<p class="cc-subtitle">{{subtitle}}</p>{{/subtitle}}</div>
+    <div class="cc-masthead__text"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="cc-subtitle">{{subtitle}}</p>{{/subtitle}}</div>
     {{> logo}}
   </header>
   <div class="cc-masthead-rule"></div>
   {{/first}}
   {{#blocks}}{{> block}}{{/blocks}}
   {{#last}}{{> closing}}{{/last}}
+  <div class="cc-folio"><span>{{docTitle}}</span><span>{{number}} / {{pageCount}}</span></div>
 </div></section>
 {{/pages}}

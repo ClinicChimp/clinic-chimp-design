@@ -1,0 +1,14 @@
+{
+  "name": "eucalyptus",
+  "label": "Eucalyptus",
+  "note": "Muted green, calm and natural.",
+  "colours": {
+    "brand": "#4A6B4F",
+    "brand-deep": "#354D39",
+    "brand-mid": "#8FA593",
+    "tint": "#F4F8F5",
+    "tint-deep": "#E1EAE2",
+    "line-strong": "#CAD8CC",
+    "cta-bg": "#4A6B4F"
+  }
+}

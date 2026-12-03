@@ -5,7 +5,7 @@
   "_note": "New content written to the writing guide, to show the voice on a topic with no existing flyer. Clinical wording is a draft for a Podiatrist to check before it is printed.",
   "data": {
     "eyebrow": "Heel pain",
-    "title": "Plantar heel pain",
+    "title": "Plantar *heel pain*",
     "subtitle": "Why your heel hurts first thing, and what settles it",
     "cta": {
       "text": "Ask your myPod Podiatrist which parts of this plan suit you."
@@ -61,16 +61,8 @@
               },
               {
                 "title": "Change the load, not stop",
-                "text": "Swap some walking or running for cycling or swimming while it settles, rather than resting completely."
+                "text": "Swap some walking or running for cycling or swimming while it settles. If the basics have not helped after six to eight weeks, orthoses, taping or shockwave are the next step."
               }
-            ]
-          },
-          {
-            "type": "callout",
-            "kind": "info",
-            "label": "If it is not improving",
-            "paragraphs": [
-              "Orthoses, taping and shockwave are the next options if the basics have not helped after six to eight weeks."
             ]
           },
           {

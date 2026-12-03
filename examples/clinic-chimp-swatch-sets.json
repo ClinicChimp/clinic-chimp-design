@@ -1,0 +1,193 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "slug": "clinic-chimp-swatch-sets",
+  "data": {
+    "eyebrow": "Swatch sets",
+    "title": "Colour *swatch sets*",
+    "subtitle": "Six ready-made sets, one system",
+    "cta": {
+      "text": "New clinics can also have a set made from their own logo."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "lead": true,
+            "paragraphs": [
+              "Clinic Chimp teal is the default. A clinic can pick any of these sets instead, or have a set made from its own logo when it joins. Only the colours change: layout, type and every part stay the same, so documents from any clinic read the same way."
+            ]
+          },
+          {
+            "type": "swatches",
+            "heading": "Clinic Chimp teal",
+            "divided": true,
+            "items": [
+              {
+                "title": "Brand",
+                "value": "#176B69",
+                "note": "The default. Clinic Chimp's own colour, from the public site."
+              },
+              {
+                "title": "Brand deep",
+                "value": "#104E4D",
+                "note": ""
+              },
+              {
+                "title": "Brand mid",
+                "value": "#7FB2AE",
+                "note": ""
+              },
+              {
+                "title": "Tint",
+                "value": "#F3F1E8",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "type": "swatches",
+            "heading": "Eucalyptus",
+            "divided": true,
+            "items": [
+              {
+                "title": "Brand",
+                "value": "#4A6B4F",
+                "note": "Muted green, calm and natural."
+              },
+              {
+                "title": "Brand deep",
+                "value": "#354D39",
+                "note": ""
+              },
+              {
+                "title": "Brand mid",
+                "value": "#8FA593",
+                "note": ""
+              },
+              {
+                "title": "Tint",
+                "value": "#F4F8F5",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "type": "swatches",
+            "heading": "Graphite",
+            "divided": true,
+            "items": [
+              {
+                "title": "Brand",
+                "value": "#2F3B45",
+                "note": "Near-black with a cool cast, for monochrome brands."
+              },
+              {
+                "title": "Brand deep",
+                "value": "#222A32",
+                "note": ""
+              },
+              {
+                "title": "Brand mid",
+                "value": "#6C7B88",
+                "note": ""
+              },
+              {
+                "title": "Tint",
+                "value": "#F4F6F8",
+                "note": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "swatches",
+            "heading": "Harbour blue",
+            "divided": true,
+            "items": [
+              {
+                "title": "Brand",
+                "value": "#1F5F99",
+                "note": "Clear clinical blue for practices with blue branding."
+              },
+              {
+                "title": "Brand deep",
+                "value": "#16446E",
+                "note": ""
+              },
+              {
+                "title": "Brand mid",
+                "value": "#749EC3",
+                "note": ""
+              },
+              {
+                "title": "Tint",
+                "value": "#F3F6F9",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "type": "swatches",
+            "heading": "Plum",
+            "divided": true,
+            "items": [
+              {
+                "title": "Brand",
+                "value": "#6A3D6E",
+                "note": "Deep plum, distinctive without being loud."
+              },
+              {
+                "title": "Brand deep",
+                "value": "#4C2C4F",
+                "note": ""
+              },
+              {
+                "title": "Brand mid",
+                "value": "#A483A7",
+                "note": ""
+              },
+              {
+                "title": "Tint",
+                "value": "#F8F4F9",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "type": "swatches",
+            "heading": "Terracotta",
+            "divided": true,
+            "items": [
+              {
+                "title": "Brand",
+                "value": "#A8502F",
+                "note": "Warm clay, for practices with warm branding."
+              },
+              {
+                "title": "Brand deep",
+                "value": "#793A22",
+                "note": ""
+              },
+              {
+                "title": "Brand mid",
+                "value": "#C89E8F",
+                "note": ""
+              },
+              {
+                "title": "Tint",
+                "value": "#F9F5F3",
+                "note": ""
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Harbourside Foot Clinic",
+  "style": "editorial",
+  "swatch": "custom",
+  "colours": {
+    "brand": "#C35120",
+    "brand-deep": "#8C3A17",
+    "brand-mid": "#D3A48F",
+    "tint": "#F9F5F3",
+    "tint-deep": "#EEE2DD",
+    "line-strong": "#D8CECA",
+    "cta-bg": "#C35120"
+  },
+  "_colourSource": "the logo (#e07040)",
+  "font": {
+    "package": "@fontsource/geist",
+    "family": "Geist",
+    "file": "geist",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "displayFont": {
+    "package": "@fontsource/newsreader",
+    "family": "Newsreader",
+    "file": "newsreader",
+    "weights": [
+      400,
+      500
+    ],
+    "italic": true
+  },
+  "logo": "logo.png",
+  "logoReverse": null,
+  "website": "www.example.com.au",
+  "clinicCountWords": "",
+  "regionsLine": "",
+  "regions": []
+}

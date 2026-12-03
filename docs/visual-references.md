@@ -16,7 +16,7 @@ Never copy another brand's logo, artwork, layout or wording. Take the principles
 - **Extreme contrast of scale.** A headline of 40 to 90 points sits next to body or caption text of 7 to 9 points. Nothing in between competes.
 - **Short stacked statements.** "Complete care. Every setting. Every step." Three short lines with full stops, the last one in the accent colour. This is how a cover or a back panel speaks.
 - **One face, emphasis by colour.** Konrad ruled out the serif italic accent word (2026-12-03: it looks AI-made). Use the accent or brand colour, or a step in scale, in the same face.
-- Small labels in sentence case or light tracking, like "(01) Risk vs adherence" or "Typography / Color palette". Quiet, not shouty caps everywhere.
+- Small labels in sentence case, quiet, not shouty caps. No "(01)" style section numbers (Konrad, 2026-12-03).
 
 ### Colour
 - **A deep, rich base colour** for full-bleed fields: deep green (#0A3A3A, #005450), navy (#283A97, #1A154C).

@@ -14,7 +14,7 @@ Documents look the same because they are all built the same way:
 
 **Clinic Chimp in the graphic style is the default for everything** (Konrad, 2026-12-03). A content file with no `brand` uses `clinic-chimp`, and a brand with no `style` uses `graphic`.
 
-- **Graphic** (`system/graphic.css`): the brand-studio look from the reference board in [`docs/visual-references.md`](docs/visual-references.md). One modern sans (Instrument Sans) with big regular-weight headlines, a deep brand field with a soft gradient and film grain, and the brand's mark, a crisp vector, enlarged and cropped off the edge as a tonal device. Sections are numbered `(01)`, with rounded tint cards and large numerals. **Emphasis is colour and scale only, never italics**: `*word*` in a title sets that word in the accent colour, in the same face and weight.
+- **Graphic** (`system/graphic.css`): the brand-studio look from the reference board in [`docs/visual-references.md`](docs/visual-references.md). One modern sans (Instrument Sans) with big regular-weight headlines, a deep brand field with a soft gradient and film grain, and the brand's mark, a crisp vector, enlarged and cropped off the edge as a tonal device. Plain section headings (no section numbers), rounded tint cards and large step numerals. **Emphasis is colour and scale only, never italics**: `*word*` in a title sets that word in the accent colour, in the same face and weight.
 - **Editorial** (`system/editorial.css`): serif display type, hairlines and white space. Kept for comparison.
 
 **Typography is fixed.** A clinic changes only its colours, by choosing a swatch set (`system/swatches/`) for the brand or per document with `"swatch"`. That is the one setting the platform will offer when generating documents.

@@ -42,11 +42,10 @@ strong,b{font-weight:600}
 .cc-masthead-rule{display:none}
 .cc-lead{color:var(--ink);font-size:var(--t-lead);line-height:1.45;font-weight:400;letter-spacing:-.01em;max-width:150mm}
 
-/* section heads: a small (01) label, then a large regular-weight heading */
+/* section heads: a large regular-weight heading, no number (Konrad, 2026-12-03) */
 .cc-block--divided{border-top:0;padding-top:1.5mm}
 .cc-h2{font-weight:500;font-size:var(--t-h2);letter-spacing:-.03em;line-height:1.05;display:flex;gap:3mm;align-items:baseline;color:var(--ink)}
-.cc-num{display:inline;font-size:7.4pt;font-weight:500;letter-spacing:0;color:var(--text);transform:translateY(-.3mm)}
-.cc-num::before{content:"("} .cc-num::after{content:")"}
+.cc-num{display:none}
 .cc-h3{font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .cc-eyebrow{font-size:7.6pt;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--brand-deep,var(--brand))}
 .cc-eyebrow--muted{color:var(--text)}

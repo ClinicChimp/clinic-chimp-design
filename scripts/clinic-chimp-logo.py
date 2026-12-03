@@ -1,4 +1,4 @@
-"""Builds the Clinic Chimp logo as vector SVG files.
+"""Builds the Clinic Chimp logo as vector SVG files. Marks: --mark heart|smile|sockets.
 
 A geometric chimp face (head, small ears, a face window) whose eyes are two C's,
 so the face reads CC. The C's in the face and the C's in the wordmark are the
@@ -27,8 +27,9 @@ from fontTools.pens.transformPen import TransformPen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(ROOT, 'node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff2')
-args = [a for a in sys.argv[1:] if not a.startswith('--')]
+args = [a for i, a in enumerate(sys.argv[1:]) if not a.startswith('--') and not sys.argv[i].startswith('--')]
 STYLE = args[0] if args else 'rounded'  # Konrad chose rounded, 2026-12-03
+MARK = sys.argv[sys.argv.index('--mark') + 1] if '--mark' in sys.argv else 'smile'
 OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(ROOT, 'brands', 'clinic-chimp')
 if STYLE not in ('square', 'rounded', 'taper'):
     sys.exit('style must be square, rounded or taper')
@@ -75,29 +76,40 @@ def c_path(style):
 
 C_D = c_path(STYLE)
 
-# The mark, drawn on a 100 x 100 grid. Head and ears are the solid shape; the
-# face window (two brow circles and a muzzle) is cut out of it; the eyes are
-# the two C's drawn back in the solid colour. Ears are small so the mark sits
-# well in a square.
-SOLID = '<circle cx="50" cy="52" r="34"/><circle cx="19.5" cy="47" r="8.5"/><circle cx="80.5" cy="47" r="8.5"/>'
-FACE = '<circle cx="39.5" cy="45" r="13.8"/><circle cx="60.5" cy="45" r="13.8"/><ellipse cx="50" cy="66" rx="21" ry="14"/>'
-EYE_H = 14                 # height of each C in the face
-es = EYE_H / 740
+# The mark, drawn on a 100 x 100 grid. Layers are cut into one another in
+# order: "ink" draws in the logo colour, "hole" cuts back to the background.
+# Each eye is the wordmark's rounded C: same opening and proportions, drawn
+# heavier so it holds at icon size.
+def c_eye(cx, cy, col, rx=6.6, ry=7.4, sw=5.4, end=36):
+    t0, t1 = math.radians(end), math.radians(-end)
+    x0, y0 = cx + rx * math.cos(t0), cy + ry * math.sin(t0)
+    x1, y1 = cx + rx * math.cos(t1), cy + ry * math.sin(t1)
+    return (f'<path d="M{x0:.2f} {y0:.2f} A{rx} {ry} 0 1 1 {x1:.2f} {y1:.2f}" fill="none" '
+            f'stroke="{col}" stroke-width="{sw}" stroke-linecap="round"/>')
 
 
-def eye(cx, cy):
-    # font units (y up) to the grid (y down), centred on (cx, cy)
-    return (f'<path transform="translate({cx - 374 * es:.3f} {cy + 360 * es:.3f}) scale({es:.5f} {-es:.5f})" d="{C_D}"/>')
-
-
-EYES = eye(39.5, 45.5) + eye(60.5, 45.5)
-BOX = (11, 18, 78, 68)       # x, y, w, h of the mark's ink
+HEAD = ('<circle cx="18.5" cy="50" r="9.5"/><circle cx="81.5" cy="50" r="9.5"/>'
+        '<circle cx="50" cy="51" r="34"/>')
+# a chimp's heart-shaped face: two brow lobes dipping at the centre, flowing into a broad muzzle
+FACE = ('<path d="M50 33.5 C45 27.5 28 27 25.5 40.5 C24 49 28 54 29.5 57.5 C26 63 26.5 76 38 80.5 '
+        'C44 82.6 56 82.6 62 80.5 C73.5 76 74 63 70.5 57.5 C72 54 76 49 74.5 40.5 C72 27 55 27.5 50 33.5Z"/>')
+NOSE = '<ellipse cx="45.6" cy="65.5" rx="1.9" ry="1.5"/><ellipse cx="54.4" cy="65.5" rx="1.9" ry="1.5"/>'
+SMILE = '<path d="M42 72 Q50 76 58 72" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'
+MUZZLE = '<path d="M31 66 C31 58 40 56 50 56 C60 56 69 58 69 66 C69 75 60 79 50 79 C40 79 31 75 31 66Z"/>'
+MARKS = {
+    'heart': [('ink', HEAD), ('hole', FACE), ('ink', c_eye(38.6, 45, '#fff') + c_eye(61.4, 45, '#fff') + NOSE)],
+    'smile': [('ink', HEAD), ('hole', FACE), ('ink', c_eye(38.6, 45, '#fff') + c_eye(61.4, 45, '#fff') + SMILE)],
+    'sockets': [('ink', HEAD), ('hole', c_eye(38.5, 44.5, '#000', 7.8, 8.8, 7.2) + c_eye(61.5, 44.5, '#000', 7.8, 8.8, 7.2) + MUZZLE),
+                ('ink', '<ellipse cx="45.8" cy="64" rx="1.8" ry="1.4"/><ellipse cx="54.2" cy="64" rx="1.8" ry="1.4"/>')],
+}
+LAYERS = MARKS[MARK]
+BOX = (9, 17, 82, 68)        # x, y, w, h of the mark's ink
 
 
 def mark(fill, uid, ox=0, oy=0, s=1):
     t = f'translate({ox} {oy}) scale({s}) translate({-BOX[0]} {-BOX[1]})'
     return (f'<defs><mask id="m{uid}" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="4000" height="4000">'
-            f'<g transform="{t}"><g fill="#fff">{SOLID}</g><g fill="#000">{FACE}</g><g fill="#fff">{EYES}</g></g></mask></defs>'
+            f'<g transform="{t}">' + ''.join(f'<g fill="{"#fff" if k == "ink" else "#000"}">{v}</g>' for k, v in LAYERS) + '</g></mask></defs>'
             f'<g mask="url(#m{uid})"><rect x="-1000" y="-1000" width="4000" height="4000" fill="{fill}"/></g>')
 
 

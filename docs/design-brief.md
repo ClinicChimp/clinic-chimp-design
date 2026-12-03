@@ -42,9 +42,9 @@ These templates are the parts every future brochure, flyer and catalogue is buil
 - **Profession is a placeholder.** Any clinic may be Podiatry, Physiotherapy, Chiropractic or another discipline, so content writes `{profession}`, `{professions}` and `{discipline}` (from `clinic.profession`, `professionPlural`, `discipline`; defaults Podiatrist, Podiatrists, Podiatry). The render refuses content that names a profession literally unless the brand fixes one.
 - **DL panels flow from the top.** Nothing is pinned to the foot of an inside panel, which left holes mid-panel.
 
-## The Clinic Chimp mark (Konrad, 2026-12-03, reworked sharper)
+## The Clinic Chimp mark (Konrad, 2026-12-03)
 
-A chimp face whose eyes are two C's, so it reads CC. Every C, in the face and in the name, is Instrument Sans SemiBold's own C with flat cut ends, and every shape is exact geometry (circles, straight lines), no hand-drawn curves. Three options: `--mark geometric` (default), `faceted`, `monogram`. Built by `scripts/clinic-chimp-logo.py` into `logo.svg`, `logo-reverse.svg` and `mark.svg`; always vector, never a raster or a blurred copy.
+A geometric chimp face: a round head, two ears, a face window cut from two brow circles and a wide muzzle, and two round eyes. Konrad tried C-shaped eyes and several sharper reworks and preferred this first version, so it stays, with subtle refinements only: smaller ears so it fits a square, a slightly fuller muzzle, and eyes a touch larger and lower. Built by `scripts/clinic-chimp-logo.py` into `logo.svg`, `logo-reverse.svg`, `mark.svg` and `icon.svg`; always vector, never a raster or a blurred copy.
 
 ## Colour
 

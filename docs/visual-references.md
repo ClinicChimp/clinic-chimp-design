@@ -4,7 +4,7 @@ Konrad's reference board (3 December 2026). This is the level of art direction e
 
 Sources:
 - NOVA Healthcare brand identity, Behance: https://www.behance.net/gallery/252663517/NOVA-Healthcare/modules/1467642583 and https://www.behance.net/gallery/252663517/NOVA-Healthcare/modules/1474452211
-- 16 screenshots Konrad shared (medical brochure in Instrument Sans, Willow Medical Practice stationery, Gia Dinh hospital stationery, a Manrope palette sheet, a dental landing page, clinic dashboard UI, a Satoshi plus serif palette, Nova Healthcare typeface and logo pages). They are kept in the project files, not in this repository, because they are other studios' work.
+- 16 screenshots Konrad shared (medical brochure in Instrument Sans, Willow Medical Practice stationery, Gia Dinh hospital stationery, a Manrope palette sheet, a dental landing page, clinic dashboard UI, a Satoshi plus serif palette, Nova Healthcare typeface and logo pages). They are kept in the project files (`design-references/`), not in this repository, because they are other studios' work.
 
 Never copy another brand's logo, artwork, layout or wording. Take the principles below.
 

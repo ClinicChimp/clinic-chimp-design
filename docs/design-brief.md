@@ -47,7 +47,7 @@ These templates are the parts every future brochure, flyer and catalogue is buil
 
 ## The Clinic Chimp mark (Konrad, 2026-12-03)
 
-A geometric chimp face: a round head, two ears, a face window cut from two brow circles and a wide muzzle, and two round eyes. Konrad tried C-shaped eyes and several sharper reworks and preferred this first version, so it stays, with subtle refinements only: smaller ears so it fits a square, a slightly fuller muzzle, and eyes a touch larger and lower. Built by `scripts/clinic-chimp-logo.py` into `logo.svg`, `logo-reverse.svg`, `mark.svg` and `icon.svg`; always vector, never a raster or a blurred copy.
+A geometric chimp face: a round head, two ears, a face window cut from two brow circles and a wide muzzle, and two round eyes. Konrad tried C-shaped eyes and several sharper reworks and preferred this first version, so it stays, with subtle refinements only: smaller ears so it fits a square, a slightly fuller muzzle, and eyes a touch larger and lower. The name is set as a light "Clinic" (Regular) beside a heavy "Chimp" (SemiBold) with tight tracking (Konrad's pick, `--word contrast`). Built by `scripts/clinic-chimp-logo.py` into `logo.svg`, `logo-reverse.svg`, `mark.svg` and `icon.svg`; always vector, never a raster or a blurred copy.
 
 ## Colour
 

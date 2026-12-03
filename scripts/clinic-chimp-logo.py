@@ -32,7 +32,7 @@ WORDS = {
     'contrast': {'words': [('Clinic', 400, -0.045), ('Chimp', 600, -0.045)], 'space': 0.2},
     'stacked':  {'words': [('Clinic', 600, -0.045), ('Chimp', 600, -0.045)], 'stack': True},
 }
-WORD = sys.argv[sys.argv.index('--word') + 1] if '--word' in sys.argv else 'tight'
+WORD = sys.argv[sys.argv.index('--word') + 1] if '--word' in sys.argv else 'contrast'  # Konrad's pick, 2026-12-03
 if WORD not in WORDS:
     sys.exit('--word must be one of ' + ', '.join(WORDS))
 

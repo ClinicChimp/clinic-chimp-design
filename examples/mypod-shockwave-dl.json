@@ -1,0 +1,43 @@
+{
+  "template": "dl-trifold", "brand": "mypod", "slug": "mypod-shockwave-dl",
+  "_note": "Rebuild of the printed Shockwave DL brochure in this design system. Wording is the original's.",
+  "data": {
+    "eyebrow": "Heel and tendon pain", "title": "Shockwave", "subtitle": "Radial shockwave therapy",
+    "cta": { "text": "Ask your myPod Podiatrist whether shockwave suits your injury." },
+    "cover": { "lead": "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, and it works alongside your exercises, footwear and load management rather than instead of them.",
+      "blocks": [
+        { "type": "hero", "image": "shockwave-treatment.jpg", "alt": "Shockwave applicator on a heel", "height": "29mm" },
+        { "type": "facts", "items": [ { "value": "Approx 10 minutes", "note": "of treatment at each visit" }, { "value": "One session a week", "note": "for the length of the course" }, { "value": "Three then review", "note": "often continued to six" } ] } ] },
+    "outside": [
+      { "eyebrow": "Before we start", "heading": "Is it right for you?", "blocks": [
+          { "type": "prose", "paragraphs": ["Shockwave suits problems that have been there longer than two to three months. In the first few weeks of an injury, other treatments work better.", "Your Podiatrist assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."] } ],
+        "bottom": [ { "type": "callout", "kind": "alert", "label": "Safety", "paragraphs": ["We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."] } ] },
+      { "eyebrow": "Afterwards", "heading": "After each treatment", "blocks": [
+          { "type": "prose", "paragraphs": ["Many people walk out feeling better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal."] },
+          { "type": "actions", "stack": true, "label": "For the next 48 to 72 hours",
+            "do": { "items": ["Keep moving, let pain guide you", "Paracetamol if you need it", "Carry on with your exercises"] },
+            "dont": { "items": ["Ice on the area", "Nurofen, Voltaren or ibuprofen", "Running, jumping, heavy lifting"], "note": "Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it." } } ],
+        "bottom": [ { "type": "callout", "kind": "alert", "label": "Contact us", "paragraphs": ["Call us if the pain is much worse than described above or still climbing after two days, if you get heavy bruising or a growing swelling, or if you notice numbness or weakness in the foot. Spreading redness, heat or a fever needs same-day advice."] } ] }
+    ],
+    "inside": [
+      { "eyebrow": "The treatment", "heading": "What it is", "blocks": [
+          { "type": "prose", "paragraphs": ["Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your Podiatrist adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.", "When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave creates a small, controlled inflammatory process, and the body responds the way it responds to a fresh injury."] },
+          { "type": "chips", "label": "Conditions we treat with shockwave", "items": ["Plantar heel pain", "Achilles tendinopathy", "Patellar tendinopathy", "Peroneal tendinopathy", "Tibialis posterior tendinopathy", "Morton's neuroma"] } ],
+        "bottom": [ { "type": "callout", "kind": "info", "label": "Worth knowing", "paragraphs": ["Shockwave is not a quick fix, and not a substitute for the rest of your treatment. It gives the tissue a reason to repair; your foot orthoses, exercises and footwear are what carry it through."] } ] },
+      { "eyebrow": "How it works", "heading": "Four things at once", "blocks": [
+          { "type": "features", "cols": 1, "items": [
+            { "icon": "microscope.png", "title": "Rebuilds the tissue", "text": "Prompts the cells that build tendon and fascia to lay down better organised collagen, and breaks down calcium." },
+            { "icon": "blood-vessel.png", "title": "Improves blood flow", "text": "Draws new blood vessels into tissue the body had stopped supplying." },
+            { "icon": "alarm.png", "title": "Signals for help", "text": "Starts a controlled inflammatory process, so the body treats the injury as fresh." },
+            { "icon": "pain-off.png", "title": "Turns down the pain", "text": "Releases endorphins and quietens over-sensitive nerve endings." } ] } ] },
+      { "eyebrow": "On the day", "heading": "What a session is like", "blocks": [
+          { "type": "steps", "cols": 1, "ruled": true, "items": [
+            { "title": "Gel on the skin", "text": "It lets the energy pass into the tissue instead of stopping at the surface." },
+            { "title": "A large muscle body first", "text": "Easing the pull of those muscles makes the rest more effective. It feels like a broad, dull thumping." },
+            { "title": "Then the sore area", "text": "A smaller applicator over the injury itself, which most people describe as a firm drumming." },
+            { "title": "Tell us the number", "text": "We ask for a score out of ten as we go, aiming for about five: uncomfortable but manageable." } ] } ],
+        "bottom": [ { "type": "timeline", "vertical": true, "label": "The course", "items": [
+            { "value": "Approx 10 minutes", "note": "Each session" }, { "value": "One session a week", "note": "How often" }, { "value": "Three, then review", "note": "The usual course" }, { "value": "8 to 12 weeks on", "note": "Full effect" } ] } ] }
+    ]
+  }
+}

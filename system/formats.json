@@ -1,9 +1,7 @@
 {
-  "a4":            { "label": "A4 portrait",        "width": 210, "height": 297, "bleed": 0, "margin": 18 },
-  "a4-press":      { "label": "A4 flyer (printer)", "width": 210, "height": 297, "bleed": 3, "margin": 14 },
-  "a5":            { "label": "A5 portrait",        "width": 148, "height": 210, "bleed": 3, "margin": 12 },
-  "dl":            { "label": "DL (99 x 210 mm)",   "width": 99,  "height": 210, "bleed": 3, "margin": 9 },
-  "business-card": { "label": "Business card (90 x 55 mm)", "width": 90, "height": 55, "bleed": 3, "margin": 6 },
-  "a3-poster":     { "label": "A3 poster",          "width": 297, "height": 420, "bleed": 3, "margin": 20 },
-  "social-square": { "label": "Social tile (1080 px square)", "width": 285.75, "height": 285.75, "bleed": 0, "margin": 20 }
+  "a4":            { "label": "A4 portrait, office printing",        "width": 210, "height": 297, "bleed": 0, "margin": 18 },
+  "a4-press":      { "label": "A4 portrait, print shop with bleed",  "width": 210, "height": 297, "bleed": 3, "margin": 18 },
+  "dl-trifold":    { "label": "DL brochure, A4 landscape folded in three", "width": 297, "height": 210, "bleed": 0, "margin": 9 },
+  "business-card": { "label": "Business card, 90 x 55 mm",          "width": 90,  "height": 55,  "bleed": 3, "margin": 6 },
+  "a3-poster":     { "label": "A3 poster, print shop with bleed",   "width": 297, "height": 420, "bleed": 3, "margin": 22 }
 }

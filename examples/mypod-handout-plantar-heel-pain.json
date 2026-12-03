@@ -1,7 +1,0 @@
-{ "template": "patient-handout", "brand": "mypod", "slug": "sample-mypod-handout-plantar-heel-pain",
-  "data": { "eyebrow": "Patient information", "title": "Plantar heel pain", "lead": "SAMPLE LAYOUT ONLY. Pain under the heel that is usually worst with the first steps in the morning or after rest.",
-    "sections": [
-      { "heading": "What is it?", "paragraphs": ["The plantar fascia is a strong band of tissue under the foot that attaches to the heel bone. When it is loaded more than it can tolerate it becomes sore, most often where it joins the heel."] },
-      { "heading": "What helps", "bullets": ["Supportive, cushioned footwear, including around the house", "Calf and plantar fascia stretches as shown by your Podiatrist", "Reducing long periods of standing while it settles"] },
-      { "heading": "Your plan", "steps": ["Wear your recommended shoes each day.", "Do your stretches morning and night.", "Return for review as booked so your plan can be progressed."] } ],
-    "callout": { "kind": "alert", "title": "When to contact us sooner", "text": "Contact the clinic if you have night pain, numbness, swelling, or pain after an injury." } } }

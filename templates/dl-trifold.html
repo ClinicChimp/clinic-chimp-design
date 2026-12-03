@@ -1,0 +1,13 @@
+<!-- format: dl-trifold | DL brochure printed double-sided on A4 landscape and folded in three.
+Fields: eyebrow, title, subtitle, cover{lead, blocks[]}, cta{text, sub}, outside[2 panels], inside[3 panels]
+Each panel: {eyebrow, heading, blocks[], bottom[]}. Outside reads: inner flap, back, cover. -->
+<section class="cc-sheet"><div class="cc-panels">
+  {{#outside}}{{> panel}}{{/outside}}
+  <div class="cc-panel-col">
+    <div style="display:flex;justify-content:flex-end">{{> logo}}</div>
+    <div class="cc-panel-head" style="margin-top:3mm"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-cover-title">{{title}}</h1>{{#subtitle}}<p class="cc-subtitle" style="font-size:9.4pt">{{subtitle}}</p>{{/subtitle}}<div class="cc-short-rule"></div></div>
+    {{#cover}}{{#lead}}<p class="cc-lead">{{lead}}</p>{{/lead}}{{#blocks}}{{> block}}{{/blocks}}{{/cover}}
+    <div class="cc-end">{{#cta}}<div class="cc-cta"><strong>{{text}}</strong><span>{{#sub}}{{sub}}{{/sub}}{{^sub}}{{brand.website}}{{/sub}}</span></div>{{/cta}}</div>
+  </div>
+</div></section>
+<section class="cc-sheet"><div class="cc-panels">{{#inside}}{{> panel}}{{/inside}}</div></section>

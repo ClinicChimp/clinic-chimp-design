@@ -1,0 +1,4 @@
+<div class="cc-end">
+  {{#cta}}<div class="cc-cta"><strong>{{text}}</strong><span>{{#sub}}{{sub}}{{/sub}}{{^sub}}{{^showLocations}}{{#brand.clinicCountWords}}{{brand.clinicCountWords}} clinics across {{brand.regionsLine}} · {{/brand.clinicCountWords}}{{/showLocations}}{{brand.website}}{{/sub}}</span></div>{{/cta}}
+  {{#showLocations}}<div class="cc-locations"><div class="cc-locations__rows"><p class="cc-eyebrow cc-eyebrow--muted">{{brand.clinicCountWords}} clinics</p>{{#brand.regions}}<p class="cc-eyebrow">{{name}}</p><div>{{#clinics}}{{name}}{{^last}} · {{/last}}{{/clinics}}</div>{{/brand.regions}}{{#footnote}}<p class="cc-caption" style="grid-column:1/-1;margin-top:1mm">{{footnote}}</p>{{/footnote}}</div>{{#badge}}<span class="cc-badge cc-badge--{{badge}}">{{badge}}</span>{{/badge}}</div>{{/showLocations}}
+</div>

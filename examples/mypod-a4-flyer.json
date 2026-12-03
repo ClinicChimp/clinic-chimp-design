@@ -1,5 +1,0 @@
-{ "template": "a4-flyer", "brand": "mypod", "slug": "sample-mypod-a4-flyer",
-  "data": { "eyebrow": "Sample layout", "headline": "Heel pain slowing you down?", "lead": "Our Podiatrists assess, treat and plan your return to comfortable walking and running.",
-    "points": [ { "title": "Assessment", "text": "A thorough look at your feet, footwear and activity." }, { "title": "Treatment", "text": "A plan built around you, explained in plain language." }, { "title": "Follow up", "text": "Reviews that progress your plan as you improve." } ],
-    "offer": { "title": "Nine clinics across Adelaide and the south coast", "text": "No referral is needed to see a Podiatrist." },
-    "cta": "Book online", "contactLine": "or call your nearest clinic below" } }

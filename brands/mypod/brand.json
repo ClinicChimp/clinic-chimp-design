@@ -1,19 +1,102 @@
 {
   "name": "myPod Podiatry",
-  "font": { "package": "@fontsource/poppins", "family": "Poppins", "file": "poppins", "weights": [400, 600, 700, 800] },
+  "font": {
+    "package": "@fontsource/poppins",
+    "family": "Poppins",
+    "file": "poppins",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
   "logo": "logo.png",
   "logoReverse": "logo-reverse.png",
-  "website": "mypodpodiatry.com.au",
-  "disclaimer": "This information is general in nature and does not replace advice from your Podiatrist.",
-  "locations": [
-    { "name": "Marion", "detail": ["Physioxtra", "724 Marion Road", "(08) 8357 4988"] },
-    { "name": "Hallett Cove", "detail": ["Physioxtra", "1 Zwerner Dr", "(08) 8387 2155"] },
-    { "name": "Victor Harbor", "detail": ["Physioxtra", "63 Victoria Street", "(08) 8429 1810"] },
-    { "name": "Seaford", "detail": ["Physioxtra", "6/44 Robinson Road", "(08) 7123 2154"] },
-    { "name": "Glengowrie", "detail": ["Glengowrie Medical Centre", "144 Morphett Road", "0429 108 199"] },
-    { "name": "Pirie Street", "detail": ["Physioxtra", "115 Pirie Street", "(08) 7221 9110"] },
-    { "name": "Erindale", "detail": ["Erindale Medical & Health", "362 Kensington Road", "(08) 7122 5999"] },
-    { "name": "Aberfoyle Park", "detail": ["Aberfoyle Park Spinal Centre", "44 Manning Road", "(08) 8358 6044"] },
-    { "name": "Norwood", "detail": ["Physioxtra", "110 Magill Road", "(08) 8132 1266"] }
+  "website": "www.myPodPodiatry.com.au",
+  "clinicCountWords": "Fourteen",
+  "regionsLine": "South Australia and Victoria",
+  "_locationsNote": "Taken from the PACT DL brochure (v1, Sep 2026). Two clinics had no phone printed. Check against the website before reprinting.",
+  "regions": [
+    {
+      "name": "South Australia",
+      "clinics": [
+        {
+          "name": "Marion",
+          "host": "Physioxtra",
+          "phone": "(08) 8357 4988"
+        },
+        {
+          "name": "Norwood",
+          "host": "Physioxtra",
+          "phone": "(08) 8132 1266"
+        },
+        {
+          "name": "Pirie Street",
+          "host": "Physioxtra",
+          "phone": "(08) 7221 9110"
+        },
+        {
+          "name": "Seaford",
+          "host": "Physioxtra",
+          "phone": "(08) 7123 2154"
+        },
+        {
+          "name": "Hallett Cove",
+          "host": "Physioxtra",
+          "phone": "(08) 8387 2155"
+        },
+        {
+          "name": "Victor Harbor",
+          "host": "Physioxtra",
+          "phone": "(08) 8429 1810"
+        },
+        {
+          "name": "Aberfoyle Park",
+          "host": "Aberfoyle Spinal Ctr",
+          "phone": ""
+        },
+        {
+          "name": "Erindale",
+          "host": "Erindale Medical",
+          "phone": "(08) 7122 5999"
+        },
+        {
+          "name": "Glengowrie",
+          "host": "Glengowrie Medical Ctr",
+          "phone": "(08) 8387 2155"
+        },
+        {
+          "name": "Glenelg",
+          "host": "Good Physio",
+          "phone": ""
+        }
+      ]
+    },
+    {
+      "name": "Victoria",
+      "clinics": [
+        {
+          "name": "Newtown",
+          "host": "Summit Health",
+          "phone": "0431 937 224"
+        },
+        {
+          "name": "Belmont",
+          "host": "Lifeline Medical Centre",
+          "phone": "(03) 5243 6677"
+        },
+        {
+          "name": "Ocean Grove",
+          "host": "OG Osteopathy",
+          "phone": "(03) 5255 5040"
+        },
+        {
+          "name": "Leopold",
+          "host": "Leopold Osteopathy",
+          "phone": "(03) 4202 0446"
+        }
+      ]
+    }
   ]
 }

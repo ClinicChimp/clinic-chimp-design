@@ -4,51 +4,75 @@ The single source for every printed or PDF document made for Clinic Chimp and th
 
 Documents look the same because they are all built the same way:
 
-1. **One design system** (`system/core.css`, `system/formats.json`): page sizes with bleed, one type scale, one spacing scale and a fixed set of parts (masthead, footer, callout, steps, table, panel, button).
+1. **One design system** (`system/core.css`, `system/formats.json`), rebuilt from the printed myPod flyers so new documents match what the clinics already hand out: page sizes, one type scale, one spacing scale and a fixed set of blocks.
 2. **Brand packs** (`brands/<brand>/`): colours, font, logo, clinic locations. A pack only sets values. It never adds layout.
-3. **Templates** (`templates/*.html`): one per kind of document. A template arranges parts from the design system and has no styles of its own.
-4. **Content** (a small JSON file per document): the words only.
+3. **Page templates** (`templates/a4.html`, `dl-trifold.html`, `business-card.html`) and **blocks** (`templates/blocks/`). A document is a list of blocks placed on pages or DL panels.
+4. **Content** (a JSON file per document): the words, written to [`docs/writing-guide.md`](docs/writing-guide.md).
 5. **One renderer** (`scripts/render.mjs`): builds the PDF and a preview image per page, and fails if anything runs outside the safe area, a placeholder is left behind, or an em dash is used.
+
+## Blocks
+
+| Block | Use | From the flyers |
+|---|---|---|
+| `prose` | Paragraphs; `lead: true` for the opening, `columns: true` for two columns | Shockwave "What it is" |
+| `hero` | A wide photo with rounded corners | Shockwave applicator photo |
+| `facts` | Three or four tinted fact tiles | "Approx 10 minutes / One session a week / Three then review" |
+| `chips` | Labelled tags | "Conditions we treat with shockwave" |
+| `split` | Text beside a figure with a caption | "Is it right for you?" with the leg diagram |
+| `callout` | Boxed note: `kind` alert, info, ok or plain | Safety, Worth knowing, Standard protocol |
+| `features` | Cards with a round icon, two columns (`cols: 1` on DL) | "How it works" |
+| `steps` | Numbered steps, two columns (`ruled: true` for a single ruled column) | "What a session is like" |
+| `timeline` | A course or review schedule, across or `vertical: true` | "The course", "Your reviews" |
+| `actions` | Do / Do not / Call us if cards | "For the next 48 to 72 hours" |
+| `stat` | A large figure with a tick list and a source | Swift "83%" |
+| `list` | Dash bullets, `columns: true` for two | "Preventing reinfection" |
+| `defs` | Labelled rows in a tinted panel | PACT "Treatment schedule" |
+| `pricing` | Price rows with item codes and totals | PACT "Private price list" |
+| `medicare` | The green Medicare price panel | PACT Medicare panel |
+| `pair` | Two columns of blocks side by side | PACT pricing beside Medicare |
+| `clinics` | Every clinic with host and phone (DL panel) | PACT DL "Fourteen clinics" |
+| `cta` | The blue "Ask your myPod Podiatrist" band | Every flyer |
+
+Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
+
+Images and icons are looked up in `brands/<brand>/images/` (icons in `images/icons/`) or next to the content file.
 
 ## Make a document
 
 ```
 npm install
-node scripts/render.mjs examples/mypod-handout-plantar-heel-pain.json          # office printing
-node scripts/render.mjs examples/mypod-a4-flyer.json --crop                    # for a print shop, with crop marks
+node scripts/render.mjs examples/mypod-shockwave-a4.json          # office printing
+node scripts/render.mjs content/mypod/some-flyer.json --crop      # print shop format, with crop marks
 ```
 
-Output goes to `out/` (PDF, the HTML it was made from, and a PNG of each page).
+Output goes to `out/`: the PDF, the HTML it was made from, and a PNG of each page. The renderer fails when anything runs past a page or panel, a placeholder is left, a dash, exclamation mark or lower-case "podiatrist" appears. Fix those by changing the words, never the styles.
 
 ## Brands
 
 | Pack | Used for |
 |---|---|
-| `mypod` | myPod Podiatry patient documents, letters, flyers and stationery |
+| `mypod` | myPod Podiatry patient documents, flyers, price lists and stationery. Fourteen clinics, from the PACT DL brochure (Sep 2026) |
 | `clinic-chimp` | Clinic Chimp platform material. No logo file yet, so the name is set as a wordmark |
 
 Add a clinic by copying a pack folder and changing its values.
 
 ## Formats
 
-| Key | Trim size | Bleed |
+| Key | Size | Notes |
 |---|---|---|
-| `a4` | 210 x 297 mm | none (office printer) |
-| `a4-press` | 210 x 297 mm | 3 mm |
-| `a5` | 148 x 210 mm | 3 mm |
-| `dl` | 99 x 210 mm | 3 mm |
-| `business-card` | 90 x 55 mm | 3 mm |
-| `a3-poster` | 297 x 420 mm | 3 mm |
-| `social-square` | 1080 px square | none |
+| `a4` | 210 x 297 mm | office printing, no bleed (how the current flyers are printed) |
+| `a4-press` | 210 x 297 mm | print shop, 3 mm bleed, use `--crop` |
+| `dl-trifold` | A4 landscape | double-sided, folded in three; outside reads flap, back, cover |
+| `business-card` | 90 x 55 mm | 3 mm bleed |
+| `a3-poster` | 297 x 420 mm | 3 mm bleed |
 
-PDFs are RGB. Most print shops accept RGB with bleed; a CMYK conversion step can be added if one insists.
+PDFs are RGB. A CMYK conversion step can be added if a print shop insists.
 
 ## Rules
 
-- Never add styles to a template or to content. If a layout needs something new, add it to `system/core.css` in its own PR so every document gets it.
-- A new kind of document is a new template plus an example, reviewed as a PR.
-- No patient details in this repository, ever. Examples use made-up names and placeholder prices.
-- Writing style: no em dashes (use a hyphen), "Podiatrist" and "Podiatry" capitalised, Australian English.
+- Never add styles to a template or to content. If a layout needs something new, add a block to `system/core.css` and `templates/blocks/` in its own PR so every document can use it.
+- Every document is written to `docs/writing-guide.md` and gets its editing pass.
+- No patient details in this repository, ever. Photos of a patient need their consent and are kept out of the repository.
 - "myPod Podiatry" appears on clinic documents. "Clinic Chimp" is the platform.
 
-`samples/` holds a rendered PDF of each example so changes can be compared by eye.
+`samples/` holds a rendered PDF of each example so changes can be compared by eye. The Shockwave samples rebuild the printed Shockwave flyer and DL in this system, as a check that new documents will match it.

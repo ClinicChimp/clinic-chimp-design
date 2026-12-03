@@ -1,5 +1,0 @@
-{
-  "logo": "{{#brand.logoUri}}<img class=\"cc-logo {{logoClass}}\" src=\"{{brand.logoUri}}\" alt=\"{{brand.name}}\">{{/brand.logoUri}}{{^brand.logoUri}}<span class=\"cc-wordmark\">{{brand.name}}</span>{{/brand.logoUri}}",
-  "logoReverse": "{{#brand.logoReverseUri}}<img class=\"cc-logo {{logoClass}}\" src=\"{{brand.logoReverseUri}}\" alt=\"{{brand.name}}\">{{/brand.logoReverseUri}}{{^brand.logoReverseUri}}<span class=\"cc-wordmark\">{{brand.name}}</span>{{/brand.logoReverseUri}}",
-  "footer": "<footer class=\"cc-footer\">{{#brand.disclaimer}}<p class=\"cc-micro\" style=\"margin-bottom:2mm\">{{brand.disclaimer}}</p>{{/brand.disclaimer}}<hr class=\"cc-footer__rule\">{{#brand.hasLocations}}<div class=\"cc-locations\">{{#brand.locations}}<div><b>{{name}}</b>{{#detail}}{{.}}<br>{{/detail}}</div>{{/brand.locations}}</div>{{/brand.hasLocations}}{{^brand.hasLocations}}<p class=\"cc-micro\">{{brand.website}}</p>{{/brand.hasLocations}}</footer>"
-}

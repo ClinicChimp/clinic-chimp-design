@@ -1,0 +1,6 @@
+{{#label}}<p class="cc-eyebrow">{{label}}</p>{{/label}}
+<div class="cc-actions{{#stack}} cc-actions--stack{{/stack}}" style="--n:{{count}}">
+{{#do}}<div class="cc-action cc-action--do"><p class="cc-eyebrow">Do</p><ul>{{#items}}<li>{{.}}</li>{{/items}}</ul></div>{{/do}}
+{{#dont}}<div class="cc-action cc-action--dont"><p class="cc-eyebrow">Do not</p><ul>{{#items}}<li>{{.}}</li>{{/items}}</ul>{{#note}}<p class="cc-action__note">{{note}}</p>{{/note}}</div>{{/dont}}
+{{#call}}<div class="cc-action cc-action--call"><p class="cc-eyebrow">Call us if</p><p>{{text}}</p></div>{{/call}}
+</div>

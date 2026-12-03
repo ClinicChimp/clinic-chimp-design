@@ -1,8 +1,9 @@
 <!-- format: business-card | Two sides. Fields: name, role, qualifications, phone, email, clinicLine -->
-<section class="cc-sheet"><div class="cc-bg cc-bg--brand"></div>
-  <div class="cc-safe cc-on-dark" style="align-items:center;justify-content:center">{{> logoReverse}}</div>
+<section class="cc-sheet"><div class="cc-safe" style="align-items:center;justify-content:center">{{> logo}}</div></section>
+<section class="cc-sheet"><div class="cc-bg" style="background:var(--tint)"></div><div class="cc-bg" style="left:0;right:auto;width:calc(var(--bleed) + 2.4mm);background:var(--brand)"></div>
+  <div class="cc-safe" style="gap:0;padding-left:2mm">
+    <p class="cc-card-name">{{name}}</p><p class="cc-eyebrow" style="margin-top:1.2mm">{{role}}</p>{{#qualifications}}<p class="cc-caption" style="margin-top:.6mm">{{qualifications}}</p>{{/qualifications}}
+    <div class="cc-card-lines" style="margin-top:auto">{{#phone}}<div><b>T</b>{{phone}}</div>{{/phone}}{{#email}}<div><b>E</b>{{email}}</div>{{/email}}<div><b>W</b>{{brand.website}}</div></div>
+    {{#clinicLine}}<p class="cc-caption" style="margin-top:1mm">{{clinicLine}}</p>{{/clinicLine}}
+  </div>
 </section>
-<section class="cc-sheet"><div class="cc-safe">
-  <div><p class="cc-h3" style="font-size:12pt">{{name}}</p><p class="cc-eyebrow" style="margin-top:1mm">{{role}}</p>{{#qualifications}}<p class="cc-micro">{{qualifications}}</p>{{/qualifications}}</div>
-  <div class="cc-push cc-contact" style="font-size:7.5pt">{{#phone}}<div><strong>T</strong> {{phone}}</div>{{/phone}}{{#email}}<div><strong>E</strong> {{email}}</div>{{/email}}<div><strong>W</strong> {{brand.website}}</div>{{#clinicLine}}<div class="cc-muted">{{clinicLine}}</div>{{/clinicLine}}</div>
-</div></section>

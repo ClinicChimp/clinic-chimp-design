@@ -1,5 +1,23 @@
-{ "template": "price-list", "brand": "mypod", "slug": "sample-mypod-price-list",
-  "data": { "eyebrow": "Fees", "title": "Price list", "lead": "SAMPLE LAYOUT ONLY. These fees are placeholders, not real prices.", "effectiveFrom": "1 January 2027",
-    "groups": [ { "heading": "Consultations", "items": [ { "name": "Initial consultation", "note": "Assessment and treatment plan", "price": "$00.00" }, { "name": "Standard consultation", "note": "Review and treatment", "price": "$00.00" } ] },
-                { "heading": "Orthoses", "items": [ { "name": "Custom foot orthoses", "note": "Per pair, includes fitting", "price": "$00.00" } ] } ],
-    "notes": ["Health fund rebates can be claimed on the spot.", "Please give 24 hours notice to change an appointment."] } }
+{
+  "template": "a4", "brand": "mypod", "slug": "mypod-pact-price-list",
+  "_note": "One-page price list in the style of the PACT flyer's pricing page. Prices copied from the printed PACT flyer (Sep 2026) for layout only; confirm before printing.",
+  "data": {
+    "eyebrow": "Fees", "title": "PACT treatment pricing", "subtitle": "Photodynamic antimicrobial therapy for fungal nails",
+    "cta": { "text": "Ask your myPod Podiatrist whether PACT is right for you." },
+    "showLocations": true, "badge": "private",
+    "footnote": "Private fees, current at September 2026. What you get back depends on your fund, your cover and what you have claimed this year.",
+    "pages": [ { "blocks": [
+      { "type": "prose", "lead": true, "paragraphs": ["Each treatment is a consult plus a fee for each nail. Bring your health fund card and we can claim your rebate on the spot."] },
+      { "type": "pair",
+        "left": [ { "type": "pricing", "label": "Private price list", "groups": [
+          { "title": "Single nail PACT treatment", "rows": [ { "name": "Consult fee", "code": "item 012", "price": "$96.50" }, { "name": "First nail", "price": "$15.00" } ], "total": "$111.50" },
+          { "title": "Double nail PACT treatment", "rows": [ { "name": "Consult fee", "code": "item 012", "price": "$96.50" }, { "name": "First nail", "price": "$15.00" }, { "name": "Second nail", "price": "$15.00" } ], "total": "$126.50" } ] } ],
+        "right": [ { "type": "medicare", "title": "Medicare", "tag": "Price list", "rows": [ { "name": "Single nail treatment", "price": "$48.10" }, { "name": "Double nail treatment", "price": "$63.10" } ], "note": "A valid Medicare referral from your GP is required." },
+                   { "type": "callout", "kind": "plain", "label": "Standard protocol", "paragraphs": ["Three applications over three weeks, then one repeat application at three months."] } ] },
+      { "type": "defs", "divided": true, "heading": "How the course runs", "items": [
+        { "title": "Initial course", "text": "3 × 9.5 minutes within 1 month" },
+        { "title": "Review, mild", "text": "After 3 months, repeat one application as required or for prophylaxis" },
+        { "title": "Review, severe", "text": "Repeat one application after 1 month, then review at 3 months and repeat as required" } ] }
+    ] } ]
+  }
+}

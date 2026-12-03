@@ -1,0 +1,15 @@
+<!-- format: a4 | Patient handouts, A4 flyers, cost sheets and price lists. One or more pages of blocks.
+Fields: eyebrow, title, subtitle, pages[{blocks[]}], cta{text, sub}, showLocations, badge (private|concession), footnote -->
+{{#pages}}
+<section class="cc-sheet"><div class="cc-safe">
+  {{#first}}
+  <header class="cc-masthead">
+    <div class="cc-masthead__text"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-title">{{title}}</h1>{{#subtitle}}<p class="cc-subtitle">{{subtitle}}</p>{{/subtitle}}</div>
+    {{> logo}}
+  </header>
+  <div class="cc-masthead-rule"></div>
+  {{/first}}
+  {{#blocks}}{{> block}}{{/blocks}}
+  {{#last}}{{> closing}}{{/last}}
+</div></section>
+{{/pages}}

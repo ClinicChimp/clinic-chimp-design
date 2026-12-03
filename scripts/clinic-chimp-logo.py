@@ -19,6 +19,7 @@ import sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.boundsPen import BoundsPen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(ROOT, 'brands', 'clinic-chimp')
@@ -36,7 +37,7 @@ WORD = sys.argv[sys.argv.index('--word') + 1] if '--word' in sys.argv else 'cont
 if WORD not in WORDS:
     sys.exit('--word must be one of ' + ', '.join(WORDS))
 
-TEAL, INK = '#176B69', '#182D2D'
+TEAL, INK_COL = '#176B69', '#182D2D'
 
 # The mark, drawn on a 100 x 100 grid. Head and ears are the solid shape; the
 # face window (two brow circles and a muzzle) is cut out of it; the eyes sit in
@@ -55,6 +56,7 @@ def mark(fill, uid, ox=0, oy=0, s=1):
 
 
 FONTS = {}
+INK = [0, 0]                 # top and bottom of the name's ink, from its first baseline
 
 
 def font(weight):
@@ -71,6 +73,10 @@ def word_paths(text, weight, track, size, x0=0, y0=0):
         g = cmap[ord(ch)]
         pen = SVGPathPen(gs)
         gs[g].draw(TransformPen(pen, (sc, 0, 0, -sc, x, y0)))
+        bp = BoundsPen(gs)
+        gs[g].draw(TransformPen(bp, (sc, 0, 0, -sc, x, y0)))
+        if bp.bounds:
+            INK[0], INK[1] = min(INK[0], bp.bounds[1]), max(INK[1], bp.bounds[3])
         paths.append(pen.getCommands())
         x += f['hmtx'][g][0] * sc + size * track
     return ' '.join(paths), x - size * track - x0, f['OS/2'].sCapHeight * sc
@@ -116,10 +122,13 @@ mh = th * (1.55 if th == cap else 1.12)
 ms = mh / h
 mw = w * ms
 gap = SIZE * (0.3 if th == cap else 0.26)
-W, H = mw + gap + tw, mh
 top = (mh - th) / 2 + cap            # baseline of the first line, text centred on the mark
-for name, mfill, tfill in (('logo.svg', TEAL, INK), ('logo-reverse.svg', '#fff', '#fff')):
-    write(name, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {H:.1f}">'
+# The frame takes in the ascenders and descenders too, so nothing is cut off.
+y0 = min(0, top + INK[0])
+y1 = max(mh, top + INK[1])
+W, H = mw + gap + tw, y1 - y0
+for name, mfill, tfill in (('logo.svg', TEAL, INK_COL), ('logo-reverse.svg', '#fff', '#fff')):
+    write(name, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {y0:.1f} {W:.1f} {H:.1f}">'
                 f'{mark(mfill, name[:4], 0, 0, ms)}'
                 f'<path fill="{tfill}" transform="translate({mw + gap:.1f} {top:.1f})" d="{d}"/></svg>')
 print('wrote', WORD, 'to', OUT)

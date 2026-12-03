@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(ROOT, 'node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff2')
 args = [a for i, a in enumerate(sys.argv[1:]) if not a.startswith('--') and not sys.argv[i].startswith('--')]
 STYLE = args[0] if args else 'rounded'  # Konrad chose rounded, 2026-12-03
-MARK = sys.argv[sys.argv.index('--mark') + 1] if '--mark' in sys.argv else 'smile'
+MARK = sys.argv[sys.argv.index('--mark') + 1] if '--mark' in sys.argv else 'heart'  # Konrad chose the nose version, 2026-12-03
 OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(ROOT, 'brands', 'clinic-chimp')
 if STYLE not in ('square', 'rounded', 'taper'):
     sys.exit('style must be square, rounded or taper')

@@ -1,120 +1,95 @@
 {
-  "template": "dl-trifold",
+  "template": "dl",
   "brand": "clinic-chimp",
   "slug": "clinic-chimp-shockwave-dl",
-  "_note": "Default Clinic Chimp sample. Clinic names, addresses and phone numbers are made-up placeholders.",
+  "_note": "Default Clinic Chimp sample. Clinic details are made-up placeholders.",
   "data": {
     "eyebrow": "Heel and tendon pain",
-    "title": "Shockwave",
+    "title": "Shock*wave*",
     "subtitle": "Radial shockwave therapy",
-    "cta": {
-      "text": "Ask your {profession} whether shockwave suits your injury."
-    },
     "cover": {
-      "lead": "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, and it works alongside your exercises, footwear and load management rather than instead of them.",
+      "lead": "For heel and tendon pain that has stalled. Ask your {profession} whether it suits your injury."
+    },
+    "flap": {
+      "tone": "tint",
+      "eyebrow": "Before we start",
+      "heading": "Right for you?",
       "blocks": [
         {
-          "type": "hero",
-          "image": "shockwave-treatment.jpg",
-          "alt": "Shockwave applicator on a heel",
-          "height": "29mm",
-          "tone": "brand"
+          "type": "prose",
+          "lead": true,
+          "paragraphs": [
+            "Shockwave suits pain that has lasted longer than two to three months."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "In the first weeks of an injury other treatments work better. Your {profession} assesses you first, because nerve pain, bursitis and stress fractures can feel alike and need very different care."
+          ]
         },
         {
           "type": "facts",
           "items": [
             {
-              "value": "10",
-              "unit": "min",
-              "note": "each visit"
-            },
-            {
-              "value": "1",
-              "unit": "a week",
-              "note": "for the course"
-            },
-            {
               "value": "3",
-              "unit": "to 6",
-              "note": "sessions"
+              "unit": "months +",
+              "note": "How long most pain has lasted before shockwave is the right tool."
             }
+          ]
+        }
+      ],
+      "bottom": [
+        {
+          "type": "callout",
+          "kind": "alert",
+          "label": "Safety",
+          "paragraphs": [
+            "We cannot treat you if you are pregnant, have an infection in the area, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners and some conditions are assessed individually."
           ]
         }
       ]
     },
-    "outside": [
-      {
-        "eyebrow": "Before we start",
-        "heading": "Is it right for you?",
-        "blocks": [
-          {
-            "type": "prose",
-            "paragraphs": [
-              "Shockwave suits problems that have been there longer than two to three months. In the first few weeks of an injury, other treatments work better.",
-              "Your {profession} assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
+    "back": {
+      "eyebrow": "Afterwards",
+      "heading": "Aftercare",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Many people feel better straight away. That early relief is the pain settling, not the injury healing, so it can wear off over a day or two. A mild ache or redness for a day or two is normal."
+          ]
+        },
+        {
+          "type": "actions",
+          "do": {
+            "items": [
+              "Keep moving, guided by pain",
+              "Paracetamol if needed",
+              "Your exercises"
             ]
           },
-          {
-            "type": "hero",
-            "alt": "Where shockwave is most often used in the foot and leg",
-            "height": "44mm",
-            "slot": "Where shockwave is used (diagram)"
-          }
-        ],
-        "bottom": [
-          {
-            "type": "callout",
-            "kind": "alert",
-            "label": "Safety",
-            "paragraphs": [
-              "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
+          "dont": {
+            "items": [
+              "Ice on the area",
+              "Anti-inflammatories",
+              "Running or jumping"
             ]
           }
-        ]
-      },
-      {
-        "eyebrow": "Afterwards",
-        "heading": "Aftercare",
-        "blocks": [
-          {
-            "type": "prose",
-            "paragraphs": [
-              "Many people walk out feeling better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal."
-            ]
-          },
-          {
-            "type": "actions",
-            "stack": true,
-            "label": "For the next 48 to 72 hours",
-            "do": {
-              "items": [
-                "Keep moving, let pain guide you",
-                "Paracetamol if you need it",
-                "Carry on with your exercises"
-              ]
-            },
-            "dont": {
-              "items": [
-                "Ice on the area",
-                "Nurofen, Voltaren or ibuprofen",
-                "Running, jumping, heavy lifting"
-              ],
-              "note": "Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
-            }
-          }
-        ],
-        "bottom": [
-          {
-            "type": "callout",
-            "kind": "alert",
-            "label": "Contact us",
-            "paragraphs": [
-              "Call us if the pain is much worse than described above or still climbing after two days, if you get heavy bruising or a growing swelling, or if you notice numbness or weakness in the foot. Spreading redness, heat or a fever needs same-day advice."
-            ]
-          }
-        ]
-      }
-    ],
+        }
+      ],
+      "bottom": [
+        {
+          "type": "callout",
+          "kind": "alert",
+          "label": "Call us if",
+          "paragraphs": [
+            "Pain is much worse than expected, you see heavy bruising or swelling, or the foot goes numb."
+          ]
+        }
+      ],
+      "contact": true
+    },
     "inside": [
       {
         "eyebrow": "The treatment",
@@ -122,14 +97,20 @@
         "blocks": [
           {
             "type": "prose",
+            "lead": true,
             "paragraphs": [
-              "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your {profession} adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
-              "When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave creates a small, controlled inflammatory process, and the body responds the way it responds to a fresh injury."
+              "Strong sound waves that restart a healing process the body has stopped."
+            ]
+          },
+          {
+            "type": "prose",
+            "paragraphs": [
+              "A small handheld applicator rests on your skin; there is no electricity. Your {profession} sets the pressure and speed to suit the tissue and what you can tolerate."
             ]
           },
           {
             "type": "chips",
-            "label": "Conditions we treat with shockwave",
+            "label": "Often used for",
             "items": [
               "Plantar heel pain",
               "Achilles tendinopathy",
@@ -139,101 +120,87 @@
               "Morton's neuroma"
             ]
           }
-        ],
-        "bottom": [
-          {
-            "type": "callout",
-            "kind": "info",
-            "label": "Worth knowing",
-            "paragraphs": [
-              "Shockwave is not a quick fix, and not a substitute for the rest of your treatment. It gives the tissue a reason to repair; your foot orthoses, exercises and footwear are what carry it through."
-            ]
-          }
         ]
       },
       {
+        "tone": "deep",
         "eyebrow": "How it works",
-        "heading": "Four things at once",
+        "heading": "Four effects",
         "blocks": [
           {
             "type": "features",
-            "cols": 1,
             "items": [
               {
-                "icon": "microscope.png",
                 "title": "Rebuilds the tissue",
-                "text": "Prompts the cells that build tendon and fascia to lay down fresh collagen."
+                "text": "Prompts the cells that build tendon to lay down fresh collagen."
               },
               {
-                "icon": "blood-vessel.png",
                 "title": "Improves blood flow",
-                "text": "Draws new blood vessels into tissue the body had stopped supplying."
+                "text": "Draws new vessels into tissue the body had stopped supplying."
               },
               {
-                "icon": "alarm.png",
                 "title": "Signals for help",
-                "text": "Starts a controlled inflammatory process, so the body treats the injury as fresh."
+                "text": "A controlled inflammation, so the body treats the injury as new."
               },
               {
-                "icon": "pain-off.png",
                 "title": "Turns down the pain",
-                "text": "Releases endorphins and quietens over-sensitive nerve endings."
+                "text": "Releases endorphins and quietens over-sensitive nerves."
               }
             ]
           }
-        ]
+        ],
+        "image": "shockwave-treatment.jpg",
+        "alt": "Shockwave applicator on a heel",
+        "imageHeight": "62mm"
       },
       {
         "eyebrow": "On the day",
-        "heading": "What a session is like",
+        "heading": "Each session",
         "blocks": [
           {
             "type": "steps",
-            "cols": 1,
-            "ruled": true,
             "items": [
               {
                 "title": "Gel on the skin",
-                "text": "It lets the energy pass into the tissue instead of stopping at the surface."
+                "text": "So the energy passes into the tissue."
               },
               {
-                "title": "A large muscle body first",
-                "text": "Easing the pull of these muscles first. It feels like a broad, dull thumping."
+                "title": "Larger muscles first",
+                "text": "A broad, dull thumping to ease their pull."
               },
               {
                 "title": "Then the sore area",
-                "text": "A smaller applicator over the injury itself. Most people call it a firm drumming."
+                "text": "A smaller head; most call it firm drumming."
               },
               {
                 "title": "Tell us the number",
-                "text": "We ask for a score out of ten, aiming for about five: uncomfortable but manageable."
+                "text": "We aim for about five out of ten."
               }
             ]
           }
         ],
         "bottom": [
           {
-            "type": "timeline",
-            "vertical": true,
+            "type": "facts",
             "label": "The course",
             "items": [
               {
-                "value": "Approx 10 minutes",
-                "note": "Each session"
+                "value": "10",
+                "unit": "min",
+                "note": "of treatment each visit"
               },
               {
-                "value": "One session a week",
-                "note": "How often"
+                "value": "1",
+                "unit": "a week",
+                "note": "for the length of the course"
               },
               {
-                "value": "Three, then review",
-                "note": "The usual course"
-              },
-              {
-                "value": "8 to 12 weeks on",
-                "note": "Full effect"
+                "value": "3 to 6",
+                "unit": "",
+                "note": "sessions, then a review"
               }
-            ]
+            ],
+            "eyebrow": "The course"
           }
         ]
       }

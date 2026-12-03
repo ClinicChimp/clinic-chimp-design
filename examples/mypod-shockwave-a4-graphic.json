@@ -117,19 +117,19 @@
             "items": [
               {
                 "title": "Gel on the skin",
-                "text": "Gel lets the energy pass into the tissue rather than stopping at the skin."
+                "text": "So the energy passes into the tissue, not just the skin."
               },
               {
                 "title": "Larger muscles first",
-                "text": "This eases their pull on the sore area. It feels like a broad, dull thumping."
+                "text": "Eases their pull on the sore area: a broad, dull thumping."
               },
               {
                 "title": "Then the sore area",
-                "text": "A smaller applicator over the injury. Most people call it a firm drumming."
+                "text": "A smaller applicator over the injury: a firm drumming."
               },
               {
                 "title": "Tell us the number",
-                "text": "We ask for a score out of ten and aim for about five: firm but manageable."
+                "text": "A score out of ten; we aim for about five, firm but fine."
               }
             ],
             "cols": 2
@@ -166,15 +166,13 @@
             "call": {
               "text": "Pain much worse than described, heavy bruising or swelling, or numbness in the foot. Spreading redness, heat or fever needs same-day advice."
             },
-            "heading": "Do and do not"
-          },
-          {
-            "type": "callout",
-            "kind": "alert",
-            "label": "Safety",
-            "paragraphs": [
-              "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
-            ]
+            "heading": "Do and do not",
+            "safety": {
+              "label": "Safety",
+              "paragraphs": [
+                "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
+              ]
+            }
           }
         ]
       }

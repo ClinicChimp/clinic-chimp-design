@@ -113,6 +113,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-timeline--vertical li{padding:0 0 0 6mm}
 
 /* do / do not / call us */
+.cc-actions-set{display:flex;flex-direction:column;gap:2.4mm}
 .cc-actions{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:2.4mm;align-items:stretch}
 .cc-actions--stack{grid-template-columns:1fr}
 .cc-action{border-radius:var(--radius-sm);padding:3.4mm 3.6mm;border:var(--hair) solid;display:flex;flex-direction:column;gap:1.6mm}
@@ -123,7 +124,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-action--do li::before{content:"";position:absolute;left:.3mm;top:.9mm;width:1.4mm;height:2.4mm;border:solid var(--ok);border-width:0 1.4pt 1.4pt 0;transform:rotate(40deg)}
 .cc-action--dont li::before{content:"";position:absolute;left:0;top:1.7mm;width:2.4mm;height:1.3pt;background:var(--alert)}
 .cc-action__note{font-size:var(--t-micro);color:var(--text);border-top:var(--hair) solid var(--alert-line);padding-top:1.6mm;margin-top:auto}
-.cc-action--call p{font-size:var(--t-small)}
+.cc-action--call p{font-size:var(--t-small)} .cc-action--call p+p{margin-top:1.2mm}
 
 /* stat with checklist */
 .cc-stat{background:var(--tint);border-radius:var(--radius-sm);padding:4mm 5mm;display:grid;grid-template-columns:1fr 1.15fr;gap:6mm;align-items:start}

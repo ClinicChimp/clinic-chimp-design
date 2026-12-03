@@ -30,7 +30,7 @@ for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i ==
 // Keys a block partial may read. Missing ones are set to null so Mustache never borrows a value from the page or document.
 const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
-  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot'];
+  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alertCount', 'hasAlerts'];
 const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen'];
 const prep = (o, inBlock) => {
   if (Array.isArray(o)) return o.forEach(x => prep(x, inBlock));
@@ -38,7 +38,8 @@ const prep = (o, inBlock) => {
   if (typeof o.type === 'string') {
     if (!TYPES.includes(o.type)) throw new Error(`Unknown block type "${o.type}". Use one of: ${TYPES.join(', ')}`);
     for (const t of TYPES) o['is_' + t] = o.type === t;
-    o.count ??= o.type === 'actions' ? ['do', 'dont', 'call'].filter(k => o[k]).length : (o.items || []).length;
+    o.count ??= o.type === 'actions' ? ['do', 'dont'].filter(k => o[k]).length : (o.items || []).length;
+    if (o.type === 'actions') { o.alertCount = ['call', 'safety'].filter(k => o[k]).length; o.hasAlerts = o.alertCount > 0; }
     o.cols ??= 2; inBlock = true;
   }
   if ((Array.isArray(o.blocks) || Array.isArray(o.bottom)) && !('first' in o)) inBlock = true; // DL panels (not A4 pages, which read the document's title)
@@ -143,6 +144,7 @@ ${fonts}
 :root{--trim-w:${fmt.width}mm;--trim-h:${fmt.height}mm;--bleed:${fmt.bleed}mm;--margin:${fmt.margin}mm}
 ${fs.readFileSync(path.join(root, 'system/core.css'), 'utf8')}
 ${fs.readFileSync(path.join(root, 'system', styleName + '.css'), 'utf8')}
+${fs.existsSync(path.join(root, 'system', doc.template + '.css')) ? fs.readFileSync(path.join(root, 'system', doc.template + '.css'), 'utf8') : ''}
 ${brandCss}
 </style></head><body class="cc-style-${styleName}${proof ? ' cc-proof' : ''}">${body}</body></html>`;
 
@@ -175,7 +177,7 @@ const problems = await page.evaluate(() => {
     // In a row, only the tallest box sets the spacing; the others share its height.
     const contentH = b => { const k = [...b.children].filter(c => c.getBoundingClientRect().height); return k.length ? k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top : 0; };
     const shorterInRow = b => { const row = b.parentElement; if (!row || !row.matches('.cc-actions')) return false; return [...row.children].some(o => o !== b && contentH(o) > contentH(b) + 1); };
-    for (const box of s.querySelectorAll('.cc-callout, .cc-action, .cc-cta, .cc-medicare')) { if (shorterInRow(box)) continue; const b = box.getBoundingClientRect(); const k = [...box.children].filter(c => c.getBoundingClientRect().height); if (!k.length) continue;
+    for (const box of s.querySelectorAll('.cc-callout, .cc-action, .cc-cta, .cc-medicare')) { if (shorterInRow(box) || getComputedStyle(box).backgroundColor === 'rgba(0, 0, 0, 0)') continue; const b = box.getBoundingClientRect(); const k = [...box.children].filter(c => c.getBoundingClientRect().height); if (!k.length) continue;
       const f = k[0].getBoundingClientRect(), l = k[k.length - 1].getBoundingClientRect(); const top = f.top - b.top, bottom = b.bottom - l.bottom;
       const name = (box.innerText || '').trim().slice(0, 30);
       if (Math.abs(top - bottom) > 4) out.push(`page ${i + 1}: uneven space above and below the text in a box (${name}...)`);
@@ -209,6 +211,13 @@ const problems = await page.evaluate(() => {
     // Graphic style: lines only between sections. No rule inside a section's body (Konrad, 2026-12-03: too many lines reads as AI-made).
     if (document.body.classList.contains('cc-style-graphic')) for (const el of s.querySelectorAll('.cc-block__body *')) { const cs = getComputedStyle(el); if (parseFloat(cs.borderLeftWidth) > 0 && parseFloat(cs.borderRightWidth) > 0) continue;
       if ((parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && bg(cs.borderTopColor)) || (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomStyle !== 'none' && bg(cs.borderBottomColor))) { out.push(`page ${i + 1}: a rule inside a section (${(el.innerText || '').trim().slice(0, 30)}...); use space, not lines`); break; } }
+    // Graphic style: sections are separated by space alone (Konrad, 2026-12-03: "this line isnt necessary"), and the space between sections on a page is even.
+    if (document.body.classList.contains('cc-style-graphic')) {
+      for (const b of s.querySelectorAll('.cc-block')) { const cs = getComputedStyle(b); if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none') { out.push(`page ${i + 1}: a line above "${(b.innerText || '').trim().slice(0, 30)}..."; separate sections with space, not lines`); break; } }
+      const kids = [...s.querySelectorAll('.cc-safe > .cc-block')].filter(b => b.getBoundingClientRect().height > 0);
+      const gaps = []; for (let k = 1; k < kids.length; k++) { if (kids[k - 1].nextElementSibling !== kids[k] || getComputedStyle(kids[k]).marginTop !== getComputedStyle(kids[1]).marginTop) continue; gaps.push(kids[k].getBoundingClientRect().top - kids[k - 1].getBoundingClientRect().bottom); }
+      if (gaps.length > 1 && Math.max(...gaps) - Math.min(...gaps) > 4) out.push(`page ${i + 1}: the space between sections varies (${gaps.map(g => Math.round(g / 3.78)).join(', ')} mm); keep it even`);
+    }
     // Text set in columns: the columns end on the same line.
     for (const c of s.querySelectorAll('.cc-cols-2')) { const ps = [...c.children]; const cols = {}; for (const q of ps) { const r = q.getBoundingClientRect(); const k = Math.round(r.left); cols[k] = Math.max(cols[k] || 0, r.bottom); }
       const ends = Object.values(cols); if (ends.length > 1 && Math.max(...ends) - Math.min(...ends) > lh(ps[0]) * 0.5) out.push(`page ${i + 1}: the two columns of "${(ps[0].innerText || '').slice(0, 30)}..." end ${Math.round((Math.max(...ends) - Math.min(...ends)) / lh(ps[0]))} line(s) apart; balance them`); }

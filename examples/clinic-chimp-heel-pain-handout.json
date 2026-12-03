@@ -8,7 +8,7 @@
     "title": "Plantar *heel pain*",
     "subtitle": "Why your heel hurts first thing, and what settles it",
     "cta": {
-      "text": "Ask your {profession} which parts of this plan suit you."
+      "text": "Ask your {profession} which parts suit you."
     },
     "showLocations": false,
     "pages": [
@@ -23,17 +23,14 @@
           },
           {
             "type": "prose",
-            "heading": "What is happening",
-            "divided": true,
-            "columns": true,
+            "heading": "Why it hurts",
             "paragraphs": [
-              "The plantar fascia is a thick band of tissue from your heel bone to your toes. It holds up your arch. When it takes more load than it can recover from, the heel end gets sore and thickened.",
-              "The pain is often worst with the first steps out of bed or after sitting, because the tissue stiffens while you rest. It eases as you warm up, then builds again by the end of a long day on your feet."
+              "The plantar fascia is a thick band of tissue from your heel to your toes that holds up your arch. Given more load than it can recover from, the heel end gets sore and thickened, and hurts most with the first steps after rest."
             ]
           },
           {
             "type": "chips",
-            "label": "Things that add to the load",
+            "heading": "What adds to it",
             "items": [
               "Long hours standing",
               "A jump in walking or running",
@@ -45,43 +42,46 @@
           {
             "type": "steps",
             "heading": "What helps",
-            "divided": true,
             "items": [
               {
                 "title": "Supportive shoes, all day",
-                "text": "Including around the house. Going barefoot on hard floors is often what keeps it sore."
+                "text": "Even at home. Bare feet on hard floors often keep it sore."
               },
               {
                 "title": "Calf and arch stretches",
-                "text": "Before your first steps in the morning and after long sits, so the tissue is not stretched cold."
+                "text": "Before your first steps each morning and after sitting."
               },
               {
                 "title": "Strengthening, as shown",
-                "text": "Slow heel raises build the tissue's capacity. Your {profession} sets the dose and when to progress it."
+                "text": "Slow heel raises build capacity. Your {profession} sets the dose."
               },
               {
                 "title": "Change the load, not stop",
-                "text": "Swap some walking or running for cycling or swimming for a few weeks while it settles."
+                "text": "Swap some walking or running for cycling or swimming."
               }
-            ]
+            ],
+            "cols": 2
           },
           {
-            "type": "prose",
-            "paragraphs": [
-              "If these have not helped after six to eight weeks, orthoses, taping or shockwave are the next step."
-            ]
-          },
-          {
-            "type": "callout",
-            "kind": "alert",
-            "label": "See us sooner if",
-            "paragraphs": [
-              "the pain started with a sudden injury, wakes you at night, comes with swelling, numbness or tingling, or you feel unwell."
-            ]
+            "type": "pair",
+            "left": {
+              "type": "callout",
+              "label": "If it lingers",
+              "paragraphs": [
+                "No better after six to eight weeks? Orthoses, taping or shockwave come next."
+              ]
+            },
+            "right": {
+              "type": "callout",
+              "kind": "alert",
+              "label": "See us sooner",
+              "paragraphs": [
+                "If it began with an injury, wakes you at night, or brings swelling or numbness."
+              ]
+            }
           }
         ]
       }
-    ],
-    "compact": true
+    ]
   }
 }

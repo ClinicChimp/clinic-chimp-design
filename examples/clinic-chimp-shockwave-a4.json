@@ -25,45 +25,16 @@
             "type": "hero",
             "image": "shockwave-treatment.jpg",
             "alt": "Shockwave applicator on a heel",
-            "height": "22mm"
-          },
-          {
-            "type": "facts",
-            "items": [
-              {
-                "value": "Approx 10 minutes",
-                "note": "of treatment at each visit"
-              },
-              {
-                "value": "Once a week",
-                "note": "for the length of the course"
-              },
-              {
-                "value": "Three then review",
-                "note": "often continued to six"
-              }
-            ]
+            "height": "84mm",
+            "tone": "brand"
           },
           {
             "type": "prose",
             "heading": "What it is",
-            "divided": true,
             "columns": true,
             "paragraphs": [
               "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your Podiatrist adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
               "When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave works by creating a small, controlled inflammatory process, and the body responds the way it responds to a fresh injury. That is the point: it starts the repair process again."
-            ]
-          },
-          {
-            "type": "chips",
-            "label": "Conditions we treat with shockwave",
-            "items": [
-              "Plantar heel pain",
-              "Achilles tendinopathy",
-              "Patellar tendinopathy",
-              "Peroneal tendinopathy",
-              "Tibialis posterior tendinopathy",
-              "Morton's neuroma"
             ]
           }
         ]
@@ -71,16 +42,51 @@
       {
         "blocks": [
           {
+            "type": "facts",
+            "heading": "The course",
+            "kicker": "The effect builds for 8 to 12 weeks after the last session.",
+            "items": [
+              {
+                "value": "10",
+                "unit": "min",
+                "note": "of treatment at each visit, after the assessment"
+              },
+              {
+                "value": "1",
+                "unit": "a week",
+                "note": "one session each week for the length of the course"
+              },
+              {
+                "value": "3",
+                "unit": "sessions",
+                "note": "then a review, and often continued to six sessions"
+              }
+            ]
+          },
+          {
             "type": "split",
             "heading": "Is it right for you?",
-            "divided": true,
             "image": "shockwave-conditions-diagram.jpg",
             "alt": "Leg and foot diagram",
             "caption": "Where shockwave is most often used.",
             "paragraphs": [
               "Shockwave suits problems that have been there longer than two to three months. In the first few weeks of an injury, other treatments work better.",
               "Your Podiatrist assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
-            ]
+            ],
+            "tone": "paper"
+          },
+          {
+            "type": "chips",
+            "items": [
+              "Plantar heel pain",
+              "Achilles tendinopathy",
+              "Patellar tendinopathy",
+              "Peroneal tendinopathy",
+              "Tibialis posterior tendinopathy",
+              "Morton's neuroma"
+            ],
+            "heading": "Conditions we treat",
+            "kicker": "Long-standing tendon, fascia and nerve problems in the foot and leg."
           },
           {
             "type": "features",
@@ -89,97 +95,66 @@
               {
                 "icon": "microscope.png",
                 "title": "Rebuilds the tissue",
-                "text": "Prompts the cells that build tendon and fascia to lay down better organised collagen."
+                "text": "Prompts the cells that build tendon to lay down better collagen."
               },
               {
                 "icon": "blood-vessel.png",
                 "title": "Improves blood flow",
-                "text": "Draws new blood vessels into tissue the body had stopped supplying."
+                "text": "Draws new blood vessels into tissue that the body had stopped supplying."
               },
               {
                 "icon": "alarm.png",
                 "title": "Signals for help",
-                "text": "Starts a controlled inflammatory process, so the body treats the injury as fresh."
+                "text": "Starts a controlled inflammatory process, so the body treats it as fresh."
               },
               {
                 "icon": "pain-off.png",
                 "title": "Turns down the pain",
                 "text": "Releases endorphins and quietens over-sensitive nerve endings."
               }
-            ]
-          },
-          {
-            "type": "steps",
-            "heading": "What a session is like",
-            "divided": true,
-            "items": [
-              {
-                "title": "Gel on the skin",
-                "text": "It lets the energy pass into the tissue instead of stopping at the surface."
-              },
-              {
-                "title": "A large muscle body first",
-                "text": "Easing the pull of these muscles first. It feels like a broad, dull thumping."
-              },
-              {
-                "title": "Then the sore area",
-                "text": "A smaller applicator over the injury itself. Most people call it a firm drumming."
-              },
-              {
-                "title": "Tell us the number",
-                "text": "We ask for a score out of ten, aiming for about five: uncomfortable but manageable."
-              }
-            ]
-          },
-          {
-            "type": "timeline",
-            "label": "The course",
-            "items": [
-              {
-                "value": "Approx 10 minutes",
-                "note": "Each session"
-              },
-              {
-                "value": "One session a week",
-                "note": "How often"
-              },
-              {
-                "value": "Three, then review",
-                "note": "The usual course"
-              },
-              {
-                "value": "8 to 12 weeks on",
-                "note": "Full effect"
-              }
-            ]
+            ],
+            "kicker": "What happens in the tissue after each session."
           }
         ]
       },
       {
         "blocks": [
           {
-            "type": "statement",
-            "lines": [
-              "Three sessions.",
-              "A review.",
-              "Then 8 to 12 weeks",
-              "for the effect to build."
-            ]
+            "type": "steps",
+            "heading": "What a session is like",
+            "items": [
+              {
+                "title": "Gel on the skin",
+                "text": "Gel lets the energy pass into the tissue rather than stopping at the skin."
+              },
+              {
+                "title": "Larger muscles first",
+                "text": "This eases their pull on the sore area. It feels like a broad, dull thumping."
+              },
+              {
+                "title": "Then the sore area",
+                "text": "A smaller applicator over the injury. Most people call it a firm drumming."
+              },
+              {
+                "title": "Tell us the number",
+                "text": "We ask for a score out of ten and aim for about five: firm but manageable."
+              }
+            ],
+            "wide": true,
+            "cols": 4
           },
           {
             "type": "prose",
             "heading": "After each treatment",
-            "divided": true,
             "paragraphs": [
               "Many people feel better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal."
             ]
           },
           {
             "type": "actions",
-            "label": "For the next 48 to 72 hours",
             "do": {
               "items": [
-                "Keep moving, let pain guide you",
+                "Keep moving, guided by pain",
                 "Paracetamol if you need it",
                 "Carry on with your exercises"
               ]
@@ -190,11 +165,13 @@
                 "Nurofen, Voltaren or ibuprofen",
                 "Running, jumping, heavy lifting"
               ],
-              "note": "Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
+              "note": "Both calm inflammation, and shockwave works by starting it."
             },
             "call": {
-              "text": "pain much worse than described, heavy bruising or swelling, or numbness in the foot. Spreading redness, heat or fever needs same-day advice."
-            }
+              "text": "Pain much worse than described, heavy bruising or swelling, or numbness in the foot. Spreading redness, heat or fever needs same-day advice."
+            },
+            "heading": "For the next 48 to 72 hours",
+            "wide": true
           },
           {
             "type": "callout",

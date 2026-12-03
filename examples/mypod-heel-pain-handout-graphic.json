@@ -81,7 +81,8 @@
           }
         ]
       }
-    ]
+    ],
+    "compact": true
   },
   "style": "graphic"
 }

@@ -82,4 +82,4 @@ body{letter-spacing:-.003em}
 .cc-topbar .cc-logo{width:auto;height:9mm;max-width:45mm;object-fit:contain}
 .cc-actions{align-items:stretch}
 /* rule: never two lines together; a divided block straight after the top bar or another rule drops its own */
-:is(.cc-topbar,.cc-masthead-rule,.cc-facts,.cc-block:has(>.cc-facts:last-child))+.cc-block--divided{border-top:0;padding-top:0}
+:is(.cc-topbar,.cc-masthead-rule,.cc-facts,.cc-block--facts)+.cc-block--divided{border-top:0;padding-top:0}

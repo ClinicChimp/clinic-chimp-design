@@ -7,10 +7,10 @@ Fields: eyebrow, title, subtitle, cover{statement[], sub} (optional full-page co
   <div class="cc-cover__foot"><span>{{brand.website}}</span><span>{{docTitle}}</span></div>
 </div></section>{{/cover}}
 {{#pages}}
-<section class="cc-sheet"><div class="cc-safe">
+<section class="cc-sheet{{#first}} cc-sheet--first{{/first}}{{#last}} cc-sheet--last{{/last}}{{#compact}} cc-sheet--compact{{/compact}}"><div class="cc-safe">
   <div class="cc-topbar">{{> logo}}<span>{{eyebrow}}</span></div>
   {{#first}}
-  <header class="cc-masthead">{{> device}}
+  <header class="cc-masthead{{#cover}} cc-masthead--light{{/cover}}">{{> device}}
     <div class="cc-masthead__text"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="cc-subtitle">{{subtitle}}</p>{{/subtitle}}</div>
     <div class="cc-masthead__logo">{{> logos}}</div>
   </header>

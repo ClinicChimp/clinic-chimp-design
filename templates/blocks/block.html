@@ -1,4 +1,5 @@
-<section class="cc-block{{#divided}} cc-block--divided{{/divided}}">
-{{#heading}}<h2 class="cc-h2">{{#num}}<span class="cc-num">{{num}}</span>{{/num}}{{heading}}</h2>{{/heading}}{{#eyebrow}}<p class="cc-eyebrow">{{eyebrow}}</p>{{/eyebrow}}
+<section class="cc-block cc-block--{{type}}{{#divided}} cc-block--divided{{/divided}}{{#heading}} cc-block--headed{{/heading}}{{#wide}} cc-block--wide{{/wide}}">
+{{#heading}}<header class="cc-block__head"><h2 class="cc-h2">{{#num}}<span class="cc-num">{{num}}</span>{{/num}}{{heading}}</h2>{{#kicker}}<p class="cc-block__kicker">{{kicker}}</p>{{/kicker}}</header>{{/heading}}
+<div class="cc-block__body">{{#eyebrow}}<p class="cc-eyebrow">{{eyebrow}}</p>{{/eyebrow}}
 {{#is_prose}}{{> prose}}{{/is_prose}}{{#is_hero}}{{> hero}}{{/is_hero}}{{#is_facts}}{{> facts}}{{/is_facts}}{{#is_chips}}{{> chips}}{{/is_chips}}{{#is_split}}{{> split}}{{/is_split}}{{#is_callout}}{{> callout}}{{/is_callout}}{{#is_features}}{{> features}}{{/is_features}}{{#is_steps}}{{> steps}}{{/is_steps}}{{#is_timeline}}{{> timeline}}{{/is_timeline}}{{#is_actions}}{{> actions}}{{/is_actions}}{{#is_stat}}{{> stat}}{{/is_stat}}{{#is_list}}{{> list}}{{/is_list}}{{#is_defs}}{{> defs}}{{/is_defs}}{{#is_pricing}}{{> pricing}}{{/is_pricing}}{{#is_medicare}}{{> medicare}}{{/is_medicare}}{{#is_pair}}{{> pair}}{{/is_pair}}{{#is_clinics}}{{> clinics}}{{/is_clinics}}{{#is_cta}}{{> cta}}{{/is_cta}}{{#is_swatches}}{{> swatches}}{{/is_swatches}}{{#is_specimen}}{{> specimen}}{{/is_specimen}}{{#is_statement}}{{> statement}}{{/is_statement}}
-</section>
+</div></section>

@@ -30,7 +30,7 @@ for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i ==
 // Keys a block partial may read. Missing ones are set to null so Mustache never borrows a value from the page or document.
 const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
-  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count'];
+  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide'];
 const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen'];
 const prep = (o, inBlock) => {
   if (Array.isArray(o)) return o.forEach(x => prep(x, inBlock));
@@ -151,8 +151,8 @@ const problems = await page.evaluate(() => {
   document.querySelectorAll('.cc-sheet').forEach((s, i) => {
     for (const box of s.querySelectorAll('.cc-safe, .cc-panel-col')) {
       const r = box.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(box).paddingBottom);
-      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead, .cc-device, .cc-letter__foot')) continue; const e = el.getBoundingClientRect();
-        if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || e.right > r.right + 1)) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
+      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead, .cc-device, .cc-letter__foot') || el.matches('.cc-sheet--last .cc-end')) continue; const e = el.getBoundingClientRect();
+        if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || (e.right > r.right + 1 && !el.closest('.cc-hero-fig')))) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
     }
     // No rule may sit just under a coloured panel (Konrad, 2026-12-03: looks too busy).
     const bg = c => c && c !== 'transparent' && !/rgba\(.*, 0\)$/.test(c);

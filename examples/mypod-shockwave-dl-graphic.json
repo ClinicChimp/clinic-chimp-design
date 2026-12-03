@@ -17,22 +17,26 @@
           "type": "hero",
           "image": "shockwave-treatment.jpg",
           "alt": "Shockwave applicator on a heel",
-          "height": "29mm"
+          "height": "29mm",
+          "tone": "brand"
         },
         {
           "type": "facts",
           "items": [
             {
-              "value": "10 min",
+              "value": "10",
+              "unit": "min",
               "note": "each visit"
             },
             {
-              "value": "Weekly",
-              "note": "sessions"
+              "value": "1",
+              "unit": "a week",
+              "note": "for the course"
             },
             {
-              "value": "3 to 6",
-              "note": "in a course"
+              "value": "3",
+              "unit": "to 6",
+              "note": "sessions"
             }
           ]
         }

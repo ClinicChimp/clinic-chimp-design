@@ -44,6 +44,9 @@ A single document can try another swatch set with `"swatch": "plum"` at the top 
 
 ## Blocks
 
+Any block may take `heading`, `kicker` (a short line under the heading) and `wide` (heading above a full-width body). Facts take `value`, `unit` and `note`. Hero and split images take `tone`: `brand` (duotone, full bleed) or `paper` (a diagram on the tint). A document takes `compact: true` for a one-page handout. See docs/design-brief.md, "The page system".
+
+
 | Block | Use | From the flyers |
 |---|---|---|
 | `prose` | Paragraphs; `lead: true` for the opening, `columns: true` for two columns | Shockwave "What it is" |

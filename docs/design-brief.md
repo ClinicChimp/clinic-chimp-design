@@ -24,6 +24,20 @@ These are checked by `scripts/render.mjs` on every render, and a render that bre
 5. **Columns end together.** Text set in two columns ends on the same line in each column.
 6. **A small meta style for reference details.** Codes, hex values, item numbers and similar details sit in `cc-meta` (small tracked capitals), below the item's heading and clearly separated from any description.
 
+## The page system (Konrad, 2026-12-03: "you are an Awwwards-winning designer", not loyal to the old myPod flyers)
+
+These templates are the parts every future brochure, flyer and catalogue is built from, so the parts themselves must look finished.
+
+- **Swiss editorial grid.** A section hangs its heading (and an optional `kicker` line) in a 44 mm left column and sets its body on the right, under one fine rule. `"wide": true` puts the heading above a full-width body (steps in four columns, do and do not cards).
+- **Display type does the work.** The first page after a cover is white with the title at 78 pt. Statements run at 32 to 40 pt; a statement that ends a page sits on the page's foot.
+- **Numbers, not boxes.** Facts are large light numerals with a small unit in the brand colour (`value`, `unit`, `note`) under one heavy rule. Steps carry large light numerals above a fine rule.
+- **Index lists.** Lists of terms (chips) are set as a ruled index in two columns, not as pills.
+- **Duotone photography.** `"tone": "brand"` turns a photograph into the brand's deep colour and a pale tint, bled across the full page width; `"tone": "paper"` sets a diagram on the tint. Every photograph then belongs to the same family whatever its source.
+- **A closing field.** The last page ends in deep colour bled to three edges, carrying the call to action at display size and the clinic's details on the same grid as the sections.
+- **Tinted cards** only where content is a set of equal parts (how it works, do and do not, safety), always the same height in a row.
+- **Compact documents** (`"compact": true`, one-page handouts) stack the headings and tighten the scale; the language is the same.
+- **DL panels flow from the top.** Nothing is pinned to the foot of an inside panel, which left holes mid-panel.
+
 ## Colour
 
 Clinic Chimp teal is the default swatch set. A clinic can choose another set (`system/swatches/`) or have one made from its logo with `scripts/new-brand.mjs`. Swatches only set colours.

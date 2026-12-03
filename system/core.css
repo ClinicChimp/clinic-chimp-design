@@ -1,6 +1,5 @@
-/* Clinic Chimp design system: core stylesheet.
-   Built from the myPod Podiatry printed flyers (Shockwave, PACT, Swift, Nail surgery,
-   orthoses cost sheets), so new documents match what the clinics already hand out.
+/* Clinic Chimp design system: core stylesheet. Structure and the editorial style's base.
+   The default look (system/graphic.css) is the page system in docs/design-brief.md.
    Templates and content never add styles. Brand packs only set the variables. */
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -290,3 +289,4 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-letter__foot{flex:1;display:block} .cc-letter__foot .cc-contact{font-size:7pt;color:inherit}
 .cc-safe .cc-kv+.cc-kv,.cc-kv+.cc-kv{margin-top:0} .cc-letter__foot .cc-kv b{color:#fff;opacity:.55}
 .cc-card-lines p+p,.cc-card-address p+p{margin-top:0} .cc-card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm} .cc-card__foot{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:end} .cc-card-address{font-size:var(--t-micro);line-height:1.5;color:var(--text)} .cc-card-clinic{font-weight:600;color:var(--ink)}
+.cc-panel-head .cc-h2{font-size:14.5pt}

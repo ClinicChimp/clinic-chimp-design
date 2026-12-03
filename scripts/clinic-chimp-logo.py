@@ -3,7 +3,7 @@
 A geometric chimp face (head, ears, face window, eyes) beside the name set in
 Instrument Sans Medium, converted to outlines so the SVG needs no font.
 Konrad (2026-12-03) preferred this first version over every later rework, so
-it is kept, with subtle refinements only: smaller ears so the mark sits in a
+it is kept, with subtle refinements only: smaller ears, raised level with the brow, so the mark sits in a
 square, a slightly fuller muzzle, and eyes a touch larger and lower in the
 face so the gaze reads at small sizes.
 
@@ -15,23 +15,36 @@ mark.svg (white mark, used as the graphic device), icon.svg (the mark on a
 teal square, for square formats).
 """
 import os
+import sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'brands', 'clinic-chimp')
-FONT = os.path.join(ROOT, 'node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff2')
+OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(ROOT, 'brands', 'clinic-chimp')
+FONT = os.path.join(ROOT, 'node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-{}-normal.woff2')
+
+# Wordmark treatments: each word's weight and tracking (in ems), the space
+# between the words (ems), and whether the words stack on two lines.
+WORDS = {
+    'medium':   {'words': [('Clinic', 500, -0.03), ('Chimp', 500, -0.03)], 'space': 0.24},
+    'tight':    {'words': [('Clinic', 600, -0.055), ('Chimp', 600, -0.055)], 'space': 0.2},
+    'contrast': {'words': [('Clinic', 400, -0.045), ('Chimp', 600, -0.045)], 'space': 0.2},
+    'stacked':  {'words': [('Clinic', 600, -0.045), ('Chimp', 600, -0.045)], 'stack': True},
+}
+WORD = sys.argv[sys.argv.index('--word') + 1] if '--word' in sys.argv else 'tight'
+if WORD not in WORDS:
+    sys.exit('--word must be one of ' + ', '.join(WORDS))
 
 TEAL, INK = '#176B69', '#182D2D'
 
 # The mark, drawn on a 100 x 100 grid. Head and ears are the solid shape; the
 # face window (two brow circles and a muzzle) is cut out of it; the eyes sit in
 # the window in the solid colour.
-SOLID = '<circle cx="50" cy="52" r="34"/><circle cx="17" cy="50" r="10.5"/><circle cx="83" cy="50" r="10.5"/>'
-FACE = '<circle cx="40.5" cy="45" r="12.5"/><circle cx="59.5" cy="45" r="12.5"/><ellipse cx="50" cy="66.5" rx="21.5" ry="14.5"/>'
+SOLID = '<circle cx="50" cy="52" r="34"/><circle cx="17.5" cy="48.5" r="10"/><circle cx="82.5" cy="48.5" r="10"/>'
+FACE = '<circle cx="40.5" cy="45" r="12.5"/><circle cx="59.5" cy="45" r="12.5"/><ellipse cx="50" cy="67" rx="22" ry="14.5"/>'
 EYES = '<circle cx="40.5" cy="46.5" r="4.4"/><circle cx="59.5" cy="46.5" r="4.4"/>'
-BOX = (6.5, 18, 87, 68)  # x, y, w, h of the mark's ink
+BOX = (7.5, 18, 85, 68)  # x, y, w, h of the mark's ink
 
 
 def mark(fill, uid, ox=0, oy=0, s=1):
@@ -41,26 +54,50 @@ def mark(fill, uid, ox=0, oy=0, s=1):
             f'<g mask="url(#m{uid})"><rect x="-1000" y="-1000" width="4000" height="4000" fill="{fill}"/></g>')
 
 
-def wordmark(text, size):
-    f = TTFont(FONT)
-    gs, cmap, upm = f.getGlyphSet(), f.getBestCmap(), f['head'].unitsPerEm
-    hmtx, kern = f['hmtx'], 0
-    sc = size / upm
-    paths, x = [], 0
+FONTS = {}
+
+
+def font(weight):
+    if weight not in FONTS:
+        FONTS[weight] = TTFont(FONT.format(weight))
+    return FONTS[weight]
+
+
+def word_paths(text, weight, track, size, x0=0, y0=0):
+    f = font(weight)
+    gs, cmap, sc = f.getGlyphSet(), f.getBestCmap(), size / f['head'].unitsPerEm
+    paths, x = [], x0
     for ch in text:
         g = cmap[ord(ch)]
         pen = SVGPathPen(gs)
-        gs[g].draw(TransformPen(pen, (sc, 0, 0, -sc, x, 0)))
+        gs[g].draw(TransformPen(pen, (sc, 0, 0, -sc, x, y0)))
         paths.append(pen.getCommands())
-        x += hmtx[g][0] * sc - size * 0.03  # tighter tracking, as headings
-    cap = f['OS/2'].sCapHeight * sc
-    return ' '.join(paths), x + size * 0.03, cap
+        x += f['hmtx'][g][0] * sc + size * track
+    return ' '.join(paths), x - size * track - x0, f['OS/2'].sCapHeight * sc
+
+
+def wordmark(size):
+    """Path data, width, height of the ink box from the top of the capitals, and cap height."""
+    spec = WORDS[WORD]
+    if spec.get('stack'):
+        lead = size * 0.98
+        parts = [word_paths(t, wt, tr, size, 0, k * lead) for k, (t, wt, tr) in enumerate(spec['words'])]
+        cap = parts[0][2]
+        return ' '.join(p[0] for p in parts), max(p[1] for p in parts), cap + lead, cap
+    d, x = [], 0
+    for t, wt, tr in spec['words']:
+        pd, pw, cap = word_paths(t, wt, tr, size, x)
+        d.append(pd)
+        x += pw + size * spec['space']
+    return ' '.join(d), x - size * spec['space'], cap, cap
 
 
 def write(name, svg):
     with open(os.path.join(OUT, name), 'w') as fh:
         fh.write(svg)
 
+
+os.makedirs(OUT, exist_ok=True)
 
 # Mark alone, white, square-ish canvas: the graphic device.
 w, h = BOX[2], BOX[3]
@@ -72,17 +109,17 @@ ims = 72 / w
 write('icon.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}"><rect width="{S}" height="{S}" rx="22" fill="{TEAL}"/>'
                   f'{mark("#fff", "i", (S - w * ims) / 2, (S - h * ims) / 2, ims)}</svg>')
 
-# Lockup: mark at cap-height scale beside the name.
+# Lockup: mark a little taller than the capitals (or the stacked pair), beside the name.
 SIZE = 100
-d, tw, cap = wordmark('Clinic Chimp', SIZE)
-mh = cap * 1.55                     # mark a little taller than the capitals
+d, tw, th, cap = wordmark(SIZE)
+mh = th * (1.55 if th == cap else 1.12)
 ms = mh / h
 mw = w * ms
-gap = SIZE * 0.32
+gap = SIZE * (0.3 if th == cap else 0.26)
 W, H = mw + gap + tw, mh
-base = H - (mh - cap) / 2           # capitals centred on the mark
+top = (mh - th) / 2 + cap            # baseline of the first line, text centred on the mark
 for name, mfill, tfill in (('logo.svg', TEAL, INK), ('logo-reverse.svg', '#fff', '#fff')):
     write(name, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {H:.1f}">'
                 f'{mark(mfill, name[:4], 0, 0, ms)}'
-                f'<path fill="{tfill}" transform="translate({mw + gap:.1f} {base:.1f})" d="{d}"/></svg>')
-print('wrote', OUT)
+                f'<path fill="{tfill}" transform="translate({mw + gap:.1f} {top:.1f})" d="{d}"/></svg>')
+print('wrote', WORD, 'to', OUT)

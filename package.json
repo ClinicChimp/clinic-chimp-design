@@ -6,7 +6,8 @@
   "scripts": {
     "render": "node scripts/render.mjs",
     "samples": "for f in examples/*.json; do node scripts/render.mjs \"$f\" --crop --out samples-out || exit 1; done",
-    "test": "for f in tests/profiles/*.json examples/*.json brands/*/style-guide.json; do node scripts/render.mjs \"$f\" --out /tmp/cc-test-out > /dev/null || { echo \"FAILED: $f\"; exit 1; }; done; echo all documents pass"
+    "test": "fail=0; for f in tests/profiles/*.json examples/*.json brands/*/style-guide.json; do node scripts/render.mjs \"$f\" --out /tmp/cc-test-out > /dev/null || { echo \"FAILED: $f\"; fail=1; }; done; [ $fail = 0 ] && echo all documents pass",
+    "diff": "node scripts/visual-diff.mjs"
   },
   "dependencies": {
     "@fontsource/geist": "^5.2.8",
@@ -15,6 +16,10 @@
     "@fontsource/newsreader": "^5.2.8",
     "@fontsource/poppins": "^5.2.7",
     "mustache": "^4.2.0",
-    "playwright": "^1.56.0"
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
   }
 }

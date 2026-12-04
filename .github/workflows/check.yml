@@ -1,0 +1,51 @@
+name: Render and check documents
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses SHA-256 object ids, which actions/checkout can't fetch,
+      # so check out with git directly.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Every document renders and passes the layout checks
+        run: npm test
+
+      # On a pull request: render every example before and after, and keep only
+      # the pages that changed, as before | after | changed pixels.
+      - name: Render before and after
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          mkdir -p out/after out/before
+          for f in examples/*.json; do node scripts/render.mjs "$f" --out out/after > /dev/null; done
+          git fetch -q --depth 1 origin "refs/heads/${BASE}:refs/remotes/origin/${BASE}"
+          git worktree add -q base "origin/${BASE}"
+          ln -s "$PWD/node_modules" base/node_modules
+          (cd base && for f in examples/*.json; do node scripts/render.mjs "$f" --out ../out/before > /dev/null || echo "base could not render $f"; done)
+          node scripts/visual-diff.mjs out/before out/after out/changed
+          cat out/changed/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload changed pages
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: changed-pages
+          path: |
+            out/changed
+            out/after/*.pdf
+          if-no-files-found: ignore
+          retention-days: 30

@@ -5,8 +5,8 @@
   "description": "Design system, brand packs and print templates for Clinic Chimp documents",
   "scripts": {
     "render": "node scripts/render.mjs",
-    "samples": "for f in examples/*.json; do node scripts/render.mjs \"$f\" --crop --out samples-out || exit 1; done",
-    "test": "fail=0; for f in tests/profiles/*.json examples/*.json brands/*/style-guide.json; do node scripts/render.mjs \"$f\" --out /tmp/cc-test-out > /dev/null || { echo \"FAILED: $f\"; fail=1; }; done; [ $fail = 0 ] && echo all documents pass",
+    "samples": "node scripts/samples.mjs",
+    "test": "node scripts/test.mjs",
     "diff": "node scripts/visual-diff.mjs"
   },
   "dependencies": {

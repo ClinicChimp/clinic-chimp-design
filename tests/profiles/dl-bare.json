@@ -1,7 +1,7 @@
 {
   "template": "dl",
   "slug": "test-dl-bare",
-  "_note": "Test: a DL with only the required fields (a title and a heading per panel, no eyebrows, subtitle or cover lead), for a clinic with no contact details. Must render cleanly; not a sample.",
+  "_note": "Test: a DL with only the required fields (a title and a heading per panel, no eyebrows, subtitle or cover lead), for a clinic with no contact details. Must render cleanly; not a sample. \"sparse\": true skips the panel composition checks (even gaps, no holes), which a test of missing details cannot meet.",
   "clinic": {
     "address": null,
     "address2": null,
@@ -73,5 +73,6 @@
         ]
       }
     ]
-  }
+  },
+  "sparse": true
 }

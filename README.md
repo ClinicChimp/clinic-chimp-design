@@ -14,7 +14,7 @@ Documents look the same because they are all built the same way:
 
 **Clinic Chimp in the graphic style is the default for everything** (Konrad, 2026-12-03). A content file with no `brand` uses `clinic-chimp`, and a brand with no `style` uses `graphic`.
 
-- **Graphic** (`system/graphic.css`): the brand-studio look from the reference board in [`docs/visual-references.md`](docs/visual-references.md). One modern sans (Instrument Sans) with big regular-weight headlines, a deep brand field with a soft gradient and film grain, and the brand's mark, a crisp vector, enlarged and cropped off the edge as a tonal device. Plain section headings (no section numbers, no captions under figures), rounded tint cards and large step numerals. Boxes side by side in a row are always the same height. **Emphasis is colour and scale only, never italics**: `*word*` in a title sets that word in the accent colour, in the same face and weight.
+- **Graphic** (`system/graphic.css`): the brand-studio look from the reference board in [`docs/visual-references.md`](docs/visual-references.md). One modern sans (Instrument Sans) with big regular-weight headlines, a deep brand field with a soft gradient and film grain, and the brand's mark, a crisp vector, enlarged and cropped off the edge as a tonal device. Plain section headings (no section numbers, no captions under figures), tint cards for sets of equal parts, square callouts and large step numerals. Boxes side by side in a row are always the same height. **Emphasis is colour and scale only, never italics**: `*word*` in a title sets that word in the accent colour, in the same face and weight.
 - **Editorial** (`system/editorial.css`): serif display type, hairlines and white space. Kept for comparison.
 
 **Typography is fixed.** A clinic changes only its colours, by choosing a swatch set (`system/swatches/`) for the brand or per document with `"swatch"`. That is the one setting the platform will offer when generating documents.
@@ -51,10 +51,10 @@ Any block may take `heading` (one line) and `kicker` (a short line under it, on 
 |---|---|---|
 | `prose` | Paragraphs; `lead: true` for the opening, `columns: true` for two columns | Shockwave "What it is" |
 | `hero` | A wide photo with rounded corners | Shockwave applicator photo |
-| `facts` | Three or four tinted fact tiles | "Approx 10 minutes / One session a week / Three then review" |
+| `facts` | Three or four large numerals with a unit and note; `stack: true` puts one per row | "Approx 10 minutes / One session a week / Three then review" |
 | `chips` | Labelled tags | "Conditions we treat with shockwave" |
 | `split` | Text beside a figure with a caption | "Is it right for you?" with the leg diagram |
-| `callout` | Boxed note: `kind` alert, info, ok or plain | Safety, Worth knowing, Standard protocol |
+| `callout` | A note, square-cornered: `kind` alert, info, ok or plain. On a DL panel an info note is type only and an alert is a bled field | Safety, Worth knowing, Standard protocol |
 | `features` | Cards with a round icon, two columns (`cols: 1` on DL) | "How it works" |
 | `steps` | Numbered steps, two columns (`ruled: true` for a single ruled column) | "What a session is like" |
 | `timeline` | A course or review schedule, across or `vertical: true` | "The course", "Your reviews" |
@@ -79,7 +79,7 @@ Images and icons are looked up next to the content file, then in `brands/<brand>
 | Template | Format | Fields |
 |---|---|---|
 | `a4` | A4 handout or brochure | `pages[]`; optional `cover: {statement[], sub}` adds a full-colour cover sheet (the last statement line takes the accent colour) |
-| `dl` | DL tri-fold, two sides, art-directed panels | eyebrow, title, subtitle, `cover{lead}`, `flap`, `back`, `inside[3]`; each panel takes tone (paper, tint, deep), eyebrow, a one-line heading, `blocks`, `bottom`, an optional photo bled off its foot, and `contact: true` for the clinic's details |
+| `dl` | DL tri-fold, two sides, art-directed panels, always in the graphic style | eyebrow, title, subtitle, `cover{lead}`, `flap`, `back`, `inside[3]`; each panel takes tone (paper, tint, deep), eyebrow, a one-line heading, `blocks`, `bottom` (closing blocks), an optional duotone photo bled off its foot (`image`, `imageHeight` as its minimum), and `contact: true` for the clinic's details. Blocks spread down the panel with even gaps; see docs/design-brief.md |
 | `business-card` | 90 x 55 mm, front and back | showPhoto; person and clinic from the profile |
 | `letterhead` | A4 letter | date, `to[]`, subject, salutation, `paragraphs[]`, signoff; clinic details and signature from the profile |
 | `envelope` | DL envelope, front and flap | flapLine; return address from the profile |

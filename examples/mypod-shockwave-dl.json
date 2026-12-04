@@ -2,10 +2,10 @@
   "template": "dl",
   "brand": "mypod",
   "slug": "mypod-shockwave-dl",
-  "_note": "Rebuild of the printed Shockwave DL brochure on the art-directed DL template. Wording is the original's, shortened to fit the panels.",
+  "_note": "Rebuild of the printed Shockwave DL brochure on the art-directed DL template, which is always the graphic style in Instrument Sans. Wording is the original's, shortened to fit the panels.",
   "data": {
     "eyebrow": "Heel and tendon pain",
-    "title": "Shockwave",
+    "title": "Shock*wave*",
     "subtitle": "Radial shockwave therapy",
     "cover": {
       "lead": "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, alongside your exercises, footwear and load management rather than instead of them."
@@ -208,7 +208,8 @@
                 "value": "3-6",
                 "note": "visits a course"
               }
-            ]
+            ],
+            "stack": true
           }
         ]
       }

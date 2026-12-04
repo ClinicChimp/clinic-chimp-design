@@ -1,14 +1,17 @@
-<!-- format: dl | DL brochure, A4 landscape printed both sides and folded in three. Art-directed panels (system/dl.css).
-Fields: eyebrow, title, subtitle, cover{lead}, flap{panel}, back{panel}, inside[3 panels].
-Panel: {tone: paper|tint|deep, eyebrow, heading (one line), blocks[], bottom[] (pinned to the foot), image + imageHeight (a photo bled across the panel's foot), contact: true (the clinic's details at the foot)}.
-Outside reads left to right: flap (folds in), back, cover. Every panel's heading sits on the same line, so the spread reads as one grid. -->
+<!-- format: dl style: graphic | DL brochure, A4 landscape printed both sides and folded in three. Art-directed panels (system/dl.css). Always the graphic style, in Instrument Sans.
+Fields: eyebrow, title (*word* sets a word in the accent colour and, on the cover, on its own line), subtitle, cover{lead}, flap{panel}, back{panel}, inside[3 panels].
+Panel: {tone: paper|tint|deep, eyebrow, heading (one line), blocks[], bottom[] (closing blocks, after the others), image + imageHeight (a duotone photo bled off the panel's foot, at least imageHeight tall, growing to fill the panel), contact: true (the clinic's details, last)}.
+Every panel's heading sits on the same head line, and its last element on the same foot line: the blocks spread down the panel with even gaps between them.
+Outside reads left to right: flap (folds in), back, cover. -->
 <section class="cc-sheet dl dl--outside"><div class="dl-panels">
   {{#flap}}{{> dlpanel}}{{/flap}}
   {{#back}}{{> dlpanel}}{{/back}}
   <div class="dl-panel dl-panel--cover">{{> device}}
     <div class="dl-cover__logo">{{> logos}}</div>
-    <div class="dl-cover__title">{{#eyebrow}}<p class="cc-eyebrow">{{eyebrow}}</p>{{/eyebrow}}<h1 class="cc-cover-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="dl-cover__sub">{{subtitle}}</p>{{/subtitle}}</div>
-    {{#cover}}{{#lead}}<p class="dl-cover__lead">{{lead}}</p>{{/lead}}{{/cover}}
+    <div class="dl-cover__foot">
+      <div class="dl-cover__title">{{#eyebrow}}<p class="cc-eyebrow">{{eyebrow}}</p>{{/eyebrow}}<h1 class="cc-cover-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="dl-cover__sub">{{subtitle}}</p>{{/subtitle}}</div>
+      {{#cover}}{{#lead}}<p class="dl-cover__lead">{{lead}}</p>{{/lead}}{{/cover}}
+    </div>
   </div>
 </div></section>
 <section class="cc-sheet dl dl--inside"><div class="dl-panels">{{#inside}}{{> dlpanel}}{{/inside}}</div></section>

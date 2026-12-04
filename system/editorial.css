@@ -41,9 +41,9 @@ body{letter-spacing:-.003em}
 /* chips */
 .cc-chip{border-color:var(--line-strong);color:var(--ink);font-weight:500;background:none}
 /* callouts: tinted paper with a strong left rule */
-.cc-callout{background:var(--tint);border:0;border-left:2pt solid var(--brand);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.cc-callout{background:var(--tint);border:0;border-radius:0}
 .cc-callout--alert{border-left-color:var(--alert)} .cc-callout--ok{border-left-color:var(--ok)}
-.cc-callout--plain{background:none;border:var(--hair) solid var(--line-strong);border-radius:var(--radius-sm)}
+.cc-callout--plain{background:none;border:var(--hair) solid var(--line-strong);border-radius:0}
 /* features */
 .cc-feature{background:none;border-top:var(--hair) solid var(--line-strong);border-radius:0;padding:3mm 0 0}
 .cc-features{gap:4mm 7mm}

@@ -106,7 +106,7 @@ strong,b{font-weight:600}
 .cc-chip::before{content:"";position:absolute;left:0;top:.55em;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--brand)}
 .cc-panel-col .cc-chips{grid-template-columns:1fr} .cc-panel-col .cc-chip{font-size:8.6pt}
 /* callouts: a tinted field whose label hangs on the same column as the section headings */
-.cc-callout{background:var(--tint);border:0;border-radius:var(--radius);padding:5.4mm 6mm;display:grid;grid-template-columns:calc(var(--head-w) - 6mm) 1fr;column-gap:var(--col-gap);row-gap:1.4mm;align-items:start}
+.cc-callout{background:var(--tint);border:0;border-radius:0;padding:5.4mm 6mm;display:grid;grid-template-columns:calc(var(--head-w) - 6mm) 1fr;column-gap:var(--col-gap);row-gap:1.4mm;align-items:start}
 .cc-callout>.cc-eyebrow{font-size:11.5pt;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0}
 .cc-callout__text{grid-column:2;display:flex;flex-direction:column;gap:1.6mm} .cc-callout__text p{margin:0}
 .cc-callout>*,.cc-action>*{margin:0}

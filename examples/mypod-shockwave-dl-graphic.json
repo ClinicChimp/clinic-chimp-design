@@ -2,7 +2,7 @@
   "template": "dl",
   "brand": "mypod",
   "slug": "mypod-shockwave-dl-graphic",
-  "_note": "The same content in the graphic style, to compare with the editorial version.",
+  "_note": "The same content as mypod-shockwave-dl. Since the DL became graphic-only (2026-12-04) the two render the same; kept so earlier comparisons still resolve.",
   "data": {
     "eyebrow": "Heel and tendon pain",
     "title": "Shock*wave*",
@@ -208,7 +208,8 @@
                 "value": "3-6",
                 "note": "visits a course"
               }
-            ]
+            ],
+            "stack": true
           }
         ]
       }

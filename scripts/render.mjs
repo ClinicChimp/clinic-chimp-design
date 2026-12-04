@@ -88,6 +88,9 @@ data.titleHtml = esc(data.title || '').replace(/\*([^*]+)\*/g, '<em>$1</em>'); d
 // Number the headed sections in reading order (shown as 01, 02 in the editorial style).
 let sec = 0; const number = o => { if (Array.isArray(o)) return o.forEach(number); if (!o || typeof o !== 'object') return; if (o.type && o.heading) o.num ??= String(++sec).padStart(2, '0'); for (const v of Object.values(o)) number(v); };
 number(data.pages || [data.inside, data.outside]);
+// DL panels: the blocks, then the closing blocks, as sections spread down the panel. A lead paragraph keeps the paragraphs that follow it.
+if (doc.template === 'dl') for (const panel of [data.flap, data.back, ...(data.inside || [])].filter(Boolean)) { const all = [...(panel.blocks || []), ...(panel.bottom || [])]; panel.sections = [];
+  for (const b of all) { const prev = panel.sections[panel.sections.length - 1]; if (prev && b.type === 'prose' && !b.lead && prev.group.every(x => x.type === 'prose') && prev.group[0].lead) prev.group.push(b); else panel.sections.push({ group: [b] }); } }
 prep(data, false);
 
 // Colours: shared base, then the brand's swatch set (or the document's own choice), then the brand's own overrides.
@@ -120,7 +123,9 @@ const grainUri = dataUri(path.join(root, 'system/grain.png'));
 
 // Style: the document's own choice, else the brand's. A style may bring its own fonts (system/styles.json), unless the brand sets fontsByStyle.<style>.
 const styles = JSON.parse(fs.readFileSync(path.join(root, 'system/styles.json'), 'utf8'));
-const styleName = doc.style || brand.style || 'graphic';
+// A template may fix its style (the DL is always graphic, in Instrument Sans: Konrad, 2026-12-04).
+const tplStyle = (tpl.match(/<!-- format: [a-z0-9-]+ style: ([a-z]+)/) || [])[1];
+const styleName = tplStyle || doc.style || brand.style || 'graphic';
 if (!styles[styleName]) throw new Error(`Unknown style "${styleName}". Use one of: ${Object.keys(styles).filter(k => k[0] !== '_').join(', ')}`);
 const styleFonts = brand.fontsByStyle?.[styleName] || styles[styleName];
 if (styleFonts.font) { brand.font = styleFonts.font; brand.displayFont = styleFonts.displayFont || null; }
@@ -137,6 +142,10 @@ const fonts = faces.flatMap(f => {
   const dir = path.dirname(require.resolve(f.package + '/package.json')) + '/files';
   return f.weights.flatMap(w => (f.italic ? ['normal', 'italic'] : ['normal']).map(st => `@font-face{font-family:"${f.family}";font-weight:${w};font-style:${st};src:url(${dataUri(`${dir}/${f.file}-latin-${w}-${st}.woff2`)}) format("woff2")}`)); }).join('\n');
 const brandCss = `:root{--grain:url(${grainUri});${brand.markUri ? `--mark:url(${brand.markUri});` : ''}--font:"${brand.font.family}";--font-display:"${(brand.displayFont || brand.font).family}";${Object.entries(vars).map(([k, v]) => `--${k}:${v}`).join(';')}}`;
+// Duotone for photographs: luminance mapped from the brand's deep colour, through the brand colour, to a pale tint.
+const duo = [vars.deep, vars['brand-deep'] || vars.brand, mix(vars.brand, '#FFFFFF', .9)].map(hex2rgb);
+const table = ch => duo.map(c => (c[ch] / 255).toFixed(3)).join(' ');
+const duotoneSvg = `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="cc-duotone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="linear" slope="1.12" intercept="-.04"/><feFuncG type="linear" slope="1.12" intercept="-.04"/><feFuncB type="linear" slope="1.12" intercept="-.04"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="${table(0)}"/><feFuncG type="table" tableValues="${table(1)}"/><feFuncB type="table" tableValues="${table(2)}"/></feComponentTransfer></filter></svg>`;
 const W = fmt.width + 2 * fmt.bleed, H = fmt.height + 2 * fmt.bleed;
 const html = `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>${doc.slug}</title><style>
 ${fonts}
@@ -146,17 +155,21 @@ ${fs.readFileSync(path.join(root, 'system/core.css'), 'utf8')}
 ${fs.readFileSync(path.join(root, 'system', styleName + '.css'), 'utf8')}
 ${fs.existsSync(path.join(root, 'system', doc.template + '.css')) ? fs.readFileSync(path.join(root, 'system', doc.template + '.css'), 'utf8') : ''}
 ${brandCss}
-</style></head><body class="cc-style-${styleName}${proof ? ' cc-proof' : ''}">${body}</body></html>`;
+</style></head><body class="cc-style-${styleName}${proof ? ' cc-proof' : ''}">${duotoneSvg}${body}</body></html>`;
 
 fs.mkdirSync(outDir, { recursive: true });
 const base = path.join(outDir, doc.slug);
 fs.writeFileSync(base + '.html', html);
 const browser = await chromium.launch(); const page = await browser.newPage({ deviceScaleFactor: 2 });
 await page.setContent(html, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready);
+// The DL cover title is set as large as its panel allows (each line on one line, at most 72 pt).
+await page.evaluate(() => { for (const h of document.querySelectorAll('.dl-panel--cover .cc-cover-title')) { let pt = 72;
+  const fits = () => [h, ...h.querySelectorAll('em')].every(e => e.scrollWidth <= e.clientWidth + .5);
+  while (pt > 30) { h.style.setProperty('--cover-size', pt + 'pt'); if (fits()) break; pt -= 1; } } });
 if (crop && fmt.bleed) await page.evaluate(b => { for (const s of document.querySelectorAll('.cc-sheet')) for (const [x, y] of [[0,0],[1,0],[0,1],[1,1]]) for (const h of [true, false]) { const m = document.createElement('i'); m.className = 'cc-crop'; Object.assign(m.style, h ? { width: (b - 1) + 'mm', height: '0.25pt', [x ? 'right' : 'left']: 0, [y ? 'bottom' : 'top']: b + 'mm' } : { height: (b - 1) + 'mm', width: '0.25pt', [y ? 'bottom' : 'top']: 0, [x ? 'right' : 'left']: b + 'mm' }); s.appendChild(m); } }, fmt.bleed);
 
 // Layout checks.
-const problems = await page.evaluate(() => {
+const problems = await page.evaluate((sparse) => {
   const out = [];
   document.querySelectorAll('.cc-sheet').forEach((s, i) => {
     for (const box of s.querySelectorAll('.cc-safe, .cc-panel-col')) {
@@ -164,10 +177,30 @@ const problems = await page.evaluate(() => {
       for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead, .cc-device, .cc-letter__foot') || el.matches('.cc-sheet--last .cc-end')) continue; const e = el.getBoundingClientRect();
         if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || (e.right > r.right + 1 && !el.closest('.cc-hero-fig')))) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
     }
-    // DL panels: nothing may run into a panel's foot margin, or past it where the panel clips it (a photo bled off the foot is meant to).
+    const isCol = c => c && c !== 'transparent' && !/rgba\(.*, 0\)$/.test(c);
+    // DL panels (Konrad, 2026-12-04). Nothing may run into a panel's foot margin (a photo or an alert field bled off the foot is meant to; its text is not).
     for (const panel of s.querySelectorAll('.dl-panel')) { const r = panel.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(panel).paddingBottom);
-      for (const el of panel.querySelectorAll('.dl-panel__body *, .dl-panel__foot *, .dl-panel__contact *')) { const e = el.getBoundingClientRect();
+      for (const el of panel.querySelectorAll('.dl-flow :is(p, h2, h3, li, span, img), .dl-cover__foot :is(p, h1)')) { const e = el.getBoundingClientRect();
         if (e.width && e.height && e.bottom > r.bottom - pad + 1) { out.push(`page ${i + 1}: a DL panel's content runs ${Math.round((e.bottom - r.bottom + pad) / 3.78)} mm into its foot margin (${(el.innerText || el.tagName).trim().slice(0, 60)}...); shorten the panel`); break; } } }
+    const visibleBorder = (cs, side) => parseFloat(cs[`border${side}Width`]) > 0 && cs[`border${side}Style`] !== 'none' && isCol(cs[`border${side}Color`]);
+    for (const panel of s.querySelectorAll('.dl-panel')) { const r = panel.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(panel).paddingBottom);
+      // No lines at all inside a DL panel: no section rules, no rules above list items or facts, no boxes (space separates).
+      for (const el of panel.querySelectorAll('*')) { const cs = getComputedStyle(el); const e = el.getBoundingClientRect(); if (!e.width) continue;
+        if (['Top', 'Bottom', 'Left', 'Right'].some(sd => visibleBorder(cs, sd))) { out.push(`page ${i + 1}: a line inside a DL panel (${(el.innerText || el.className || el.tagName).trim().slice(0, 40)}...); panels use space, never rules or outlines`); break; }
+        for (const ps of ['::before', '::after']) { const p = getComputedStyle(el, ps); if (p.content === 'none' || p.content === 'normal') continue; const w = parseFloat(p.width), h = parseFloat(p.height);
+          if (w > 8 * 3.78 && h > 0 && h < 1.2 * 3.78 && isCol(p.backgroundColor)) { out.push(`page ${i + 1}: a rule drawn above or beside "${(el.innerText || '').trim().slice(0, 30)}..." in a DL panel; use space`); break; } } }
+      // No rounded boxes: a filled element inside a panel has square corners (Konrad, 2026-12-04: no rounded tinted callouts).
+      for (const el of panel.querySelectorAll('*')) { const cs = getComputedStyle(el); if (isCol(cs.backgroundColor) && el.getBoundingClientRect().height > 12 && parseFloat(cs.borderTopLeftRadius) > 0) { out.push(`page ${i + 1}: a rounded box in a DL panel (${(el.innerText || '').trim().slice(0, 30)}...); corners are square`); break; } }
+      // Composed panels: the blocks spread from the head line to the foot line with even gaps; no hole in the middle or at the foot.
+      const flow = panel.querySelector('.dl-flow'); if (!flow || sparse) continue; // "sparse": true only in tests/profiles, which test missing details, not composition
+      const kids = [...flow.children].filter(c => c.getBoundingClientRect().height > 0); if (!kids.length) continue;
+      const fr = flow.getBoundingClientRect(); const ph = r.height - parseFloat(getComputedStyle(panel).paddingTop) - pad;
+      const gaps = []; for (let k = 1; k < kids.length; k++) gaps.push(kids[k].getBoundingClientRect().top - kids[k - 1].getBoundingClientRect().bottom);
+      const name = (panel.querySelector('.dl-h')?.innerText || '').trim();
+      if (gaps.length > 1 && Math.max(...gaps) - Math.min(...gaps) > 4) out.push(`page ${i + 1}: the gaps between blocks in the "${name}" panel are uneven (${gaps.map(g => Math.round(g / 3.78)).join(', ')} mm)`);
+      const big = Math.max(0, ...gaps); if (big > ph * 0.2) out.push(`page ${i + 1}: a ${Math.round(big / 3.78)} mm empty gap in the "${name}" panel (over a fifth of the panel); give it more to say, a photo, or move a block to it`);
+      if (!panel.querySelector(':scope > .dl-photo')) { const left = fr.bottom - kids[kids.length - 1].getBoundingClientRect().bottom; if (left > ph * 0.08) out.push(`page ${i + 1}: the "${name}" panel ends ${Math.round(left / 3.78)} mm above the shared foot line; its last block should close the panel`); }
+    }
     // No rule may sit just under a coloured panel (Konrad, 2026-12-03: looks too busy).
     const bg = c => c && c !== 'transparent' && !/rgba\(.*, 0\)$/.test(c);
     const paper = getComputedStyle(s).backgroundColor;
@@ -254,7 +287,7 @@ const problems = await page.evaluate(() => {
   for (const line of t.split('\n').map(l => l.trim()).filter(Boolean)) if (/^[·,|/]|[·|/]$|· ·|, ,|^ABN$/.test(line)) out.push(`a stray separator or label: "${line.slice(0, 40)}"`);
   for (const el of document.querySelectorAll('p, span, li, div')) if (!el.children.length && el.getBoundingClientRect().height && !el.innerText.trim() && !el.closest('.cc-device, .cc-card-mark, .cc-card-photo, .cc-swatch, .cc-bs__band') && getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(el).backgroundImage === 'none' && getComputedStyle(el).position !== 'absolute' && getComputedStyle(el).borderTopWidth === '0px' && !el.matches('.cc-timeline *, .cc-crop, [class*="dot"], [class*="rule"], [class*="stripe"], [class*="band"]')) { out.push(`an empty line takes up space (${el.className || el.tagName})`); break; }
   return [...new Set(out)].slice(0, 20);
-});
+}, !!doc.sparse);
 // Logos are never cut off (Konrad, 2026-12-04). Every logo and mark file must
 // leave clear space inside its own frame (ink touching the edge gets clipped
 // when it is drawn small), and no logo on the page may be clipped by its box.
@@ -276,8 +309,21 @@ problems.push(...await page.evaluate(async (markUri) => {
       const b = el.getBoundingClientRect(); if (r.top < b.top - .5 || r.bottom > b.bottom + .5 || r.left < b.left - .5 || r.right > b.right + .5) { out.push(`a logo is cut off by its box (${el.className || el.tagName})`); break; } } }
   return [...new Set(out)];
 }, brand.markUri));
+// One typeface (Konrad, 2026-12-04: no serif anywhere in the graphic style). Every piece of text is set in the style's font,
+// and no callout is a rounded box.
+problems.push(...await page.evaluate(({ family, graphic }) => {
+  const out = [];
+  if (graphic) { if (!document.fonts.check(`12px "${family}"`)) out.push(`${family} did not load`);
+    for (const el of document.querySelectorAll('.cc-sheet *')) { if (!el.getBoundingClientRect().width || el.closest('.cc-specimen, .cc-bs__type')) continue;
+      if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+      const first = getComputedStyle(el).fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '');
+      if (first !== family) { out.push(`"${el.innerText.trim().slice(0, 30)}" is set in ${first}; the graphic style uses ${family} only`); break; } } }
+  for (const c of document.querySelectorAll('.cc-callout')) if (parseFloat(getComputedStyle(c).borderTopLeftRadius) > 0) { out.push(`a callout has rounded corners ("${c.innerText.trim().slice(0, 30)}..."); callouts are square`); break; }
+  return out;
+}, { family: brand.font.family, graphic: styleName === 'graphic' }));
 await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true });
-let n = 0; for (const s of await page.locator('.cc-sheet').all()) await s.screenshot({ path: `${base}-p${++n}.png` });
+let n = 0; for (const s of await page.locator('.cc-sheet').all()) { const b = await s.boundingBox(); const y = Math.ceil(b.y);
+  await page.screenshot({ path: `${base}-p${++n}.png`, clip: { x: Math.round(b.x), y, width: Math.floor(b.width), height: Math.floor(b.y + b.height) - y }, fullPage: true }); }
 await browser.close();
 console.log(`${doc.slug}: ${n} page(s), ${fmt.label} -> ${base}.pdf`);
 if (problems.length) { console.error('CHECK FAILED:\n - ' + problems.join('\n - ')); process.exit(1); }

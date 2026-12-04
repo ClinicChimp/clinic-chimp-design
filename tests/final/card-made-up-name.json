@@ -1,0 +1,22 @@
+{
+  "template": "business-card",
+  "slug": "test-final-card-made-up-name",
+  "_note": "Test: a real clinic's card whose user has no name yet. A --final render must refuse it, because it would print the made-up default name.",
+  "clinic": {
+    "address": "12 Example Road",
+    "address2": "Testville SA 5999",
+    "phone": "(08) 7010 0155",
+    "fax": null,
+    "email": "reception@example.com",
+    "website": null,
+    "abn": null,
+    "tagline": null
+  },
+  "user": {
+    "role": "{profession}",
+    "qualifications": null,
+    "phone": null,
+    "email": null
+  },
+  "data": {}
+}

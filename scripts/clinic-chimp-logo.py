@@ -45,7 +45,7 @@ TEAL, INK_COL = '#176B69', '#182D2D'
 SOLID = '<circle cx="50" cy="52" r="34"/><circle cx="17.5" cy="48.5" r="10"/><circle cx="82.5" cy="48.5" r="10"/>'
 FACE = '<circle cx="40.5" cy="45" r="12.5"/><circle cx="59.5" cy="45" r="12.5"/><ellipse cx="50" cy="67" rx="22" ry="14.5"/>'
 EYES = '<circle cx="40.5" cy="46.5" r="4.4"/><circle cx="59.5" cy="46.5" r="4.4"/>'
-BOX = (7.5, 18, 85, 68)  # x, y, w, h of the mark's ink
+BOX = (5, 15.5, 90, 73)  # x, y, w, h of the mark's frame: its ink plus 2.5 clear on every side, so no edge is clipped
 
 
 def mark(fill, uid, ox=0, oy=0, s=1):
@@ -118,7 +118,7 @@ write('icon.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}
 # Lockup: mark a little taller than the capitals (or the stacked pair), beside the name.
 SIZE = 100
 d, tw, th, cap = wordmark(SIZE)
-mh = th * (1.55 if th == cap else 1.12)
+mh = th * (1.55 if th == cap else 1.12) * 73 / 68   # the mark's ink, not its frame, sets its size
 ms = mh / h
 mw = w * ms
 gap = SIZE * (0.3 if th == cap else 0.26)

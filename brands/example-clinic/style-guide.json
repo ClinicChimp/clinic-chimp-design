@@ -23,7 +23,6 @@
           {
             "type": "swatches",
             "heading": "Colour",
-            "divided": true,
             "items": [
               {
                 "title": "Brand",
@@ -50,17 +49,19 @@
           {
             "type": "specimen",
             "heading": "Type",
-            "divided": true,
             "display": "Harbourside <em>in print</em>",
-            "displayNote": "Display: Newsreader, regular and italic",
+            "displayNote": "Display: Geist, with one word in the brand colour",
             "headingSample": "Section heading",
             "bodySample": "Body text is set at 9 point with generous line spacing, so it stays easy to read for every patient.",
             "bodyNote": "Body: Geist"
-          },
+          }
+        ]
+      },
+      {
+        "blocks": [
           {
             "type": "facts",
             "heading": "Parts",
-            "divided": true,
             "items": [
               {
                 "value": "3 to 6 months",
@@ -92,7 +93,7 @@
           {
             "type": "callout",
             "kind": "alert",
-            "label": "Safety and urgent advice",
+            "label": "Safety",
             "paragraphs": [
               "Alert callouts are kept for what a patient must act on."
             ]

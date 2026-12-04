@@ -251,6 +251,27 @@ const problems = await page.evaluate(() => {
   for (const el of document.querySelectorAll('p, span, li, div')) if (!el.children.length && el.getBoundingClientRect().height && !el.innerText.trim() && !el.closest('.cc-device, .cc-card-mark, .cc-card-photo, .cc-swatch, .cc-bs__band') && getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(el).backgroundImage === 'none' && getComputedStyle(el).position !== 'absolute' && getComputedStyle(el).borderTopWidth === '0px' && !el.matches('.cc-timeline *, .cc-crop, [class*="dot"], [class*="rule"], [class*="stripe"], [class*="band"]')) { out.push(`an empty line takes up space (${el.className || el.tagName})`); break; }
   return [...new Set(out)].slice(0, 20);
 });
+// Logos are never cut off (Konrad, 2026-12-04). Every logo and mark file must
+// leave clear space inside its own frame (ink touching the edge gets clipped
+// when it is drawn small), and no logo on the page may be clipped by its box.
+problems.push(...await page.evaluate(async (markUri) => {
+  const out = [];
+  const files = new Map();
+  for (const img of document.querySelectorAll('img[src^="data:image/svg"]')) if (!img.closest('.cc-device')) files.set(img.src, img.alt || img.className || 'logo');
+  if (markUri && markUri.startsWith('data:image/svg')) files.set(markUri, 'mark');
+  for (const [src, name] of files) {
+    const im = new Image(); im.src = src; try { await im.decode(); } catch { continue; }
+    const w = 400, h = Math.max(1, Math.round(400 * (im.naturalHeight || 1) / (im.naturalWidth || 1)));
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h);
+    const d = g.getImageData(0, 0, w, h).data; const a = (x, y) => d[(y * w + x) * 4 + 3];
+    let edge = false; for (let x = 0; x < w && !edge; x++) edge = a(x, 0) > 8 || a(x, h - 1) > 8; for (let y = 0; y < h && !edge; y++) edge = a(0, y) > 8 || a(w - 1, y) > 8;
+    if (edge) out.push(`the ${name} file has ink touching the edge of its frame, so it gets cut off; give it clear space in its viewBox`);
+  }
+  for (const img of document.querySelectorAll('img.cc-logo')) { const r = img.getBoundingClientRect(); if (!r.width) continue;
+    for (let el = img.parentElement; el && !el.matches('.cc-sheet'); el = el.parentElement) { const cs = getComputedStyle(el); if (cs.overflow === 'visible' && cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+      const b = el.getBoundingClientRect(); if (r.top < b.top - .5 || r.bottom > b.bottom + .5 || r.left < b.left - .5 || r.right > b.right + .5) { out.push(`a logo is cut off by its box (${el.className || el.tagName})`); break; } } }
+  return [...new Set(out)];
+}, brand.markUri));
 await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true });
 let n = 0; for (const s of await page.locator('.cc-sheet').all()) await s.screenshot({ path: `${base}-p${++n}.png` });
 await browser.close();

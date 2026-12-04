@@ -26,6 +26,7 @@ These are checked by `scripts/render.mjs` on every render, and a render that bre
 7. **Lists in columns fill every column equally (Konrad, 2026-12-03).** A two-column list has an even number of items; reword or merge items to fit, never leave a 3 + 2 list.
 8. **Section headings sit on a subtle shaded panel** that fades down the section, so sections read as units without lines.
 9. **Alerts keep the brand's own red tint** on every background; move an alert to a white panel rather than recolour it.
+10. **Logos are never cut off (Konrad, 2026-12-04).** Every SVG logo and mark leaves clear space inside its own frame (ink touching the edge loses a sliver when drawn small), no logo is clipped by its box, and a logo is capped in height so a tall or square clinic logo still fits. `new-brand.mjs` adds the clear space to an uploaded SVG; the render fails otherwise.
 
 ## The page system (Konrad, 2026-12-03: "you are an Awwwards-winning designer", not loyal to the old myPod flyers)
 

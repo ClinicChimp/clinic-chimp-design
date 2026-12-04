@@ -35,8 +35,22 @@ const palette = brandHex => {
 
 // logo
 const logoExt = path.extname(opt('logo')).toLowerCase();
-fs.copyFileSync(opt('logo'), path.join(dir, 'logo' + logoExt));
-if (opt('logo-reverse')) fs.copyFileSync(opt('logo-reverse'), path.join(dir, 'logo-reverse' + path.extname(opt('logo-reverse')).toLowerCase()));
+// An SVG logo cropped tight to its ink gets a sliver cut off wherever it is drawn small,
+// so every SVG is given clear space inside its own frame (Konrad, 2026-12-04: logos are
+// never cut off). render.mjs fails any document whose SVG logo still touches its edge.
+function copyLogo(src, dst) {
+  if (path.extname(src).toLowerCase() !== '.svg') return fs.copyFileSync(src, dst);
+  let svg = fs.readFileSync(src, 'utf8');
+  const vb = svg.match(/viewBox="\s*([-\d.]+)[\s,]+([-\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/);
+  if (vb) {
+    const [x, y, w, h] = vb.slice(1).map(Number), p = Math.max(w, h) * 0.03;
+    svg = svg.replace(vb[0], `viewBox="${x - p} ${y - p} ${w + 2 * p} ${h + 2 * p}"`)
+      .replace(/(<svg\b[^>]*?)\s(width|height)="[^"]*"/g, '$1').replace(/(<svg\b[^>]*?)\s(width|height)="[^"]*"/g, '$1');
+  } else console.warn('The SVG logo has no viewBox, so no clear space could be added; check it is not cut off.');
+  fs.writeFileSync(dst, svg);
+}
+copyLogo(opt('logo'), path.join(dir, 'logo' + logoExt));
+if (opt('logo-reverse')) copyLogo(opt('logo-reverse'), path.join(dir, 'logo-reverse' + path.extname(opt('logo-reverse')).toLowerCase()));
 
 let colours, notes = [], source;
 if (opt('swatch')) { colours = JSON.parse(fs.readFileSync(path.join(root, 'system/swatches', opt('swatch') + '.json'), 'utf8')).colours; source = `swatch set "${opt('swatch')}"`; }
@@ -91,12 +105,13 @@ const guide = { template: 'a4', brand: slug, slug: `${slug}-style-guide`, data: 
   cta: { text: 'Every document is built from these parts. Nothing is styled by hand.' }, showLocations: false,
   pages: [ { blocks: [
     { type: 'prose', lead: true, paragraphs: [`These are the colours, type and layout parts Clinic Chimp uses for ${opt('name')}'s handouts, flyers, price lists and stationery. The brand colour comes from ${source}.`] },
-    { type: 'swatches', heading: 'Colour', divided: true, items: [sw('Brand', 'brand', 'Headings, accents, links, call to action'), sw('Brand deep', 'brand-deep', 'Small text on tints'), sw('Brand mid', 'brand-mid', 'Rules and timeline lines'), sw('Tint', 'tint', 'Panels and callouts')] },
-    { type: 'specimen', heading: 'Type', divided: true, display: `${opt('name').split(' ')[0]} <em>in print</em>`, displayNote: 'Display: Newsreader, regular and italic',
+    { type: 'swatches', heading: 'Colour', items: [sw('Brand', 'brand', 'Headings, accents, links, call to action'), sw('Brand deep', 'brand-deep', 'Small text on tints'), sw('Brand mid', 'brand-mid', 'Rules and timeline lines'), sw('Tint', 'tint', 'Panels and callouts')] },
+    { type: 'specimen', heading: 'Type', display: `${opt('name').split(' ')[0]} <em>in print</em>`, displayNote: `Display: ${font.family}, with one word in the brand colour`,
       headingSample: 'Section heading', bodySample: 'Body text is set at 9 point with generous line spacing, so it stays easy to read for every patient.', bodyNote: `Body: ${font.family}` },
-    { type: 'facts', heading: 'Parts', divided: true, items: [{ value: '3 to 6 months', note: 'fact tiles' }, { value: 'Once a week', note: 'for key numbers' }, { value: 'Two visits', note: 'at a glance' }] },
+  ] }, { blocks: [
+    { type: 'facts', heading: 'Parts', items: [{ value: '3 to 6 months', note: 'fact tiles' }, { value: 'Once a week', note: 'for key numbers' }, { value: 'Two visits', note: 'at a glance' }] },
     { type: 'steps', items: [{ title: 'Numbered steps', text: 'For anything a patient does in order.' }, { title: 'Short and specific', text: 'One action per step, with the reason.' }] },
-    { type: 'callout', kind: 'alert', label: 'Safety and urgent advice', paragraphs: ['Alert callouts are kept for what a patient must act on.'] } ] } ] } };
+    { type: 'callout', kind: 'alert', label: 'Safety', paragraphs: ['Alert callouts are kept for what a patient must act on.'] } ] } ] } };
 const guidePath = path.join(dir, 'style-guide.json'); fs.writeFileSync(guidePath, JSON.stringify(guide, null, 2) + '\n');
 execFileSync('node', [path.join(root, 'scripts/render.mjs'), guidePath, '--out', dir], { stdio: 'inherit' });
 for (const f of fs.readdirSync(dir)) if (/^.*-style-guide(-p\d+\.png|\.html)$/.test(f)) fs.rmSync(path.join(dir, f));

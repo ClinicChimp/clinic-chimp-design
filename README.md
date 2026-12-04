@@ -5,7 +5,7 @@ The single source for every printed or PDF document made for Clinic Chimp and th
 Documents look the same because they are all built the same way:
 
 1. **One design system** (`system/core.css`, `system/formats.json`), rebuilt from the printed myPod flyers so new documents match what the clinics already hand out: page sizes, one type scale, one spacing scale and a fixed set of blocks.
-2. **Swatch sets and brand packs.** `system/swatches/` holds ready-made colour sets, with Clinic Chimp teal as the default. `brands/<brand>/brand.json` names a set (or its own colours), the fonts, the logo and the clinic locations. A pack only sets values. It never adds layout.
+2. **Swatch sets and brand packs.** `system/swatches/` holds ready-made colour sets, with Clinic Chimp teal as the default. `brands/<brand>/brand.json` names a set (or its own colours), the logo and the clinic locations. Type comes from the style (Instrument Sans in the graphic style). A pack only sets values. It never adds layout.
 3. **Page templates** (`templates/a4.html`, `dl.html`, `business-card.html`, `letterhead.html`, `envelope.html`, `brand-sheets.html`) and **blocks** (`templates/blocks/`). A document is a list of blocks placed on pages or DL panels.
 4. **Content** (a JSON file per document): the words, written to [`docs/writing-guide.md`](docs/writing-guide.md).
 5. **One renderer** (`scripts/render.mjs`): builds the PDF and a preview image per page, and fails if anything runs outside the safe area, a placeholder is left behind, or an em dash is used.
@@ -38,7 +38,7 @@ The Clinic Chimp logo (`brands/clinic-chimp/logo.svg`, `logo-reverse.svg`, `mark
 node scripts/new-brand.mjs harbourside --name "Harbourside Foot Clinic" --logo ~/logo.png --website www.example.com.au
 ```
 
-This makes `brands/harbourside/`, takes the brand colour from the logo (darkened if needed so text in it passes WCAG AA on white), builds the full palette, and renders `harbourside-style-guide.pdf`. Options: `--colour "#1F5F99"` or `--swatch eucalyptus` to choose colours instead, `--font-package @fontsource/inter --font-family Inter` or `--font-dir <folder of .woff2>` for the clinic's own fonts, `--logo-reverse` for a white logo. Then add the clinic's locations to `regions` in `brand.json`. `brands/example-clinic` is a made-up clinic created this way.
+This makes `brands/harbourside/`, takes the brand colour from the logo (darkened if needed so text in it passes WCAG AA on white), builds the full palette, and renders `harbourside-style-guide.pdf`. Typography is fixed: every brand is set in the graphic style's Instrument Sans, with no italics, so `brand.json` has no font fields and a clinic changes its swatches only. Options: `--colour "#1F5F99"` or `--swatch eucalyptus` to choose colours instead, `--logo-reverse` for a white logo. Then add the clinic's locations to `regions` in `brand.json`. `brands/example-clinic` is a made-up clinic created this way.
 
 A single document can try another swatch set with `"swatch": "plum"` at the top of its content file.
 

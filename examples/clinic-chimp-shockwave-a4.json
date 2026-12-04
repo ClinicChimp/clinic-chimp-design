@@ -91,22 +91,22 @@
               {
                 "icon": "microscope.png",
                 "title": "Rebuilds the tissue",
-                "text": "Prompts the cells that build tendon to lay down better collagen."
+                "text": "Prompts the cells that build tendon to lay down new collagen."
               },
               {
                 "icon": "blood-vessel.png",
                 "title": "Improves blood flow",
-                "text": "Draws new blood vessels into tissue that the body had stopped supplying."
+                "text": "Draws new blood vessels into tissue the body stopped supplying."
               },
               {
                 "icon": "alarm.png",
                 "title": "Signals for help",
-                "text": "Starts a controlled inflammatory process, so the body treats it as fresh."
+                "text": "Starts a controlled inflammation, so the body treats it as new."
               },
               {
                 "icon": "pain-off.png",
                 "title": "Turns down the pain",
-                "text": "Releases endorphins and quietens over-sensitive nerve endings."
+                "text": "Releases endorphins and quietens over-sensitive nerves."
               }
             ]
           },

@@ -52,7 +52,7 @@ def mark(fill, uid, ox=0, oy=0, s=1):
     t = f'translate({ox} {oy}) scale({s}) translate({-BOX[0]} {-BOX[1]})'
     return (f'<defs><mask id="m{uid}" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="4000" height="4000">'
             f'<g transform="{t}"><g fill="#fff">{SOLID}</g><g fill="#000">{FACE}</g><g fill="#fff">{EYES}</g></g></mask></defs>'
-            f'<g mask="url(#m{uid})"><rect x="-1000" y="-1000" width="4000" height="4000" fill="{fill}"/></g>')
+            f'<g mask="url(#m{uid})"><g transform="{t}"><rect x="{BOX[0]}" y="{BOX[1]}" width="{BOX[2]}" height="{BOX[3]}" fill="{fill}"/></g></g>')  # fill only the mark's own frame: a page-sized fill leaves a hairline at the logo's edge in PDFs
 
 
 FONTS = {}

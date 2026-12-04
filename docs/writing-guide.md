@@ -1,14 +1,22 @@
 # Writing guide
 
-Every word on a Clinic Chimp or myPod Podiatry document is written to this guide. It is taken from the printed myPod flyers (Shockwave, PACT, Swift, Nail surgery, the orthoses cost sheets), which are the standard to match. When in doubt, open `examples/mypod-shockwave-a4.json` and write the way it is written.
+Every word on a Clinic Chimp document is written to this guide. Documents are made for every clinic on the platform, so nothing in the words belongs to one clinic: each clinic signs up, enters its own details, uploads its logo and picks a colour swatch, and every document fills from what is saved in its Clinic Chimp profile. The voice below is taken from well-written printed patient flyers. When in doubt, open `examples/clinic-chimp-shockwave-a4.json` and write the way it is written.
+
+## Filled from the clinic's profile
+
+- Never type a clinic's name, address, phone, email, website, ABN or tagline into a document. Use the profile fields (`clinic.name`, `clinic.phone` and so on), so each clinic's own details appear.
+- Never type a person's name, role or qualifications. Use `user.name`, `user.role` and `user.qualifications`.
+- Never name one health profession. Write `{profession}`, `{professions}` and `{discipline}`, which become the clinic's own (Podiatrist, Physiotherapist and so on).
+- Logo and colour come from the clinic's upload and swatch, so the words never mention a colour or describe a logo.
+- If a field might be empty, write so the sentence still reads well without it.
 
 ## The voice
 
-A Podiatrist explaining something to one patient across the desk: calm, specific, honest about limits, never selling.
+A clinician explaining something to one patient across the desk: calm, specific, honest about limits, never selling.
 
-What that looks like in the flyers:
+What that looks like in good flyers:
 
-| Habit | Example from the flyers |
+| Habit | Example |
 |---|---|
 | Say what it is, then how it fits | "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, and it works alongside your exercises, footwear and load management rather than instead of them." |
 | Give the reason for every instruction | "Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it." |
@@ -22,7 +30,7 @@ What that looks like in the flyers:
 
 ## Rules
 
-- Write to "you". The clinic is "we". The clinician is "your Podiatrist" or "your myPod Podiatrist".
+- Write to "you". The clinic is "we". The clinician is "your {profession}".
 - One idea per sentence, mostly under 20 words. Paragraphs of two to four sentences.
 - Headings are short, plain statements or the patient's own question: "What it is", "Is it right for you?", "What a session is like", "After each treatment". Sentence case.
 - Eyebrows name the stage or category in two or three words: "Before we start", "Afterwards", "On the day", "Fees".
@@ -31,8 +39,8 @@ What that looks like in the flyers:
 - Every safety or "call us" box says exactly what to look for, and what is urgent ("Spreading redness, heat or fever needs same-day advice.").
 - Australian English: organised, colour, centre, orthoses, paracetamol.
 - "Podiatrist" and "Podiatry" are capitalised. No em or en dashes. No exclamation marks.
-- Prices, item codes, Medicare figures, clinic details and dates come from Konrad or an existing document, never from memory. Each priced document states the date the fees are current from.
-- Clinical claims come from Konrad, an approved guide, or an approved recommendation in the evidence repository. Never add a statistic, success rate or claim that has no source.
+- Prices, item codes, Medicare figures and dates come from the clinic's own price list in Clinic Chimp or a document the clinic supplied, never from memory. Clinic details come only from the profile. Each priced document states the date the fees are current from.
+- Clinical claims come from a Podiatrist-approved guide or an approved recommendation in the evidence repository. Never add a statistic, success rate or claim that has no source.
 
 ## Words and habits that make writing sound generated
 
@@ -55,6 +63,6 @@ Every document gets a separate edit before it is rendered, done after the draft 
 1. **Cut.** Remove every sentence that repeats another, praises the clinic, or tells the reader nothing they can act on or understand better. Aim to cut a fifth.
 2. **Check the list above** line by line against the draft.
 3. **Read it aloud** (or as if aloud). Anything a Podiatrist would not say to a patient in the room is rewritten.
-4. **Compare with the Shockwave flyer.** Put a paragraph of the draft next to one from `examples/mypod-shockwave-a4.json`. If the draft sounds louder, vaguer or more formal, rewrite it.
+4. **Compare with the Shockwave flyer.** Put a paragraph of the draft next to one from `examples/clinic-chimp-shockwave-a4.json`. If the draft sounds louder, vaguer or more formal, rewrite it.
 5. **Check every fact** (number, price, code, clinic, claim) against its source.
 6. **Fit.** If the layout check fails, cut words. Never shrink the type or the spacing.

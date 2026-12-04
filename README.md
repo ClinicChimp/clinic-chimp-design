@@ -28,7 +28,7 @@ Every document reads the details a clinic and its users enter when signing up to
 - **Logo:** the clinic uploads an SVG. A white version is made automatically when no reverse logo is given.
 - **Any field may be missing.** Templates print only what is there: no empty labelled line, no stray separator, and each group of details keeps its own column, so a missing fax or email never shifts the address. `npm test` renders every example plus `tests/profiles/` (clinics with details missing) and fails on any leftover label, separator, empty line or "undefined".
 - `clinic.tagline` is the clinic's slogan, printed on the envelope flap when present.
-- `system/placeholders.json` holds made-up defaults for every field (phone numbers from ACMA's range reserved for fiction), so a template always renders. Never print the defaults on a real document.
+- `system/placeholders.json` holds made-up defaults for every field (phone numbers from ACMA's range reserved for fiction), so a template always renders. Never print the defaults on a real document. A final render (`--final`, and every file under `content/`) fails if one of them reaches the page, naming the field, for example "user.name is still the made-up default". Examples and test profiles keep rendering with the defaults.
 
 The Clinic Chimp logo (`brands/clinic-chimp/logo.svg`, `logo-reverse.svg`, `mark.svg`) is a placeholder: a geometric chimp face drawn by `scripts/clinic-chimp-logo.py`. Its clinic locations in `brand.json` are made up too.
 
@@ -90,7 +90,7 @@ Images and icons are looked up next to the content file, then in `brands/<brand>
 ```
 npm install
 node scripts/render.mjs examples/mypod-shockwave-a4.json          # office printing
-node scripts/render.mjs content/mypod/some-flyer.json --crop      # print shop format, with crop marks
+node scripts/render.mjs content/mypod/some-flyer.json --crop      # print shop format, with crop marks (files in content/ are final renders)
 ```
 
 Output goes to `out/`: the PDF, the HTML it was made from, and a PNG of each page. The renderer fails when anything runs past a page or panel, a placeholder is left, a dash, exclamation mark or lower-case "podiatrist" appears. Fix those by changing the words, never the styles.

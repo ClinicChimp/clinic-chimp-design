@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Render one document to PDF, plus the HTML it was built from and a PNG of each page.
-//   node scripts/render.mjs <content.json> [--crop] [--out dir]
+//   node scripts/render.mjs <content.json> [--crop] [--proof] [--final] [--out dir]
+// --final (automatic for files under content/): fail if a made-up default from system/placeholders.json reaches the page.
 // content.json: { "template": "a4", "brand": "mypod", "slug": "...", "data": { ... } }
 // Exit code 1 when a layout check fails: fix the content (shorter text, another page), never the styles.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
@@ -10,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = createRequire('/opt/node-tools/')('playwright')); }
 
 const args = process.argv.slice(2); const file = args.find(a => !a.startsWith('--') && a.endsWith('.json'));
-if (!file) { console.error('usage: render.mjs <content.json> [--crop] [--out dir]'); process.exit(2); }
+if (!file) { console.error('usage: render.mjs <content.json> [--crop] [--proof] [--final] [--out dir]'); process.exit(2); }
 const crop = args.includes('--crop'); const proof = args.includes('--proof'); const outDir = args.includes('--out') ? args[args.indexOf('--out') + 1] : path.join(root, 'out');
 const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
 const formats = JSON.parse(fs.readFileSync(path.join(root, 'system/formats.json'), 'utf8'));
@@ -57,6 +58,16 @@ const placeholders = JSON.parse(fs.readFileSync(path.join(root, 'system', 'place
 const clinic0 = { ...placeholders.clinic, name: brand.name, website: brand.website || placeholders.clinic.website, ...(brand.clinic || {}) };
 const clinic = { ...clinic0, ...(doc.clinic || {}) };
 const user = { ...placeholders.user, ...(doc.user || {}) };
+// A final render (--final, or any file under content/) is a document for a real clinic, so it must
+// not print a made-up default. These are the details a clinic or user enters on sign-up; generic
+// labels (profession, role, discipline) and the brand's own name are not checked.
+const finalRender = args.includes('--final') || path.relative(root, path.resolve(file)).split(path.sep)[0] === 'content';
+const given = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+const defaulted = [];
+for (const k of ['address', 'address2', 'phone', 'fax', 'email', 'website', 'abn', 'tagline'])
+  if (!given(brand.clinic, k) && !given(doc.clinic, k) && !(k === 'website' && brand.website)) defaulted.push(['clinic.' + k, placeholders.clinic[k]]);
+for (const k of ['name', 'qualifications', 'email', 'phone'])
+  if (!given(doc.user, k)) defaulted.push(['user.' + k, placeholders.user[k]]);
 // The clinic's profession: content writes {profession}, {professions} and {discipline}, never a named one,
 // because a physiotherapy or chiropractic clinic uses the same documents.
 clinic.professionPlural ||= clinic.profession ? clinic.profession + 's' : '';
@@ -321,6 +332,9 @@ problems.push(...await page.evaluate(({ family, graphic }) => {
   for (const c of document.querySelectorAll('.cc-callout')) if (parseFloat(getComputedStyle(c).borderTopLeftRadius) > 0) { out.push(`a callout has rounded corners ("${c.innerText.trim().slice(0, 30)}..."); callouts are square`); break; }
   return out;
 }, { family: brand.font.family, graphic: styleName === 'graphic' }));
+if (finalRender) { const text = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+  for (const [field, value] of defaulted) if (typeof value === 'string' && value.trim() && text.includes(value.trim()))
+    problems.push(`${field} is still the made-up default ("${value.trim()}"); add it to the clinic's profile or leave it out`); }
 await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true });
 let n = 0; for (const s of await page.locator('.cc-sheet').all()) { const b = await s.boundingBox(); const y = Math.ceil(b.y);
   await page.screenshot({ path: `${base}-p${++n}.png`, clip: { x: Math.round(b.x), y, width: Math.floor(b.width), height: Math.floor(b.y + b.height) - y }, fullPage: true }); }

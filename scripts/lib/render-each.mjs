@@ -21,9 +21,10 @@ export const brandStyleGuides = () => fs.readdirSync(path.join(root, 'brands'), 
   .map(name => path.join('brands', name, 'style-guide.json'))
   .filter(f => fs.existsSync(path.join(root, f)));
 
-// Render one document. The renderer's progress output is hidden; its errors are shown.
-export const render = (file, args) => {
+// Render one document. The renderer's progress output is hidden; its errors are shown unless quiet
+// (for a render that is expected to fail).
+export const render = (file, args, quiet = false) => {
   const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'render.mjs'), file, ...args],
-    { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
+    { cwd: root, stdio: ['ignore', 'ignore', quiet ? 'ignore' : 'inherit'] });
   return r.status === 0;
 };

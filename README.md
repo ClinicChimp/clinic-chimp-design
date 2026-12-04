@@ -117,6 +117,16 @@ Add a clinic by copying a pack folder and changing its values.
 
 PDFs are RGB. A CMYK conversion step can be added if a print shop insists.
 
+## Checks on every pull request
+
+GitHub runs `npm test` on every push: each example, brand style guide and sparse test profile must render and pass the layout checks. On a pull request it also renders every example before and after the change and keeps only the pages that moved, each as before | after | changed pixels. The run's summary lists them, and the images are under "changed-pages" on the run's page. To compare locally:
+
+```
+node scripts/visual-diff.mjs <before-dir> <after-dir> <out-dir>
+```
+
+Each pull request carries a `risk: low`, `risk: clinical` or `risk: structural` label (see the template).
+
 ## Rules
 
 - Never add styles to a template or to content. If a layout needs something new, add a block to `system/core.css` and `templates/blocks/` in its own PR so every document can use it.

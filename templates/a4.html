@@ -1,0 +1,23 @@
+<!-- format: a4 | Patient handouts, A4 flyers, cost sheets and price lists. One or more pages of blocks.
+Fields: eyebrow, title, subtitle, cover{statement[], sub} (optional full-page cover, used by the graphic style), pages[{blocks[]}], cta{text, sub}, showLocations, badge (private|concession), footnote -->
+{{#cover}}<section class="cc-sheet cc-cover"><div class="cc-cover__field">{{> device}}</div><div class="cc-safe">
+  <div class="cc-cover__top">{{> logos}}<span>{{eyebrow}}</span></div>
+  <h1 class="cc-cover__statement">{{#statement}}<span>{{.}}</span>{{/statement}}</h1>
+  {{#sub}}<p class="cc-cover__sub">{{sub}}</p>{{/sub}}
+  <div class="cc-cover__foot"><span>{{brand.website}}</span><span>{{docTitle}}</span></div>
+</div></section>{{/cover}}
+{{#pages}}
+<section class="cc-sheet{{#first}} cc-sheet--first{{/first}}{{#last}} cc-sheet--last{{/last}}{{#compact}} cc-sheet--compact{{/compact}}"><div class="cc-safe">
+  <div class="cc-topbar">{{> logo}}<span>{{eyebrow}}</span></div>
+  {{#first}}
+  <header class="cc-masthead{{#cover}} cc-masthead--light{{/cover}}">{{> device}}
+    <div class="cc-masthead__text"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="cc-subtitle">{{subtitle}}</p>{{/subtitle}}</div>
+    <div class="cc-masthead__logo">{{> logos}}</div>
+  </header>
+  <div class="cc-masthead-rule"></div>
+  {{/first}}
+  {{#blocks}}{{> block}}{{/blocks}}
+  {{#last}}{{> closing}}{{/last}}
+  <div class="cc-folio"><span>{{docTitle}}</span><span>{{number}} / {{pageCount}}</span></div>
+</div></section>
+{{/pages}}

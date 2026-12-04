@@ -1,0 +1,4 @@
+<div class="cc-end">{{> device}}
+  {{#cta}}<div class="cc-cta"><strong>{{text}}</strong>{{#sub}}<span>{{sub}}</span>{{/sub}}{{^sub}}{{#clinic.reachLine}}<span>{{clinic.reachLine}}</span>{{/clinic.reachLine}}{{/sub}}</div>{{/cta}}
+  {{#showLocations}}<div class="cc-locations">{{#brand.regions.length}}<div class="cc-locations__rows"><p class="cc-locations__count">{{brand.clinicCountWords}} clinics</p>{{#brand.regions}}<p class="cc-locations__region">{{name}}</p><p class="cc-locations__towns">{{#clinics}}<span>{{name}}</span>{{/clinics}}</p>{{/brand.regions}}{{#footnote}}<p class="cc-caption cc-locations__note">{{footnote}}</p>{{/footnote}}</div>{{/brand.regions.length}}{{^brand.regions.length}}{{> contact}}{{/brand.regions.length}}{{#badge}}<span class="cc-badge cc-badge--{{badge}}">{{badge}}</span>{{/badge}}</div>{{/showLocations}}
+</div>

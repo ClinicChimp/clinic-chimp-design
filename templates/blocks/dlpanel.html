@@ -1,0 +1,7 @@
+<div class="dl-panel dl-panel--{{#tone}}{{tone}}{{/tone}}{{^tone}}paper{{/tone}}">
+  <div class="dl-panel__head">{{#eyebrow}}<p class="cc-eyebrow">{{eyebrow}}</p>{{/eyebrow}}<h2 class="dl-h">{{heading}}</h2></div>
+  <div class="dl-panel__body">{{#blocks}}{{> block}}{{/blocks}}</div>
+  {{#hasBottom}}<div class="dl-panel__foot">{{#bottom}}{{> block}}{{/bottom}}</div>{{/hasBottom}}
+  {{#contact}}<div class="dl-panel__contact">{{> logo}}{{> contact}}</div>{{/contact}}
+  {{#image}}<figure class="dl-photo" style="height:{{imageHeight}}"><img src="{{image}}" alt="{{alt}}"></figure>{{/image}}
+</div>

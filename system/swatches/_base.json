@@ -1,0 +1,18 @@
+{
+  "_note": "Colours every brand shares unless it overrides them: neutrals, alerts and the Medicare panel.",
+  "border": "#E3E2D9",
+  "ink": "#182D2D",
+  "ink-body": "#243838",
+  "text": "#5F6C6B",
+  "page": "#FFFFFF",
+  "alert": "#A8321F",
+  "alert-tint": "#FBF0EC",
+  "alert-line": "#EBCFC6",
+  "ok": "#1E6B4E",
+  "ok-tint": "#EEF5F1",
+  "ok-line": "#CFE3D9",
+  "medicare-1": "#0A8F4D",
+  "medicare-2": "#06733B",
+  "badge-private": "#5B3F8C",
+  "badge-concession": "#B5600F"
+}

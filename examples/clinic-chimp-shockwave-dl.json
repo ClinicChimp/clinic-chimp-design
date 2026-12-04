@@ -1,0 +1,206 @@
+{
+  "template": "dl",
+  "brand": "clinic-chimp",
+  "slug": "clinic-chimp-shockwave-dl",
+  "_note": "Default Clinic Chimp sample. Clinic details are made-up placeholders.",
+  "data": {
+    "eyebrow": "Heel and tendon pain",
+    "title": "Shock*wave*",
+    "subtitle": "Radial shockwave therapy",
+    "cover": {
+      "lead": "For heel and tendon pain that has stalled. Ask your {profession} whether it suits your injury."
+    },
+    "flap": {
+      "tone": "tint",
+      "eyebrow": "Before we start",
+      "heading": "Right for you?",
+      "blocks": [
+        {
+          "type": "prose",
+          "lead": true,
+          "paragraphs": [
+            "Shockwave suits pain that has lasted longer than two to three months."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "In the first weeks of an injury other treatments work better. Your {profession} assesses you first, because nerve pain, bursitis and stress fractures can feel alike and need very different care."
+          ]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "3",
+              "unit": "months +",
+              "note": "How long most pain has lasted before shockwave is the right tool."
+            }
+          ]
+        }
+      ]
+    },
+    "back": {
+      "eyebrow": "Afterwards",
+      "heading": "Aftercare",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Many people feel better straight away. That early relief is the pain settling, not the injury healing, so it can wear off over a day or two. A mild ache or redness for a day or two is normal."
+          ]
+        },
+        {
+          "type": "actions",
+          "do": {
+            "items": [
+              "Keep moving",
+              "Paracetamol if needed",
+              "Your exercises"
+            ]
+          },
+          "dont": {
+            "items": [
+              "Ice on the area",
+              "Anti-inflammatories",
+              "Running or jumping"
+            ]
+          }
+        }
+      ],
+      "bottom": [
+        {
+          "type": "callout",
+          "kind": "alert",
+          "label": "Call us if",
+          "paragraphs": [
+            "Pain is much worse than expected, you see heavy bruising or swelling, or the foot goes numb."
+          ]
+        }
+      ],
+      "contact": true
+    },
+    "inside": [
+      {
+        "eyebrow": "The treatment",
+        "heading": "What it is",
+        "blocks": [
+          {
+            "type": "prose",
+            "lead": true,
+            "paragraphs": [
+              "Strong sound waves that restart a healing process the body has stopped."
+            ]
+          },
+          {
+            "type": "prose",
+            "paragraphs": [
+              "A small handheld applicator rests on your skin; there is no electricity. Your {profession} sets the pressure and speed to suit the tissue and what you can tolerate."
+            ]
+          },
+          {
+            "type": "chips",
+            "label": "Often used for",
+            "items": [
+              "Plantar heel pain",
+              "Achilles tendinopathy",
+              "Patellar tendinopathy",
+              "Peroneal tendinopathy",
+              "Tibialis posterior tendinopathy",
+              "Morton's neuroma"
+            ]
+          }
+        ],
+        "bottom": [
+          {
+            "type": "callout",
+            "kind": "alert",
+            "label": "Safety",
+            "paragraphs": [
+              "We cannot treat you if you are pregnant, have an infection in the area, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners and some conditions are assessed individually."
+            ]
+          }
+        ]
+      },
+      {
+        "tone": "deep",
+        "eyebrow": "How it works",
+        "heading": "Four effects",
+        "blocks": [
+          {
+            "type": "features",
+            "items": [
+              {
+                "title": "Rebuilds the tissue",
+                "text": "Prompts the cells that build tendon to lay down fresh collagen."
+              },
+              {
+                "title": "Improves blood flow",
+                "text": "Draws new vessels into tissue the body had stopped supplying."
+              },
+              {
+                "title": "Signals for help",
+                "text": "A controlled inflammation, so the body treats the injury as new."
+              },
+              {
+                "title": "Turns down the pain",
+                "text": "Releases endorphins and quietens over-sensitive nerves."
+              }
+            ]
+          }
+        ],
+        "image": "shockwave-treatment.jpg",
+        "alt": "Shockwave applicator on a heel",
+        "imageHeight": "62mm"
+      },
+      {
+        "eyebrow": "On the day",
+        "heading": "Each session",
+        "blocks": [
+          {
+            "type": "steps",
+            "items": [
+              {
+                "title": "Gel on the skin",
+                "text": "So the energy passes into the tissue."
+              },
+              {
+                "title": "Larger muscles first",
+                "text": "A broad, dull thumping to ease their pull."
+              },
+              {
+                "title": "Then the sore area",
+                "text": "A smaller head; most call it firm drumming."
+              },
+              {
+                "title": "Tell us the number",
+                "text": "We aim for about five out of ten."
+              }
+            ]
+          }
+        ],
+        "bottom": [
+          {
+            "type": "facts",
+            "label": "The course",
+            "items": [
+              {
+                "value": "10",
+                "note": "minutes a visit"
+              },
+              {
+                "value": "1",
+                "note": "visit a week"
+              },
+              {
+                "value": "3-6",
+                "note": "visits a course"
+              }
+            ],
+            "eyebrow": "The course"
+          }
+        ]
+      }
+    ]
+  }
+}

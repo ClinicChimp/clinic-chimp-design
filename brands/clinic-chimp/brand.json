@@ -1,0 +1,25 @@
+{
+  "name": "Clinic Chimp",
+  "font": {
+    "package": "@fontsource/geist",
+    "family": "Geist",
+    "file": "geist",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "logo": "logo.svg",
+  "logoReverse": "logo-reverse.svg",
+  "website": "www.clinicchimp.com",
+  "clinicCountWords": "",
+  "regionsLine": "",
+  "regions": [],
+  "style": "graphic",
+  "swatch": "clinic-chimp-teal",
+  "colours": {},
+  "mark": "mark.svg",
+  "_placeholderNote": "Clinic contact details come from system/placeholders.json until the platform fills them from the clinic's profile."
+}

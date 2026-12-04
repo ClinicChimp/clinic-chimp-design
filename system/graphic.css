@@ -1,0 +1,337 @@
+/* Graphic style, layered on core.css. Built to Konrad's reference board (docs/visual-references.md):
+   one clean sans (Instrument Sans) with large regular-weight headlines and tight spacing, emphasis by colour only
+   (never italics), deep gradient colour fields with a fine grain, the brand's mark
+   enlarged and cropped as a tonal device, one vivid accent colour, rounded tinted cards without borders.
+   Layout rules still hold: no line under a coloured panel, no double lines, even spacing in boxes. */
+:root{--t-body:9.2pt;--t-small:8.2pt;--t-lead:11pt;--t-h1:44pt;--t-cover:36pt;--t-h2:18pt;--t-h3:10pt;--t-stat:44pt;
+  --radius:3.2mm;--radius-sm:2.2mm;--gap:4.4mm;--gap-sm:2.8mm}
+body{color:var(--ink-body);font-weight:400;letter-spacing:-.003em}
+.cc-title,.cc-cover-title,.cc-h2,.cc-h3,.cc-cta strong,.cc-fact__value,.cc-timeline__value,.cc-card-name,.cc-cover__statement{font-family:var(--font),sans-serif}
+.cc-title em,.cc-cover-title em,.cc-cover__statement em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit}
+strong,b{font-weight:600}
+
+/* colour fields: deep gradient with grain, the mark as a cropped tonal device */
+.cc-masthead,.cc-cover__field,.cc-panel-col--cover,.cc-cta,.cc-card-front{position:relative;overflow:hidden;isolation:isolate;color:#fff;
+  background:radial-gradient(130% 120% at 0% 0%,var(--brand) 0%,var(--deep) 68%)}
+.cc-masthead::after,.cc-cover__field::after,.cc-panel-col--cover::after,.cc-cta::after,.cc-card-front::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2;pointer-events:none}
+.cc-device{display:block;position:absolute;z-index:-1;pointer-events:none;opacity:.09}
+.cc-device img{height:100%;width:auto;display:block}
+.cc-device span{font-family:var(--font);font-weight:500;line-height:.75;color:#fff;letter-spacing:-.06em;display:block}
+
+/* ===== Page grid (Konrad, 2026-12-03: award standard, not the myPod flyer).
+   A Swiss editorial grid: each section hangs its heading in a left column and sets its body on the right,
+   under a fine rule. Numbers are set large and light, photographs are duotoned in the brand colours,
+   and the last page closes on a full-bleed colour field carrying the call to action and the contact details.
+   Compact documents (one-page handouts, "compact": true) stack the heading over the body instead. */
+:root{--rule:color-mix(in srgb,var(--ink) 17%,transparent);--head-w:44mm;--col-gap:8mm;--section-gap:11mm;--radius:4mm}
+.cc-safe{gap:var(--section-gap)}
+.cc-sheet--compact .cc-safe{gap:6mm}
+
+/* top bar on later pages: logo and label, no rule */
+.cc-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:-2mm}
+.cc-topbar .cc-logo{width:auto;height:7mm;max-width:40mm;object-fit:contain}
+.cc-topbar .cc-wordmark{font-size:11pt;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.cc-topbar>span:last-child{font-size:7.4pt;font-weight:500;color:var(--text)}
+.cc-safe:has(>.cc-masthead)>.cc-topbar{display:none}
+.cc-logo--reverse{display:none}
+
+/* masthead, no cover: a full-bleed deep field */
+.cc-masthead{margin:calc(-1*(var(--bleed) + var(--margin))) calc(-1*(var(--bleed) + var(--margin))) 0;
+  padding:calc(var(--bleed) + var(--margin)) calc(var(--bleed) + var(--margin)) 11mm;display:flex;flex-direction:column-reverse;gap:16mm;min-height:78mm;justify-content:space-between}
+.cc-masthead .cc-device{right:-14mm;top:-10mm;height:135%}
+.cc-masthead__logo .cc-logo{display:none} .cc-masthead__logo .cc-logo--reverse{display:block;width:auto;height:9mm;max-width:46mm;object-fit:contain}
+.cc-masthead__logo .cc-wordmark{color:#fff;font-size:12pt;font-weight:600}
+.cc-masthead__text{gap:3.4mm}
+.cc-masthead .cc-eyebrow{color:var(--accent);order:-1}
+.cc-title{font-weight:500;font-size:50pt;line-height:.94;letter-spacing:-.05em;color:#fff;max-width:165mm}
+.cc-title em{color:var(--accent)}
+.cc-masthead .cc-subtitle{color:rgba(255,255,255,.78);font-size:12.5pt;font-weight:400;line-height:1.35;max-width:120mm;letter-spacing:-.01em}
+.cc-masthead-rule{display:none}
+/* masthead after a cover: white, the title alone at display size */
+.cc-masthead--light{margin:0;padding:0;background:none;color:var(--ink);min-height:0;gap:30mm;overflow:visible}
+.cc-masthead--light::after,.cc-masthead--light .cc-device{display:none}
+.cc-masthead--light .cc-masthead__logo .cc-logo{display:block;width:auto;height:7mm;max-width:40mm;object-fit:contain}
+.cc-masthead--light .cc-masthead__logo .cc-logo--reverse{display:none}
+.cc-masthead--light .cc-title{color:var(--ink);font-size:78pt;line-height:.88;letter-spacing:-.055em}
+.cc-masthead--light .cc-title em{color:var(--brand)}
+.cc-masthead--light .cc-eyebrow{color:var(--brand)}
+.cc-masthead--light .cc-subtitle{color:var(--text);font-size:13pt;margin-top:2mm}
+
+.cc-lead{color:var(--ink);font-size:14pt;line-height:1.36;font-weight:400;letter-spacing:-.02em;max-width:158mm}
+.cc-sheet--compact .cc-lead{font-size:12pt}
+
+/* sections: heading hangs in the left column; sections are separated by space alone, never by lines */
+.cc-block{gap:0}
+.cc-block__body{display:flex;flex-direction:column;gap:var(--gap-sm);min-width:0}
+.cc-block--headed{display:grid;grid-template-columns:var(--head-w) 1fr;column-gap:var(--col-gap)}
+.cc-block--divided{border-top:0;padding-top:0}
+.cc-block__head{display:flex;flex-direction:column;gap:2mm;padding-right:2mm}
+.cc-block__kicker{font-size:8pt;line-height:1.45;color:var(--text)}
+.cc-h2{font-weight:500;font-size:15pt;letter-spacing:-.03em;line-height:1.08;color:var(--ink)}
+.cc-num{display:none}
+.cc-h3{font-weight:500;font-size:10.4pt;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+/* wide sections, and every section in compact documents and DL panels: heading above the body */
+.cc-block--wide,.cc-sheet--compact .cc-block--headed,.cc-panel-col .cc-block--headed,.cc-pair .cc-block--headed{display:flex;flex-direction:column;gap:4mm}
+.cc-sheet--compact .cc-block--headed{border-top:0;padding-top:0;gap:2.6mm}
+.cc-panel-col .cc-block--headed{border-top:0;padding-top:0;gap:2.4mm}
+.cc-panel-col .cc-h2{font-size:12pt}
+.cc-eyebrow{font-size:7.6pt;font-weight:600;letter-spacing:.005em;text-transform:none;color:var(--brand-deep,var(--brand))}
+.cc-eyebrow--muted{color:var(--text)}
+.cc-meta{letter-spacing:.06em}
+.cc-cols-2{column-gap:6mm}
+
+/* photographs: full bleed across the page, duotoned from the brand's deep colour to its tint */
+.cc-hero-fig{position:relative;overflow:hidden;isolation:isolate;margin:0 calc(-1*(var(--bleed) + var(--margin)))}
+.cc-hero{border-radius:0;height:var(--hero-h,72mm)}
+.cc-sheet--compact .cc-hero-fig,.cc-panel-col .cc-hero-fig{margin:0;border-radius:var(--radius)}
+.cc-tone--brand{background:color-mix(in srgb,var(--brand) 9%,#fff)}
+.cc-tone--brand img{filter:grayscale(1) contrast(1.08) brightness(1.04);mix-blend-mode:multiply}
+.cc-tone--brand::after{content:"";position:absolute;inset:0;background:var(--deep);mix-blend-mode:lighten;pointer-events:none}
+.cc-tone--paper{background:var(--tint);border-radius:var(--radius);padding:4mm}
+.cc-tone--paper img{mix-blend-mode:multiply;filter:grayscale(1) contrast(1.15)}
+.cc-split{grid-template-columns:1fr 1.15fr;gap:6mm;align-items:start}
+
+/* facts: big light numerals under a heavy rule, no boxes */
+.cc-block--facts .cc-fact{border-top:0;padding-top:0}
+.cc-facts{gap:0 6mm}
+.cc-fact{background:none;border-radius:0;text-align:left;padding:3mm 0 0;border-top:1.2pt solid var(--ink)}
+.cc-fact__value{font-weight:400;font-size:34pt;letter-spacing:-.05em;color:var(--ink);line-height:1;font-variant-numeric:lining-nums}
+.cc-fact__value small{font-size:11pt;font-weight:500;letter-spacing:-.015em;color:var(--brand);margin-left:1.4mm}
+.cc-fact__note{font-size:8pt;margin-top:2.6mm;color:var(--text);line-height:1.4}
+.cc-panel-col .cc-fact__value{font-size:20pt}
+/* chips: an index of terms in two columns, ruled between rows */
+.cc-chips{display:grid;grid-template-columns:repeat(2,1fr);column-gap:6mm;gap:0 6mm}
+.cc-chips{row-gap:2.6mm}
+.cc-chip{background:none;border:0;border-radius:0;padding:0 0 0 4.4mm;position:relative;font-size:10pt;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.cc-chip::before{content:"";position:absolute;left:0;top:.55em;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--brand)}
+.cc-panel-col .cc-chips{grid-template-columns:1fr} .cc-panel-col .cc-chip{font-size:8.6pt}
+/* callouts: a tinted field whose label hangs on the same column as the section headings */
+.cc-callout{background:var(--tint);border:0;border-radius:var(--radius);padding:5.4mm 6mm;display:grid;grid-template-columns:calc(var(--head-w) - 6mm) 1fr;column-gap:var(--col-gap);row-gap:1.4mm;align-items:start}
+.cc-callout>.cc-eyebrow{font-size:11.5pt;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0}
+.cc-callout__text{grid-column:2;display:flex;flex-direction:column;gap:1.6mm} .cc-callout__text p{margin:0}
+.cc-callout>*,.cc-action>*{margin:0}
+.cc-callout .cc-small{font-size:8.8pt;line-height:1.5}
+.cc-panel-col .cc-callout,.cc-sheet--compact .cc-callout,.cc-pair .cc-callout{display:flex;flex-direction:column;padding:4.4mm 4.6mm}
+.cc-panel-col .cc-callout>.cc-eyebrow{font-size:9.4pt}
+.cc-callout--alert{background:var(--alert-tint)} .cc-callout--ok{background:var(--ok-tint)}
+.cc-callout--alert .cc-eyebrow{color:var(--alert)} .cc-callout--ok .cc-eyebrow{color:var(--ok)}
+.cc-callout--plain{background:none;border:1pt solid var(--tint-deep)}
+/* features: soft tinted cards with a large title, the same height in every row */
+.cc-features{gap:3mm}
+.cc-feature{background:var(--tint);border-radius:var(--radius);padding:5mm 5mm 5.4mm;display:flex;flex-direction:column}
+.cc-feature .cc-icon{display:none}
+.cc-feature .cc-h3{font-size:11.5pt}
+.cc-feature p{font-size:8.3pt;line-height:1.5;margin-top:1.6mm}
+.cc-panel-col .cc-feature{padding:3.6mm 3.8mm} .cc-panel-col .cc-feature .cc-h3{font-size:9.6pt}
+/* steps: numerals set large and light above a fine rule */
+.cc-steps{gap:6mm 6mm}
+.cc-steps li{padding:0;border-top:0}
+.cc-steps li::before{content:counter(s);position:static;display:block;background:none;color:var(--brand);font-weight:400;font-size:24pt;letter-spacing:-.05em;
+  width:auto;height:auto;line-height:1;margin-bottom:3mm;border-radius:0}
+.cc-steps p{font-size:8.3pt;line-height:1.5;margin-top:1.2mm}
+.cc-steps--ruled li+li{padding-top:0;border-top:0} .cc-steps--ruled li+li::before{top:auto}
+.cc-panel-col .cc-steps li::before{font-size:16pt;margin-bottom:2mm}
+/* timeline: a ruled line with open and filled stops */
+.cc-timeline{background:none;border-radius:0;padding:0}
+.cc-timeline ol{margin-top:0}
+.cc-timeline ol::before{top:1.4mm;left:0;right:0;height:.6pt;background:var(--ink)}
+.cc-timeline li{padding-top:6mm}
+.cc-timeline li::before{width:2.8mm;height:2.8mm;background:var(--page);border:1.1pt solid var(--ink)}
+.cc-timeline li:last-child::before{background:var(--brand);border-color:var(--brand)}
+.cc-timeline__value{font-weight:500;font-size:13pt;letter-spacing:-.03em;color:var(--ink)}
+.cc-timeline__note{letter-spacing:0;text-transform:none;font-weight:400;font-size:7.8pt;color:var(--text);margin-top:1mm}
+.cc-timeline>.cc-eyebrow{margin-bottom:3mm}
+/* do / do not / call us: tinted cards of equal height */
+.cc-actions{gap:3mm;align-items:stretch} .cc-actions-set{gap:3mm}
+
+.cc-action{border:0;border-radius:var(--radius);padding:4.6mm 5mm;gap:2mm}
+.cc-action>.cc-eyebrow{font-size:11pt;font-weight:500;letter-spacing:-.02em}
+.cc-action ul{font-size:8.4pt} .cc-action li+li{margin-top:1.3mm}
+.cc-action__note{border-top:0;padding-top:0}
+.cc-panel-col .cc-action{padding:3.8mm}
+/* statement: a stacked line or two at display size, the last in the brand colour */
+.cc-statement{font-size:32pt;font-weight:500;line-height:1;letter-spacing:-.045em;color:var(--ink);display:flex;flex-direction:column}
+.cc-statement span:last-child{color:var(--brand)}
+/* a statement that closes a page sits on the page's foot */
+.cc-safe>.cc-block--statement:not(:has(~ .cc-block)):not(:has(~ .cc-end)){margin-top:auto;padding-bottom:2mm}
+.cc-safe>.cc-block--statement .cc-statement{font-size:40pt}
+/* stat, definitions, lists */
+.cc-stat{border-radius:var(--radius);padding:5.4mm 6mm}
+.cc-stat__value{font-weight:400;font-size:44pt;letter-spacing:-.05em;color:var(--brand)}
+.cc-defs{border-radius:var(--radius);padding:5mm 5.4mm}
+.cc-list li::before{height:.8pt;top:1.9mm;width:2.6mm}
+.cc-short-rule{display:none}
+.cc-panel-head .cc-h2{font-size:17pt;line-height:1.05}
+
+/* call to action on its own (DL, mid-document) */
+.cc-cta{border-radius:var(--radius);padding:6mm 6.4mm 5.6mm}
+.cc-cta strong{font-weight:500;font-size:15pt;letter-spacing:-.03em;line-height:1.1;color:#fff}
+.cc-cta span{font-weight:500;margin-top:2.4mm;color:var(--accent);opacity:1}
+/* the closing field: the last page ends in deep colour bled to three edges */
+.cc-sheet--last .cc-end{position:relative;overflow:hidden;isolation:isolate;color:#fff;margin:auto calc(-1*(var(--bleed) + var(--margin))) calc(-1*(var(--bleed) + var(--margin)));
+  padding:10mm calc(var(--bleed) + var(--margin)) calc(var(--bleed) + var(--margin) + 1mm);gap:7mm;
+  background:radial-gradient(120% 160% at 0% 0%,var(--brand) 0%,var(--deep) 66%)}
+.cc-sheet--last .cc-end::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2}
+.cc-sheet--last .cc-end .cc-device{right:-22mm;top:-14mm;height:150%;opacity:.08}
+.cc-sheet--last .cc-end .cc-cta{background:none;padding:0;border-radius:0;overflow:visible}
+.cc-sheet--last .cc-end .cc-cta::after{display:none}
+.cc-sheet--last .cc-end .cc-cta strong{font-size:26pt;line-height:1.02;letter-spacing:-.045em;max-width:150mm;display:block}
+.cc-sheet--last .cc-end .cc-cta span{font-size:10pt;margin-top:3.4mm;display:block}
+.cc-sheet--compact.cc-sheet--last .cc-end .cc-cta strong{font-size:20pt}
+.cc-end .cc-locations{border-top:0;padding-top:0}
+.cc-sheet--last .cc-end .cc-contact{grid-template-columns:var(--head-w) 1fr auto;column-gap:var(--col-gap);color:rgba(255,255,255,.8)}
+.cc-sheet--last .cc-end .cc-contact__name{color:#fff}
+.cc-sheet--last .cc-end .cc-kv b{color:var(--accent)}
+.cc-sheet--last .cc-end :is(.cc-locations__count,.cc-locations__region){color:#fff}
+.cc-sheet--last .cc-end .cc-locations__towns{color:rgba(255,255,255,.8)}
+.cc-sheet--last .cc-folio{color:rgba(255,255,255,.55)}
+/* DL cover panel */
+.cc-panel-col--cover .cc-device{right:-22mm;bottom:-8mm;height:86%}
+.cc-panel-col--cover .cc-device span{font-size:180mm}
+.cc-panel-col--cover .cc-logo{display:none}
+.cc-panel-col--cover .cc-logo--reverse{display:block;width:auto;height:11mm;max-width:42mm;object-fit:contain}
+.cc-panel-col--cover .cc-wordmark{color:#fff}
+.cc-panel-col--cover .cc-eyebrow{color:var(--accent)}
+.cc-cover-title{font-weight:500;line-height:.97;letter-spacing:-.04em;color:#fff}
+.cc-cover-title em{color:var(--accent)}
+.cc-panel-col--cover .cc-subtitle{color:rgba(255,255,255,.78);font-weight:400}
+.cc-panel-col--cover .cc-short-rule{display:none}
+.cc-panel-col--cover .cc-lead{color:rgba(255,255,255,.92);font-size:10pt}
+.cc-panel-col--cover .cc-cta{background:#fff;color:var(--ink)} .cc-panel-col--cover .cc-cta::after{display:none}
+.cc-panel-col--cover .cc-cta strong{color:var(--ink)} .cc-panel-col--cover .cc-cta span{color:var(--brand)}
+.cc-panel-col--cover .cc-fact{background:rgba(255,255,255,.1)}
+.cc-panel-col--cover .cc-fact__value{color:#fff} .cc-panel-col--cover .cc-fact__note{color:rgba(255,255,255,.75)}
+.cc-panel-col--cover .cc-hero{opacity:.98}
+/* full-page cover: stacked statements, last line in the accent */
+.cc-cover{display:block}
+.cc-cover__field{position:absolute;inset:0}
+.cc-cover__field .cc-device{right:-38mm;bottom:-30mm;height:118%}
+.cc-cover__field .cc-device span{font-size:330mm}
+.cc-cover .cc-safe{color:#fff;justify-content:space-between}
+.cc-cover__top{display:flex;justify-content:space-between;align-items:center}
+.cc-cover__top .cc-logo{display:none} .cc-cover__top .cc-logo--reverse{display:block;width:auto;height:12mm;max-width:50mm;object-fit:contain}
+.cc-cover__top .cc-wordmark{color:#fff;font-size:13pt;font-weight:600}
+.cc-cover__top>span{font-size:8pt;font-weight:500;color:rgba(255,255,255,.75)}
+.cc-cover__statement{font-weight:500;font-size:50pt;line-height:.98;letter-spacing:-.045em;margin-top:auto;display:flex;flex-direction:column}
+.cc-cover__statement span:last-child{color:var(--accent)}
+.cc-cover__sub{font-size:12pt;line-height:1.4;color:rgba(255,255,255,.8);max-width:115mm;margin-top:6mm}
+.cc-cover__foot{display:flex;justify-content:space-between;font-size:7.6pt;font-weight:500;color:rgba(255,255,255,.7);margin-top:18mm}
+/* folio */
+.cc-folio{position:absolute;left:0;right:0;bottom:-8mm;margin:0;border-top:0;padding-top:0;display:flex;justify-content:space-between;
+  font-size:7pt;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text)}
+/* layout rules */
+.cc-cta+*,.cc-medicare+*,.cc-callout+*,.cc-hero+*{border-top-color:transparent}
+.cc-swatch .cc-h3{font-weight:600}
+
+/* business card: front is a deep field with the mark, back is white with the mark small in colour */
+.cc-card-front{color:#fff;position:absolute;inset:0}
+.cc-card-front .cc-device{right:-40mm;top:-14mm;height:125%;opacity:.12}
+.cc-card-front .cc-device span{font-size:90mm}
+.cc-card__front .cc-logo{display:none} .cc-card__front .cc-logo--reverse{display:block;width:auto;height:15mm;max-width:52mm;object-fit:contain}
+.cc-card__front .cc-wordmark{color:#fff;font-size:14pt;font-weight:600}
+.cc-card--back{background:#fff}
+.cc-card-stripe{display:none}
+.cc-card__back{padding-left:0;gap:0;justify-content:space-between}
+.cc-card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm}
+.cc-card-name{font-family:var(--font);font-weight:500;font-size:12.5pt;line-height:1.05;letter-spacing:-.035em;text-transform:none;color:var(--ink)}
+.cc-card-role{font-size:7pt;font-weight:500;letter-spacing:-.005em;text-transform:none;color:var(--brand);margin-top:1.2mm}
+.cc-card-quals{font-size:6.4pt;color:var(--text);margin-top:.3mm}
+.cc-card__foot{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:end}
+.cc-card-lines,.cc-card-address{font-size:6.5pt;line-height:1.6;color:var(--ink-body)}
+.cc-card-lines .cc-kv{gap:1.6mm} .cc-card-lines b{color:var(--brand);font-weight:600;width:2.6mm}
+.cc-card-address p+p{margin-top:0} .cc-card-clinic{font-weight:600;color:var(--ink)}
+.cc-card-mark{flex:none;width:8mm;height:6mm;margin-top:.6mm;background:var(--brand);-webkit-mask:var(--mark) right top/contain no-repeat;mask:var(--mark) right top/contain no-repeat}
+/* letterhead: white page, a deep band along the foot carrying the contact line on the page margins */
+.cc-letter-band{display:flex;align-items:center;position:absolute;left:0;right:0;bottom:0;height:calc(var(--bleed) + 20mm);
+  padding:0 calc(var(--bleed) + var(--margin)) var(--bleed);overflow:hidden;isolation:isolate;color:#fff;
+  background:radial-gradient(130% 400% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
+.cc-letter-band::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2}
+.cc-letter-band .cc-device{right:-44mm;top:-18mm;height:320%;opacity:.08}
+.cc-letter-band .cc-device span{font-size:120mm}
+.cc-letter__logo .cc-logo{width:auto;height:11mm;max-width:60mm;object-fit:contain}
+.cc-letter__foot{color:rgba(255,255,255,.82)} .cc-letter__foot .cc-contact__name{color:#fff}
+.cc-letter__subject{font-size:12pt;font-weight:500;letter-spacing:-.02em}
+/* envelope: white front, a deep flap side */
+.cc-env--flap{background:none}
+.cc-env-field{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(130% 160% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
+.cc-env-field::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2}
+.cc-env-field .cc-device{right:-92mm;top:-22mm;height:135%;opacity:.1}
+.cc-env-field .cc-device span{font-size:150mm}
+.cc-env__flaplogo .cc-logo--reverse{width:auto;height:13mm;max-width:50mm;object-fit:contain}
+.cc-env__flapline{color:var(--accent);opacity:1;font-weight:500;letter-spacing:-.01em;font-size:11pt}
+.cc-env__logo .cc-logo{width:auto;height:10mm;max-width:40mm;object-fit:contain}
+/* brand sheets */
+.cc-bs__dark{background:radial-gradient(130% 130% at 0% 0%,var(--brand) 0%,var(--deep) 70%)}
+.cc-bs__dark::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:22mm;mix-blend-mode:overlay;opacity:.9;z-index:-2}
+.cc-bs__dark .cc-device{left:-20mm;bottom:-30mm;height:140%}
+.cc-bs__dark .cc-device span{font-size:260mm}
+.cc-bs__dark .cc-logo--reverse,.cc-bs__light .cc-logo{width:auto;height:30mm;max-width:90mm;object-fit:contain}
+.cc-bs__band:first-child{background:var(--deep)}
+.cc-card-mark--none{background:none;-webkit-mask:none;mask:none;width:auto;height:auto}
+.cc-card-mark--none .cc-wordmark{font-size:8pt;font-weight:600;color:var(--brand)}
+/* no small grey captions under figures (Konrad, 2026-12-03); the caption text stays in the image's alt text */
+.cc-figure figcaption{display:none}
+.cc-block>.cc-h2+ol.cc-steps{padding-top:1.5mm}
+.cc-card-lines{line-height:1.7}
+.cc-locations__rows{font-size:7.4pt;row-gap:.8mm}
+/* compact one-page documents: the same language, tightened to fit a single sheet */
+.cc-sheet--compact .cc-masthead{min-height:0;gap:8mm;padding-bottom:7mm}
+.cc-sheet--compact .cc-title{font-size:40pt}
+.cc-sheet--compact .cc-masthead .cc-subtitle{font-size:11pt}
+.cc-sheet--compact .cc-lead{font-size:11.5pt}
+.cc-sheet--compact .cc-h2{font-size:13pt}
+.cc-sheet--compact .cc-chips{grid-template-columns:repeat(2,1fr)}
+.cc-sheet--compact .cc-chip{font-size:8.8pt}
+.cc-sheet--compact .cc-chips{row-gap:1.8mm}
+.cc-sheet--compact .cc-steps{gap:3.4mm 6mm}
+.cc-sheet--compact .cc-steps li{padding:0 0 0 9mm;position:relative}
+.cc-sheet--compact .cc-steps li::before{position:absolute;left:0;top:-.6mm;font-size:17pt;margin:0}
+.cc-sheet--compact .cc-callout{padding:3.8mm 4.6mm;gap:1mm}
+.cc-sheet--compact.cc-sheet--last .cc-end{padding-top:7mm;gap:5mm}
+.cc-sheet--compact.cc-sheet--last .cc-end .cc-cta span{margin-top:2mm;font-size:9pt}
+/* DL panels: numerals hang beside the steps, the timeline runs down the panel */
+.cc-panel-col .cc-steps{gap:3mm}
+.cc-panel-col .cc-steps li{padding:0 0 0 7.4mm;position:relative}
+.cc-panel-col .cc-steps li::before{position:absolute;left:0;top:-.4mm;font-size:14pt;margin:0}
+.cc-timeline--vertical ol::before{top:1.4mm;bottom:4mm;left:1.3mm;right:auto;width:.6pt;height:auto}
+.cc-timeline--vertical ol{gap:2.6mm}
+.cc-timeline--vertical li{padding:0 0 0 7mm}
+.cc-timeline--vertical .cc-timeline__value{font-size:10.4pt}
+.cc-panel-col--cover .cc-fact{background:none;border-top:0;padding:0}
+.cc-panel-col--cover .cc-fact__value{font-size:17pt;white-space:nowrap}
+.cc-panel-col--cover .cc-fact__value small{color:var(--accent);font-size:8pt}
+.cc-panel-col .cc-block--facts{border-top:0}
+.cc-panel-col .cc-block--facts .cc-fact{border-top:0;padding-top:0}
+.cc-panel-col--cover .cc-block--facts .cc-fact{border-top:0;padding-top:0}
+/* DL panels flow from the top: no blocks pinned to the foot leaving holes mid-panel */
+.cc-panel-col:not(.cc-panel-col--cover)>.cc-end{margin-top:0;gap:var(--gap)}
+.cc-tone--paper .cc-hero{object-fit:contain;border-radius:0}
+.cc-hero-fig.cc-tone--paper{padding:3mm}
+.cc-sheet--compact.cc-sheet--last .cc-end .cc-cta strong{max-width:none;font-size:18pt}
+.cc-sheet--compact .cc-folio{display:none}
+.cc-sheet--compact.cc-sheet--last .cc-end{gap:4.4mm}
+.cc-sheet--compact .cc-locations__count{display:none}
+.cc-sheet--compact .cc-callout .cc-small{font-size:8.6pt;line-height:1.45}
+.cc-block--wide .cc-block__kicker{font-size:9.2pt;max-width:150mm;color:var(--ink-body)}
+
+/* image slots: a block may name an image it will carry later ("slot"); without the image nothing prints,
+   and --proof shows the slot as a frame so layouts can be planned around it */
+.cc-slot{display:none}
+.cc-proof .cc-slot{display:flex;align-items:center;justify-content:center;min-height:var(--hero-h,40mm);border:1pt dashed var(--brand);border-radius:var(--radius);color:var(--brand);font-size:8pt;font-weight:500}
+body:not(.cc-proof) .cc-split:not(:has(img)){grid-template-columns:1fr}
+
+/* pairs: two cards side by side, always the same height */
+.cc-pair{align-items:stretch;gap:3mm} .cc-pair .cc-block,.cc-pair .cc-block__body{flex:1;display:flex;flex-direction:column} .cc-pair .cc-callout{flex:1}
+/* steps: the numeral hangs beside the step title rather than above it */
+.cc-steps li{position:relative;padding-left:10mm}
+.cc-steps li::before{position:absolute;left:0;top:-1.2mm;font-size:20pt;margin:0}
+.cc-panel-col .cc-steps li{padding-left:7mm} .cc-panel-col .cc-steps li::before{font-size:14pt;top:-.8mm}
+/* a one-page document with a masthead: a shorter band, so the sections keep their full spacing */
+.cc-sheet--first.cc-sheet--last:not(.cc-sheet--compact) .cc-masthead{min-height:0;gap:11mm;padding-bottom:9mm}
+.cc-sheet--first.cc-sheet--last:not(.cc-sheet--compact) .cc-title{font-size:44pt}
+.cc-sheet--first.cc-sheet--last .cc-folio{display:none}
+.cc-sheet--first.cc-sheet--last .cc-end{padding-bottom:calc(var(--margin) + 2mm)} .cc-sheet--first.cc-sheet--last .cc-end .cc-cta strong{font-size:23pt}
+
+/* section headings sit on a subtle shaded panel that fades down the section, so sections read as units without lines (Konrad, 2026-12-03) */
+.cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head{position:relative;isolation:isolate}
+.cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head::before{content:"";position:absolute;z-index:-1;left:-5mm;right:0;top:-4.2mm;bottom:-4mm;border-radius:3mm;background:linear-gradient(180deg,var(--tint) 0%,color-mix(in srgb,var(--tint) 45%,transparent) 55%,transparent 100%)}

@@ -1,0 +1,15 @@
+{
+  "name": "clinic-chimp-teal",
+  "label": "Clinic Chimp teal",
+  "note": "The default. Clinic Chimp's own colour, from the public site.",
+  "colours": {
+    "brand": "#176B69",
+    "brand-deep": "#104E4D",
+    "brand-mid": "#7FB2AE",
+    "tint": "#F3F1E8",
+    "tint-deep": "#D9ECE7",
+    "line-strong": "#C9CFC7",
+    "cta-bg": "#176B69",
+    "accent": "#B9E07C"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "template": "envelope",
+  "slug": "test-envelope-bare",
+  "_note": "Test: a profile with details missing. Must render cleanly; not a sample.",
+  "clinic": {
+    "address": null,
+    "address2": null,
+    "phone": null,
+    "fax": null,
+    "email": null,
+    "website": null,
+    "abn": null,
+    "tagline": null
+  },
+  "user": {},
+  "data": {}
+}

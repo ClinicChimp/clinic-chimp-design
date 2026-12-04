@@ -1,0 +1,15 @@
+{
+  "name": "plum",
+  "label": "Plum",
+  "note": "Deep plum, distinctive without being loud.",
+  "colours": {
+    "brand": "#6A3D6E",
+    "brand-deep": "#4C2C4F",
+    "brand-mid": "#A483A7",
+    "tint": "#F8F4F9",
+    "tint-deep": "#ECDEED",
+    "line-strong": "#D7CAD8",
+    "cta-bg": "#6A3D6E",
+    "accent": "#F2AFD0"
+  }
+}

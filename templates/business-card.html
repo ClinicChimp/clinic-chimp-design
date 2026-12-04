@@ -1,0 +1,16 @@
+<!-- format: business-card | Two sides. Front: the brand's colour field, mark and logo. Back: the person and the clinic, from the profile (user.*, clinic.*). Fields: showPhoto (true shows the user's photo, or their initials until one is uploaded) -->
+<section class="cc-sheet cc-card cc-card--front"><div class="cc-card-front">{{> device}}</div>
+  <div class="cc-safe cc-card__front">{{> logos}}</div></section>
+<section class="cc-sheet cc-card cc-card--back"><div class="cc-card-stripe"></div>
+  <div class="cc-safe cc-card__back">
+    <div class="cc-card__top">
+      <div class="cc-card__who">{{#showPhoto}}<div class="cc-card-photo">{{#user.photoUri}}<img src="{{user.photoUri}}" alt="">{{/user.photoUri}}{{^user.photoUri}}<span>{{user.initials}}</span>{{/user.photoUri}}</div>{{/showPhoto}}
+        <div><p class="cc-card-name">{{user.name}}</p>{{#user.role}}<p class="cc-card-role">{{user.role}}</p>{{/user.role}}{{#user.qualifications}}<p class="cc-card-quals">{{user.qualifications}}</p>{{/user.qualifications}}</div></div>
+      <div class="cc-card-mark{{^brand.markUri}} cc-card-mark--none{{/brand.markUri}}">{{^brand.markUri}}{{> logo}}{{/brand.markUri}}</div>
+    </div>
+    <div class="cc-card__foot">
+      <div class="cc-card-lines">{{#user.cardLines}}<p class="cc-kv"><b>{{k}}</b><span>{{v}}</span></p>{{/user.cardLines}}</div>
+      <div class="cc-card-address"><p class="cc-card-clinic">{{clinic.name}}</p>{{#clinic.addressLines}}<p>{{.}}</p>{{/clinic.addressLines}}</div>
+    </div>
+  </div>
+</section>

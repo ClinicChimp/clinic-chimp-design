@@ -1,0 +1,15 @@
+{
+  "name": "terracotta",
+  "label": "Terracotta",
+  "note": "Warm clay, for practices with warm branding.",
+  "colours": {
+    "brand": "#A8502F",
+    "brand-deep": "#793A22",
+    "brand-mid": "#C89E8F",
+    "tint": "#F9F5F3",
+    "tint-deep": "#EEE1DD",
+    "line-strong": "#D8CECA",
+    "cta-bg": "#A8502F",
+    "accent": "#F4C08E"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "template": "business-card",
+  "slug": "test-card-sparse",
+  "_note": "Test: a profile with details missing. Must render cleanly; not a sample.",
+  "clinic": {
+    "address": "12 Example Road",
+    "address2": null,
+    "phone": "(08) 7010 0155",
+    "fax": null,
+    "email": null,
+    "website": null,
+    "abn": null,
+    "tagline": null
+  },
+  "user": {
+    "role": null,
+    "qualifications": null,
+    "phone": null,
+    "email": null
+  },
+  "data": {}
+}

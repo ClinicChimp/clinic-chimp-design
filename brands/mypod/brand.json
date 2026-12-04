@@ -1,0 +1,152 @@
+{
+  "name": "myPod Podiatry",
+  "font": {
+    "package": "@fontsource/poppins",
+    "family": "Poppins",
+    "file": "poppins",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "logo": "logo.png",
+  "logoReverse": "logo-reverse.png",
+  "website": "www.myPodPodiatry.com.au",
+  "clinicCountWords": "Fourteen",
+  "regionsLine": "South Australia and Victoria",
+  "_locationsNote": "Taken from the PACT DL brochure (v1, Sep 2026). Two clinics had no phone printed. Check against the website before reprinting.",
+  "regions": [
+    {
+      "name": "South Australia",
+      "clinics": [
+        {
+          "name": "Marion",
+          "host": "Physioxtra",
+          "phone": "(08) 8357 4988"
+        },
+        {
+          "name": "Norwood",
+          "host": "Physioxtra",
+          "phone": "(08) 8132 1266"
+        },
+        {
+          "name": "Pirie Street",
+          "host": "Physioxtra",
+          "phone": "(08) 7221 9110"
+        },
+        {
+          "name": "Seaford",
+          "host": "Physioxtra",
+          "phone": "(08) 7123 2154"
+        },
+        {
+          "name": "Hallett Cove",
+          "host": "Physioxtra",
+          "phone": "(08) 8387 2155"
+        },
+        {
+          "name": "Victor Harbor",
+          "host": "Physioxtra",
+          "phone": "(08) 8429 1810"
+        },
+        {
+          "name": "Aberfoyle Park",
+          "host": "Aberfoyle Spinal Ctr",
+          "phone": ""
+        },
+        {
+          "name": "Erindale",
+          "host": "Erindale Medical",
+          "phone": "(08) 7122 5999"
+        },
+        {
+          "name": "Glengowrie",
+          "host": "Glengowrie Medical Ctr",
+          "phone": "(08) 8387 2155"
+        },
+        {
+          "name": "Glenelg",
+          "host": "Good Physio",
+          "phone": ""
+        }
+      ]
+    },
+    {
+      "name": "Victoria",
+      "clinics": [
+        {
+          "name": "Newtown",
+          "host": "Summit Health",
+          "phone": "0431 937 224"
+        },
+        {
+          "name": "Belmont",
+          "host": "Lifeline Medical Centre",
+          "phone": "(03) 5243 6677"
+        },
+        {
+          "name": "Ocean Grove",
+          "host": "OG Osteopathy",
+          "phone": "(03) 5255 5040"
+        },
+        {
+          "name": "Leopold",
+          "host": "Leopold Osteopathy",
+          "phone": "(03) 4202 0446"
+        }
+      ]
+    }
+  ],
+  "style": "editorial",
+  "displayFont": {
+    "package": "@fontsource/newsreader",
+    "family": "Newsreader",
+    "file": "newsreader",
+    "weights": [
+      400,
+      500
+    ],
+    "italic": true
+  },
+  "swatch": "custom",
+  "colours": {
+    "brand": "#187CB5",
+    "brand-deep": "#12608E",
+    "brand-mid": "#68A9CE",
+    "tint": "#F2F8FC",
+    "tint-deep": "#E2EEF5",
+    "border": "#DBE6EE",
+    "ink": "#10222E",
+    "ink-body": "#1C2B36",
+    "text": "#63717D",
+    "page": "#FFFFFF",
+    "alert": "#B3261E",
+    "alert-tint": "#FDF3F2",
+    "alert-line": "#EFCECB",
+    "ok": "#1E7A5A",
+    "ok-tint": "#F0F8F5",
+    "ok-line": "#CFE7DD",
+    "medicare-1": "#0A8F4D",
+    "medicare-2": "#06733B",
+    "badge-private": "#6B3FA0",
+    "badge-concession": "#C2620E",
+    "line-strong": "#C6D6E2",
+    "cta-bg": "#187CB5",
+    "accent": "#6FD0F5"
+  },
+  "_colourNote": "Sampled from the printed myPod flyers (Sep 2026).",
+  "clinic": {
+    "profession": "Podiatrist",
+    "professionPlural": "Podiatrists",
+    "discipline": "Podiatry",
+    "address": "Example address",
+    "address2": "Marion SA 5043",
+    "phone": "(08) 8357 4988",
+    "fax": null,
+    "email": "marion@example.com",
+    "abn": "00 000 000 000",
+    "tagline": "Fourteen clinics across South Australia and Victoria"
+  }
+}

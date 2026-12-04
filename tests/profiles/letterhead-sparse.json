@@ -1,0 +1,34 @@
+{
+  "template": "letterhead",
+  "slug": "test-letterhead-sparse",
+  "_note": "Test: a profile with details missing. Must render cleanly; not a sample.",
+  "clinic": {
+    "address": "12 Example Road",
+    "address2": null,
+    "phone": "(08) 7010 0155",
+    "fax": null,
+    "email": null,
+    "website": null,
+    "abn": null,
+    "tagline": null
+  },
+  "user": {
+    "role": null,
+    "qualifications": null,
+    "phone": null,
+    "email": null
+  },
+  "data": {
+    "date": "3 December 2026",
+    "to": [
+      "Dr Sam Example",
+      "Example Medical Centre"
+    ],
+    "subject": "A test letter",
+    "salutation": "Dear Dr Example,",
+    "paragraphs": [
+      "This letter checks how the letterhead looks when the clinic has left details out."
+    ],
+    "signoff": "Kind regards,"
+  }
+}

@@ -1,0 +1,85 @@
+/* Editorial style, layered on core.css. The Clinic Chimp look: light paper, a serif display face
+   with tight tracking and an accent word in colour, generous white space, hairline structure, large numerals.
+   Patient clarity first: body text never below 9pt, strong contrast, one idea per block. */
+:root{--t-body:9pt;--t-small:8.2pt;--t-lead:11pt;--t-h1:34pt;--t-cover:34pt;--t-h2:15pt;--t-h3:9.8pt;--t-stat:44pt;
+  --radius:1.4mm;--radius-sm:1mm;--gap:4mm}
+body{letter-spacing:-.003em}
+.cc-safe{gap:var(--gap)}
+/* top bar and folio */
+.cc-topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:var(--hair) solid var(--ink);padding-bottom:2.6mm}
+.cc-topbar .cc-logo{--logo-w:19mm}
+.cc-topbar .cc-wordmark{font-size:10pt;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.cc-topbar>span:last-child{font-size:6.6pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.cc-folio{display:flex;justify-content:space-between;border-top:var(--hair) solid var(--line-strong);padding-top:2mm;margin-top:auto;
+  font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+.cc-end+.cc-folio{margin-top:0}
+/* masthead: oversized serif title */
+.cc-masthead{grid-template-columns:1fr;margin-top:3mm}
+.cc-masthead .cc-logo,.cc-masthead .cc-wordmark{display:none}
+.cc-masthead__text{gap:3mm}
+.cc-masthead__text .cc-eyebrow{display:none}
+.cc-title,.cc-cover-title{font-family:var(--font-display),Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:.98;color:var(--ink)}
+.cc-title em,.cc-cover-title em{font-style:normal;color:var(--brand)}
+.cc-subtitle{font-family:var(--font-display),Georgia,serif;font-style:italic;font-weight:400;font-size:15pt;color:var(--text);letter-spacing:-.01em;line-height:1.2}
+.cc-masthead-rule{display:none}
+.cc-lead{color:var(--ink);font-size:var(--t-lead);line-height:1.5;max-width:150mm}
+/* section heads: number in the margin, serif heading */
+.cc-h2{font-family:var(--font-display),Georgia,serif;font-weight:400;letter-spacing:-.02em;font-size:var(--t-h2);line-height:1.1;display:flex;gap:3mm;align-items:baseline}
+.cc-num{display:inline;font-family:var(--font);font-size:6.6pt;font-weight:600;letter-spacing:.14em;color:var(--brand);transform:translateY(-1.6mm)}
+.cc-block--divided{border-top:var(--hair) solid var(--ink);padding-top:3.6mm}
+.cc-eyebrow{letter-spacing:.18em;font-weight:600;color:var(--brand)}
+.cc-h3{font-weight:600}
+/* hero */
+.cc-hero{border-radius:var(--radius)}
+/* facts as big serif numerals between hairlines */
+.cc-facts{gap:0;border-top:var(--hair) solid var(--line-strong);border-bottom:var(--hair) solid var(--line-strong)}
+.cc-fact{background:none;border-radius:0;text-align:left;padding:3.4mm 4mm 3.6mm}
+.cc-fact+.cc-fact{border-left:var(--hair) solid var(--line-strong)}
+.cc-fact__value{font-family:var(--font-display),Georgia,serif;font-weight:400;font-size:15pt;letter-spacing:-.02em;color:var(--ink);line-height:1.05}
+.cc-fact__note{font-size:7.2pt;margin-top:1.4mm}
+.cc-panel-col .cc-fact{padding:2.6mm 2mm} .cc-panel-col .cc-fact__value{font-size:12pt}
+/* chips */
+.cc-chip{border-color:var(--line-strong);color:var(--ink);font-weight:500;background:none}
+/* callouts: tinted paper with a strong left rule */
+.cc-callout{background:var(--tint);border:0;border-left:2pt solid var(--brand);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.cc-callout--alert{border-left-color:var(--alert)} .cc-callout--ok{border-left-color:var(--ok)}
+.cc-callout--plain{background:none;border:var(--hair) solid var(--line-strong);border-radius:var(--radius-sm)}
+/* features */
+.cc-feature{background:none;border-top:var(--hair) solid var(--line-strong);border-radius:0;padding:3mm 0 0}
+.cc-features{gap:4mm 7mm}
+.cc-icon{border-color:var(--line-strong);background:var(--tint)}
+/* steps with serif numerals */
+.cc-steps li{padding-left:9mm}
+.cc-steps li::before{background:none;color:var(--brand);font-family:var(--font-display),Georgia,serif;font-weight:400;font-size:15pt;width:auto;height:auto;top:-1.2mm;
+  content:counter(s,decimal-leading-zero)}
+.cc-steps--ruled li+li::before{top:1.4mm}
+/* timeline */
+.cc-timeline{background:none;border-top:var(--hair) solid var(--ink);border-radius:0;padding:3mm 0 0}
+.cc-timeline__value{font-family:var(--font-display),Georgia,serif;font-weight:400;font-size:12pt;letter-spacing:-.01em}
+/* do / do not */
+.cc-action{border-radius:var(--radius-sm)}
+/* stat */
+.cc-stat{background:var(--tint)}
+.cc-stat__value{font-family:var(--font-display),Georgia,serif;font-weight:400}
+/* pricing */
+.cc-price-row--total{border-top-color:var(--ink)}
+.cc-medicare{border-radius:var(--radius)}
+/* closing: serif call to action on the brand colour */
+.cc-cta{background:var(--cta-bg);border-radius:var(--radius);padding:5mm 6mm}
+.cc-cta strong{font-family:var(--font-display),Georgia,serif;font-weight:400;font-size:15pt;letter-spacing:-.015em;line-height:1.2}
+.cc-locations{border-top:var(--hair) solid var(--ink)}
+.cc-locations__rows{font-size:7.6pt}
+.cc-eyebrow--muted{color:var(--text)}
+.cc-callout{padding:3.6mm 4mm;gap:1.6mm}
+/* rule: boxes have even spacing. Same space above and below the content, and the gap between a box's label and its text is smaller than that */
+.cc-callout>*,.cc-action>*{margin:0}
+.cc-callout>p+p{margin-top:.4mm}
+.cc-folio{padding-top:1.6mm}
+/* folio sits in the bottom margin, outside the type area */
+.cc-folio{position:absolute;left:0;right:0;bottom:-8mm;margin:0;border-top:0;padding-top:0}
+/* rule: never a hairline directly under a coloured panel; the block after a filled panel starts on white space */
+.cc-cta+*,.cc-medicare+*,.cc-callout+*,.cc-hero+*{border-top-color:transparent}
+.cc-topbar .cc-logo{width:auto;height:9mm;max-width:45mm;object-fit:contain}
+.cc-actions{align-items:stretch}
+/* rule: never two lines together; a divided block straight after the top bar or another rule drops its own */
+:is(.cc-topbar,.cc-masthead-rule,.cc-facts,.cc-block--facts)+.cc-block--divided{border-top:0;padding-top:0}

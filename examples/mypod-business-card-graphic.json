@@ -1,0 +1,15 @@
+{
+  "template": "business-card",
+  "brand": "mypod",
+  "style": "graphic",
+  "slug": "mypod-business-card-graphic",
+  "_note": "Sample person; not a real staff member.",
+  "data": {},
+  "user": {
+    "name": "Alex Sample",
+    "role": "Podiatrist",
+    "qualifications": "B.Pod (Hons)",
+    "phone": null,
+    "email": "alex@example.com"
+  }
+}

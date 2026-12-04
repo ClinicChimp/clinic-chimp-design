@@ -1,0 +1,8 @@
+<!-- format: letterhead | A4 letter on the clinic's letterhead. Clinic details (address, phone, fax, email, website, ABN; any may be missing) and the signature come from the profile (clinic.*, user.*). Fields: date, to[] (address lines), subject, salutation, paragraphs[], signoff -->
+<section class="cc-sheet cc-letter"><div class="cc-safe">
+  <header class="cc-letter__head"><div class="cc-letter__logo">{{> logo}}</div></header>
+  <div class="cc-letter__meta"><p>{{date}}</p><div>{{#to}}<p>{{.}}</p>{{/to}}</div></div>
+  {{#subject}}<p class="cc-letter__subject">{{subject}}</p>{{/subject}}
+  <div class="cc-letter__body"><p>{{salutation}}</p>{{#paragraphs}}<p>{{{.}}}</p>{{/paragraphs}}<p>{{signoff}}</p>
+    <div class="cc-letter__sig"><p class="cc-letter__signame">{{user.name}}</p>{{#user.roleLine}}<p>{{user.roleLine}}</p>{{/user.roleLine}}</div></div>
+</div><div class="cc-letter-band">{{> device}}<footer class="cc-letter__foot">{{> contact}}</footer></div></section>

@@ -200,8 +200,6 @@ const problems = await page.evaluate((sparse) => {
         if (['Top', 'Bottom', 'Left', 'Right'].some(sd => visibleBorder(cs, sd))) { out.push(`page ${i + 1}: a line inside a DL panel (${(el.innerText || el.className || el.tagName).trim().slice(0, 40)}...); panels use space, never rules or outlines`); break; }
         for (const ps of ['::before', '::after']) { const p = getComputedStyle(el, ps); if (p.content === 'none' || p.content === 'normal') continue; const w = parseFloat(p.width), h = parseFloat(p.height);
           if (w > 8 * 3.78 && h > 0 && h < 1.2 * 3.78 && isCol(p.backgroundColor)) { out.push(`page ${i + 1}: a rule drawn above or beside "${(el.innerText || '').trim().slice(0, 30)}..." in a DL panel; use space`); break; } } }
-      // No rounded boxes: a filled element inside a panel has square corners (Konrad, 2026-12-04: no rounded tinted callouts).
-      for (const el of panel.querySelectorAll('*')) { const cs = getComputedStyle(el); if (isCol(cs.backgroundColor) && el.getBoundingClientRect().height > 12 && parseFloat(cs.borderTopLeftRadius) > 0) { out.push(`page ${i + 1}: a rounded box in a DL panel (${(el.innerText || '').trim().slice(0, 30)}...); corners are square`); break; } }
       // Composed panels: the blocks spread from the head line to the foot line with even gaps; no hole in the middle or at the foot.
       const flow = panel.querySelector('.dl-flow'); if (!flow || sparse) continue; // "sparse": true only in tests/profiles, which test missing details, not composition
       const kids = [...flow.children].filter(c => c.getBoundingClientRect().height > 0); if (!kids.length) continue;
@@ -321,14 +319,21 @@ problems.push(...await page.evaluate(async (markUri) => {
   return [...new Set(out)];
 }, brand.markUri));
 // One typeface (Konrad, 2026-12-04: no serif anywhere in the graphic style). Every piece of text is set in the style's font,
-// and no callout is a rounded box.
+// no callout is a rounded box, and in the graphic style no filled box or photo on any page is rounded.
 problems.push(...await page.evaluate(({ family, graphic }) => {
   const out = [];
   if (graphic) { if (!document.fonts.check(`12px "${family}"`)) out.push(`${family} did not load`);
     for (const el of document.querySelectorAll('.cc-sheet *')) { if (!el.getBoundingClientRect().width || el.closest('.cc-specimen, .cc-bs__type')) continue;
       if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
       const first = getComputedStyle(el).fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '');
-      if (first !== family) { out.push(`"${el.innerText.trim().slice(0, 30)}" is set in ${first}; the graphic style uses ${family} only`); break; } } }
+      if (first !== family) { out.push(`"${el.innerText.trim().slice(0, 30)}" is set in ${first}; the graphic style uses ${family} only`); break; } }
+    // Square corners (Konrad, 2026-12-04: no rounded tinted boxes). Every filled box (a colour or gradient fill) and every photo
+    // on every page has square corners. Dots, chips and round photos (a radius of half the box or more) stay round.
+    const filledBox = (el, cs) => el.tagName === 'IMG' || cs.backgroundImage !== 'none' || (cs.backgroundColor && cs.backgroundColor !== 'transparent' && !/rgba\(.*, 0\)$/.test(cs.backgroundColor));
+    document.querySelectorAll('.cc-sheet').forEach((s, i) => { for (const el of s.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.height <= 12) continue;
+      const cs = getComputedStyle(el); const rad = cs.borderTopLeftRadius; if (!(parseFloat(rad) > 0) || !filledBox(el, cs)) continue;
+      if (rad.endsWith('%') ? parseFloat(rad) >= 50 : parseFloat(rad) >= Math.min(r.width, r.height) / 2 - .5) continue;
+      out.push(`page ${i + 1}: a rounded box (${(el.innerText || el.className || el.tagName).trim().slice(0, 30)}...); the graphic style has square corners`); break; } }); }
   for (const c of document.querySelectorAll('.cc-callout')) if (parseFloat(getComputedStyle(c).borderTopLeftRadius) > 0) { out.push(`a callout has rounded corners ("${c.innerText.trim().slice(0, 30)}..."); callouts are square`); break; }
   return out;
 }, { family: brand.font.family, graphic: styleName === 'graphic' }));

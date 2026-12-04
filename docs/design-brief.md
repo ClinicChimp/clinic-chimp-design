@@ -53,7 +53,7 @@ These templates are the parts every future brochure, flyer and catalogue is buil
   - One subheading style for every label (conditions, the course, worth knowing, safety, call us if); one numeral treatment for every numbered list (small tabular 01, hanging in its own column on the baseline of the item's first line).
   - Term lists in a panel are one column with a small brand dot, at the body text's rhythm. Facts are large numerals with a small unit, never ruled; `"stack": true` sets them as an index of numbers, one per row.
   - The cover: logo on the head line, the brand's mark cropped off the right edge as a tonal device, and the title anchored on the foot line, set as large as the panel allows (up to 72 pt). A `*word*` accent in the title takes its own line in the accent colour.
-- **Callouts are square everywhere (Konrad, 2026-12-04).** No rounded tinted callout boxes and no accent stripes; the render fails a callout with rounded corners.
+- **Callouts are square everywhere (Konrad, 2026-12-04).** No rounded tinted callout boxes and no accent stripes; the render fails a callout with rounded corners. In the graphic style every filled box (cards, facts, stats, definitions, actions, the call to action) and every photo is square too, and the render fails any rounded one on any page; dots and chips stay round.
 
 ## The Clinic Chimp mark (Konrad, 2026-12-03)
 

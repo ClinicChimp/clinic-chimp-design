@@ -1,10 +1,11 @@
 /* Graphic style, layered on core.css. Built to Konrad's reference board (docs/visual-references.md):
    one clean sans (Instrument Sans) with large regular-weight headlines and tight spacing, emphasis by colour only
    (never italics), deep gradient colour fields with a fine grain, the brand's mark
-   enlarged and cropped as a tonal device, one vivid accent colour, rounded tinted cards without borders.
+   enlarged and cropped as a tonal device, one vivid accent colour, tinted cards without borders.
+   Square corners on every filled box and photo (Konrad, 2026-12-04); only dots and chips stay round.
    Layout rules still hold: no line under a coloured panel, no double lines, even spacing in boxes. */
 :root{--t-body:9.2pt;--t-small:8.2pt;--t-lead:11pt;--t-h1:44pt;--t-cover:36pt;--t-h2:18pt;--t-h3:10pt;--t-stat:44pt;
-  --radius:3.2mm;--radius-sm:2.2mm;--gap:4.4mm;--gap-sm:2.8mm}
+  --radius:0;--radius-sm:0;--gap:4.4mm;--gap-sm:2.8mm}
 body{color:var(--ink-body);font-weight:400;letter-spacing:-.003em}
 .cc-title,.cc-cover-title,.cc-h2,.cc-h3,.cc-cta strong,.cc-fact__value,.cc-timeline__value,.cc-card-name,.cc-cover__statement{font-family:var(--font),sans-serif}
 .cc-title em,.cc-cover-title em,.cc-cover__statement em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit}
@@ -23,7 +24,7 @@ strong,b{font-weight:600}
    under a fine rule. Numbers are set large and light, photographs are duotoned in the brand colours,
    and the last page closes on a full-bleed colour field carrying the call to action and the contact details.
    Compact documents (one-page handouts, "compact": true) stack the heading over the body instead. */
-:root{--rule:color-mix(in srgb,var(--ink) 17%,transparent);--head-w:44mm;--col-gap:8mm;--section-gap:11mm;--radius:4mm}
+:root{--rule:color-mix(in srgb,var(--ink) 17%,transparent);--head-w:44mm;--col-gap:8mm;--section-gap:11mm;--radius:0}
 .cc-safe{gap:var(--section-gap)}
 .cc-sheet--compact .cc-safe{gap:6mm}
 
@@ -334,4 +335,4 @@ body:not(.cc-proof) .cc-split:not(:has(img)){grid-template-columns:1fr}
 
 /* section headings sit on a subtle shaded panel that fades down the section, so sections read as units without lines (Konrad, 2026-12-03) */
 .cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head{position:relative;isolation:isolate}
-.cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head::before{content:"";position:absolute;z-index:-1;left:-5mm;right:0;top:-4.2mm;bottom:-4mm;border-radius:3mm;background:linear-gradient(180deg,var(--tint) 0%,color-mix(in srgb,var(--tint) 45%,transparent) 55%,transparent 100%)}
+.cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head::before{content:"";position:absolute;z-index:-1;left:-5mm;right:0;top:-4.2mm;bottom:-4mm;border-radius:0;background:linear-gradient(180deg,var(--tint) 0%,color-mix(in srgb,var(--tint) 45%,transparent) 55%,transparent 100%)}

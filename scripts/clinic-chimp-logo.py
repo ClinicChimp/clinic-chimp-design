@@ -7,7 +7,7 @@ it is kept, with subtle refinements only: smaller ears, raised level with the br
 square, a slightly fuller muzzle, and eyes a touch larger and lower in the
 face so the gaze reads at small sizes.
 
-    pip install fonttools brotli
+    pip install fonttools brotli skia-pathops
     python3 scripts/clinic-chimp-logo.py
 
 Writes brands/clinic-chimp/: logo.svg (colour), logo-reverse.svg (white),
@@ -48,11 +48,59 @@ EYES = '<circle cx="40.5" cy="46.5" r="4.4"/><circle cx="59.5" cy="46.5" r="4.4"
 BOX = (5, 15.5, 90, 73)  # x, y, w, h of the mark's frame: its ink plus 2.5 clear on every side, so no edge is clipped
 
 
+K = 0.5522847498  # cubic Bezier handle length for a quarter ellipse
+
+
+def ellipse(pen, cx, cy, rx, ry):
+    pen.moveTo((cx + rx, cy))
+    pen.curveTo((cx + rx, cy + ry * K), (cx + rx * K, cy + ry), (cx, cy + ry))
+    pen.curveTo((cx - rx * K, cy + ry), (cx - rx, cy + ry * K), (cx - rx, cy))
+    pen.curveTo((cx - rx, cy - ry * K), (cx - rx * K, cy - ry), (cx, cy - ry))
+    pen.curveTo((cx + rx * K, cy - ry), (cx + rx, cy - ry * K), (cx + rx, cy))
+    pen.closePath()
+
+
+def shapes(spec):
+    """Parses the circle and ellipse elements above into (cx, cy, rx, ry)."""
+    import re
+    out = []
+    for tag, attrs in re.findall(r'<(circle|ellipse)([^>]*)/>', spec):
+        a = dict(re.findall(r'(\w+)="([^"]+)"', attrs))
+        r = float(a.get('r', 0))
+        out.append((float(a['cx']), float(a['cy']), float(a.get('rx', r)), float(a.get('ry', r))))
+    return out
+
+
+def mark_path():
+    """The mark as ONE plain filled outline: (head and ears) minus the face
+    window, plus the eyes. No mask, clip or background rectangle, because PDF
+    viewers draw a hairline at the edge of a soft mask (Konrad saw it under the
+    letterhead logo, 2026-12-04)."""
+    import pathops
+
+    def union(spec):
+        p = pathops.Path()
+        for e in shapes(spec):
+            q = pathops.Path()
+            ellipse(q.getPen(), *e)
+            p = pathops.op(p, q, pathops.PathOp.UNION)
+        return p
+    face = pathops.op(union(SOLID), union(FACE), pathops.PathOp.DIFFERENCE)
+    whole = pathops.op(face, union(EYES), pathops.PathOp.UNION)
+    pen = SVGPathPen(None, ntos=lambda v: ('%.3f' % v).rstrip('0').rstrip('.'))
+    whole.draw(pen)
+    return pen.getCommands()
+
+
+MARK_D = None
+
+
 def mark(fill, uid, ox=0, oy=0, s=1):
+    global MARK_D
+    if MARK_D is None:
+        MARK_D = mark_path()
     t = f'translate({ox} {oy}) scale({s}) translate({-BOX[0]} {-BOX[1]})'
-    return (f'<defs><mask id="m{uid}" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="4000" height="4000">'
-            f'<g transform="{t}"><g fill="#fff">{SOLID}</g><g fill="#000">{FACE}</g><g fill="#fff">{EYES}</g></g></mask></defs>'
-            f'<g mask="url(#m{uid})"><g transform="{t}"><rect x="{BOX[0]}" y="{BOX[1]}" width="{BOX[2]}" height="{BOX[3]}" fill="{fill}"/></g></g>')  # fill only the mark's own frame: a page-sized fill leaves a hairline at the logo's edge in PDFs
+    return f'<path fill="{fill}" fill-rule="nonzero" transform="{t}" d="{MARK_D}"/>'
 
 
 FONTS = {}

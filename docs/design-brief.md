@@ -8,7 +8,7 @@ Konrad's standing brief (3 December 2026) for every website, document, PDF and m
 
 - **No italics for emphasis (Konrad, 2026-12-03).** An italic accent word reads as AI-made. Emphasis comes from colour and scale in the same face. Clinic Chimp in the graphic style is the default; `system/editorial.css` is kept for comparison.
 - **No raster or fuzzy logo in backgrounds.** The device is the brand's mark as a crisp vector, cropped off the edge. Grain inside colour fields is wanted.
-- **Type does the work.** Newsreader for display, the brand's sans for reading. No decoration that a patient has to read around: no gradients behind text, no icons standing in for words.
+- **Type does the work.** One face, Instrument Sans, for display and reading alike (Konrad, 2026-12-04: no serif anywhere; the render fails any text in another face in the graphic style). No decoration that a patient has to read around: no gradients behind text, no icons standing in for words.
 - **Light.** White page, warm paper tints, one brand colour used sparingly for accents and the call to action.
 - **Patient clarity wins.** Body text at 9 point or more, strong contrast (brand colours are checked against WCAG AA), one idea per block, safety advice always in an alert box.
 - **Uniform.** Every document is built from the same blocks. Clinics change colours, logo and fonts, never layout.
@@ -44,7 +44,16 @@ These templates are the parts every future brochure, flyer and catalogue is buil
 - **Headings are consistent.** A section heading fits on one line (shorten it, e.g. "Conditions", not "Conditions we treat"), and either every section has a `kicker` line or none does. The render check fails a two-line heading, mixed kickers and mixed heading placement.
 - **Image slots, never filler.** Where a picture may come later, write `{"type": "hero", "slot": "Treatment photo"}` (or a `split` with no image). Nothing prints until an image is added; `--proof` shows a dashed frame so the space can be judged. Never put a placeholder diagram or stock picture in its place.
 - **Profession is a placeholder.** Any clinic may be Podiatry, Physiotherapy, Chiropractic or another discipline, so content writes `{profession}`, `{professions}` and `{discipline}` (from `clinic.profession`, `professionPlural`, `discipline`; defaults Podiatrist, Podiatrists, Podiatry). The render refuses content that names a profession literally unless the brand fixes one.
-- **DL panels flow from the top.** Nothing is pinned to the foot of an inside panel, which left holes mid-panel.
+- **The DL is composed, panel by panel (Konrad, 2026-12-04: "the horizontal lines, spacing, and everything looks really bad").** The render enforces each of these:
+  - The DL is always the graphic style in Instrument Sans, whatever the brand's style (`templates/dl.html` fixes it).
+  - No lines anywhere in a panel: no rules between sections, above list items or around facts, and no outlines.
+  - No rounded boxes. A note ("Worth knowing") is typographic: the subheading and its text. An alert ("Safety", "Call us if") is a square field in the alert tint bled across the panel's width, and off its foot when it closes the panel; on a tinted panel the alert tint is deeper.
+  - Every heading sits on one head line and every panel's last element on one foot line. The blocks between spread down the panel with even gaps (a lead paragraph keeps the paragraphs after it), so there are no holes: a gap over a fifth of the panel, or a panel ending well above the foot line, fails. Give a short panel more to say, a photo, or another block; never pad it.
+  - A photo is duotoned in the brand (deep colour, brand colour, pale tint) and bled off the panel's foot and sides, growing to fill whatever the panel's blocks leave.
+  - One subheading style for every label (conditions, the course, worth knowing, safety, call us if); one numeral treatment for every numbered list (small tabular 01, hanging in its own column on the baseline of the item's first line).
+  - Term lists in a panel are one column with a small brand dot, at the body text's rhythm. Facts are large numerals with a small unit, never ruled; `"stack": true` sets them as an index of numbers, one per row.
+  - The cover: logo on the head line, the brand's mark cropped off the right edge as a tonal device, and the title anchored on the foot line, set as large as the panel allows (up to 72 pt). A `*word*` accent in the title takes its own line in the accent colour.
+- **Callouts are square everywhere (Konrad, 2026-12-04).** No rounded tinted callout boxes and no accent stripes; the render fails a callout with rounded corners.
 
 ## The Clinic Chimp mark (Konrad, 2026-12-03)
 

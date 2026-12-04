@@ -38,6 +38,16 @@
             }
           ]
         }
+      ],
+      "bottom": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "label": "Worth knowing",
+          "paragraphs": [
+            "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, alongside your exercises, footwear and load management rather than instead of them."
+          ]
+        }
       ]
     },
     "back": {
@@ -47,7 +57,8 @@
         {
           "type": "prose",
           "paragraphs": [
-            "Many people feel better straight away. That early relief is the pain settling, not the injury healing, so it can wear off over a day or two. A mild ache or redness for a day or two is normal."
+            "Many people feel better straight away. That early relief is the pain settling, not the injury healing, so it can wear off over a day or two. A mild ache or redness for a day or two is normal.",
+            "Use paracetamol if you need pain relief. Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
           ]
         },
         {
@@ -55,7 +66,7 @@
           "do": {
             "items": [
               "Keep moving",
-              "Paracetamol if needed",
+              "Paracetamol",
               "Your exercises"
             ]
           },
@@ -162,19 +173,19 @@
             "items": [
               {
                 "title": "Gel on the skin",
-                "text": "So the energy passes into the tissue."
+                "text": "So the energy passes into the tissue instead of stopping at the surface."
               },
               {
                 "title": "Larger muscles first",
-                "text": "A broad, dull thumping to ease their pull."
+                "text": "Easing the pull of these muscles. It feels like a broad, dull thumping."
               },
               {
                 "title": "Then the sore area",
-                "text": "A smaller head; most call it firm drumming."
+                "text": "A smaller applicator over the injury. Most people call it firm drumming."
               },
               {
                 "title": "Tell us the number",
-                "text": "We aim for about five out of ten."
+                "text": "A score out of ten, aiming for about five: uncomfortable but manageable."
               }
             ]
           }
@@ -182,7 +193,6 @@
         "bottom": [
           {
             "type": "facts",
-            "label": "The course",
             "items": [
               {
                 "value": "10",
@@ -197,7 +207,8 @@
                 "note": "visits a course"
               }
             ],
-            "eyebrow": "The course"
+            "eyebrow": "The course",
+            "stack": true
           }
         ]
       }

@@ -1,11 +1,11 @@
-<!-- format: a4-landscape | Brand guideline sheets: typeface, colour and logo. Fields: title, sample (a sentence shown in each weight), logoNote (a short paragraph on the mark) -->
+<!-- format: a4-landscape | Brand guideline sheets: typeface, colour and logo. Fields (all optional): title, sample (a sentence shown in each weight; the alphabet and figures when missing), logoNote (a short paragraph on the mark) -->
 <section class="cc-sheet cc-bs cc-bs--type"><div class="cc-safe cc-bs__grid">
   <div class="cc-bs__left"><p class="cc-bs__label">Typeface</p><p class="cc-bs__aa">Aa</p></div>
   <div class="cc-bs__right"><p class="cc-bs__family">{{brand.fontFamily}}</p>
-    <div class="cc-bs__weights">{{#brand.weightList}}<div class="cc-bs__weight cc-w-{{weight}}"><span>{{name}}</span><p>{{sample}}</p></div>{{/brand.weightList}}</div>
+    <div class="cc-bs__weights">{{#brand.weightList}}<div class="cc-bs__weight cc-w-{{weight}}"><span>{{name}}</span><p>{{#sample}}{{sample}}{{/sample}}{{^sample}}ABCDEFGHIJKLM abcdefghijklm 0123456789{{/sample}}</p></div>{{/brand.weightList}}</div>
     <div class="cc-bs__accent"><span>Emphasis</span><p>One word in a headline <b>in the accent colour</b>. Same face, same weight, no italics.</p></div>
   </div>
-  <p class="cc-bs__foot">{{brand.name}} · {{title}}</p>
+  <p class="cc-bs__foot">{{brand.name}}{{#title}} · {{title}}{{/title}}</p>
 </div></section>
 <section class="cc-sheet cc-bs cc-bs--colour"><div class="cc-bs__bands">
   {{#brand.ramp}}<div class="cc-bs__band{{#light}} cc-bs__band--light{{/light}}" data-hex="{{hex}}"><p class="cc-bs__bandname">{{name}}</p><div class="cc-meta-block"><p>{{hex}}</p><p>{{rgb}}</p><p>{{cmyk}}</p></div></div>{{/brand.ramp}}

@@ -76,7 +76,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-chip{border:var(--hair) solid var(--border);border-radius:99px;padding:1mm 3mm;font-size:var(--t-small);font-weight:600;color:var(--brand-deep);background:#fff}
 
 /* callouts */
-.cc-callout{border-radius:var(--radius-sm);padding:3.4mm 4mm;display:flex;flex-direction:column;gap:1.2mm;break-inside:avoid;
+.cc-callout{border-radius:0;padding:3.4mm 4mm;display:flex;flex-direction:column;gap:1.2mm;break-inside:avoid;
   background:var(--tint);border:var(--hair) solid var(--border)}
 .cc-callout .cc-eyebrow{margin-bottom:.4mm}
 .cc-callout--alert{background:var(--alert-tint);border-color:var(--alert-line)} .cc-callout--alert .cc-eyebrow{color:var(--alert)}

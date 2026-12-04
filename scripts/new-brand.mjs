@@ -3,7 +3,8 @@
 //   node scripts/new-brand.mjs <slug> --name "Clinic name" --logo path/to/logo.png
 //        [--logo-reverse path] [--website www.example.com.au]
 //        [--colour "#1F5F99" | --swatch harbour-blue]
-//        [--font-family "Inter" --font-package @fontsource/inter] | [--font-family "Brand Sans" --font-dir path/with/woff2]
+// Typography is fixed (Konrad, 2026-12-03): every brand is set in the graphic style's Instrument Sans,
+// so brand.json carries no font fields. A clinic changes its swatches only.
 // Without --colour or --swatch, the brand colour is taken from the logo: the most common
 // strong colour in it, darkened if needed so text in it passes WCAG AA on white.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process';
@@ -76,24 +77,10 @@ else {
   const p = palette(brandHex); colours = p.colours; notes.push(...p.notes);
 }
 
-// fonts
-let font = { package: '@fontsource/geist', family: 'Geist', file: 'geist', weights: [400, 500, 600, 700] };
-if (opt('font-dir')) {
-  fs.mkdirSync(path.join(dir, 'fonts')); const files = {};
-  for (const f of fs.readdirSync(opt('font-dir')).filter(f => /\.(woff2?|ttf|otf)$/i.test(f))) {
-    fs.copyFileSync(path.join(opt('font-dir'), f), path.join(dir, 'fonts', f));
-    const n = f.toLowerCase(); const w = /black|heavy/.test(n) ? 900 : /extrabold/.test(n) ? 800 : /semibold|demibold/.test(n) ? 600 : /bold/.test(n) ? 700 : /medium/.test(n) ? 500 : /light/.test(n) ? 300 : 400;
-    files[w + (/italic|oblique/.test(n) ? 'italic' : '')] = f;
-  }
-  font = { family: opt('font-family') || 'Brand Sans', files };
-  notes.push('Check the clinic holds a licence to embed its fonts in PDFs.');
-} else if (opt('font-package')) {
-  const pkg = opt('font-package'); execFileSync('npm', ['install', pkg], { cwd: root, stdio: 'inherit' });
-  font = { package: pkg, family: opt('font-family') || pkg.split('/')[1], file: pkg.split('/')[1], weights: [400, 500, 600, 700] };
-}
+// fonts: the graphic style supplies them (system/styles.json); brand.json has no font fields.
+const font = JSON.parse(fs.readFileSync(path.join(root, 'system/styles.json'), 'utf8')).graphic.font;
 
-const brand = { name: opt('name'), style: 'graphic', swatch: 'custom', colours, _colourSource: source, font,
-  displayFont: { package: '@fontsource/newsreader', family: 'Newsreader', file: 'newsreader', weights: [400, 500], italic: true },
+const brand = { name: opt('name'), style: 'graphic', swatch: 'custom', colours, _colourSource: source,
   logo: 'logo' + logoExt, logoReverse: opt('logo-reverse') ? 'logo-reverse' + path.extname(opt('logo-reverse')).toLowerCase() : null,
   website: opt('website') || '', clinicCountWords: '', regionsLine: '', regions: [] };
 fs.writeFileSync(path.join(dir, 'brand.json'), JSON.stringify(brand, null, 2) + '\n');

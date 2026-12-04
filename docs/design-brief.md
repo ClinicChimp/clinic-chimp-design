@@ -11,7 +11,7 @@ Konrad's standing brief (3 December 2026) for every website, document, PDF and m
 - **Type does the work.** One face, Instrument Sans, for display and reading alike (Konrad, 2026-12-04: no serif anywhere; the render fails any text in another face in the graphic style). No decoration that a patient has to read around: no gradients behind text, no icons standing in for words.
 - **Light.** White page, warm paper tints, one brand colour used sparingly for accents and the call to action.
 - **Patient clarity wins.** Body text at 9 point or more, strong contrast (brand colours are checked against WCAG AA), one idea per block, safety advice always in an alert box.
-- **Uniform.** Every document is built from the same blocks. Clinics change colours, logo and fonts, never layout.
+- **Uniform.** Every document is built from the same blocks. Clinics change colours and logo, never type or layout.
 
 ## Layout rules (Konrad, 2026-12-03)
 

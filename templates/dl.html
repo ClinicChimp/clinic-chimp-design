@@ -1,4 +1,4 @@
-<!-- format: dl-trifold | DL brochure, A4 landscape printed both sides and folded in three. Art-directed panels (system/dl.css).
+<!-- format: dl | DL brochure, A4 landscape printed both sides and folded in three. Art-directed panels (system/dl.css).
 Fields: eyebrow, title, subtitle, cover{lead}, flap{panel}, back{panel}, inside[3 panels].
 Panel: {tone: paper|tint|deep, eyebrow, heading (one line), blocks[], bottom[] (pinned to the foot), image + imageHeight (a photo bled across the panel's foot), contact: true (the clinic's details at the foot)}.
 Outside reads left to right: flap (folds in), back, cover. Every panel's heading sits on the same line, so the spread reads as one grid. -->
@@ -7,7 +7,7 @@ Outside reads left to right: flap (folds in), back, cover. Every panel's heading
   {{#back}}{{> dlpanel}}{{/back}}
   <div class="dl-panel dl-panel--cover">{{> device}}
     <div class="dl-cover__logo">{{> logos}}</div>
-    <div class="dl-cover__title"><p class="cc-eyebrow">{{eyebrow}}</p><h1 class="cc-cover-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="dl-cover__sub">{{subtitle}}</p>{{/subtitle}}</div>
+    <div class="dl-cover__title">{{#eyebrow}}<p class="cc-eyebrow">{{eyebrow}}</p>{{/eyebrow}}<h1 class="cc-cover-title">{{{titleHtml}}}</h1>{{#subtitle}}<p class="dl-cover__sub">{{subtitle}}</p>{{/subtitle}}</div>
     {{#cover}}{{#lead}}<p class="dl-cover__lead">{{lead}}</p>{{/lead}}{{/cover}}
   </div>
 </div></section>

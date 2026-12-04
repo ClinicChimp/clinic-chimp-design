@@ -15,6 +15,8 @@
 .dl-panel__head .cc-eyebrow{font-size:7.6pt;font-weight:600;color:var(--brand)}
 .dl-h{font-family:var(--font),sans-serif;font-weight:500;font-size:21pt;line-height:1;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
 .dl-panel--deep .dl-h{color:#fff} .dl-panel--deep .cc-eyebrow{color:var(--accent)}
+/* a panel with no eyebrow keeps its heading on the shared head line (the eyebrow's line plus the gap) */
+.dl-panel__head .dl-h:first-child{margin-top:calc(7.6pt * 1.3 + 2.6mm)}
 .dl-panel__body{display:flex;flex-direction:column;gap:5mm}
 .dl-panel .cc-block--prose+.cc-block--prose{margin-top:-1.6mm}
 .dl-panel__foot{margin-top:auto;padding-top:7mm;display:flex;flex-direction:column;gap:3mm}
@@ -41,6 +43,10 @@
 .dl-panel .cc-feature .cc-icon{display:none}
 .dl-panel .cc-feature .cc-h3{font-size:11pt;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
 .dl-panel .cc-feature p{font-size:8.2pt;line-height:1.5;margin-top:1.2mm;color:var(--text)}
+/* any reading block on the deep field reads in white */
+.dl-panel--deep .cc-block--prose p,.dl-panel--deep .cc-steps p,.dl-panel--deep .cc-fact__note,.dl-panel--deep .cc-action ul{color:rgba(255,255,255,.8)}
+.dl-panel--deep .cc-chip,.dl-panel--deep .cc-steps .cc-h3,.dl-panel--deep .cc-fact__value{color:#fff}
+.dl-panel--deep .cc-chip::before{background:var(--accent)} .dl-panel--deep .cc-steps li::before,.dl-panel--deep .cc-fact__value small{color:var(--accent)}
 .dl-panel--deep .cc-feature::before{color:var(--accent)} .dl-panel--deep .cc-feature .cc-h3{color:#fff} .dl-panel--deep .cc-feature p{color:rgba(255,255,255,.76)}
 /* steps: numbered like the features (01, 02), each numeral on its title's line */
 .dl-panel .cc-steps{display:flex;flex-direction:column;gap:5.4mm;counter-reset:s}
@@ -80,8 +86,11 @@
 .dl-panel__contact{margin-top:auto;padding-top:8mm;display:flex;flex-direction:column;gap:4mm}
 .dl-panel__foot+.dl-panel__contact{margin-top:0}
 .dl-panel__contact .cc-logo{height:8mm;width:auto;max-width:46mm;object-fit:contain;object-position:left}
-.dl-panel__contact .cc-contact{display:flex;flex-direction:column;gap:2.4mm;font-size:7.8pt;line-height:1.5;color:var(--text)}
+.dl-panel__contact .cc-contact{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 4mm;font-size:7.8pt;line-height:1.5;color:var(--text)}
 .dl-panel__contact .cc-contact__name{font-weight:600;color:var(--ink)}
+/* name and address side by side; the contact lines below, one under another, so a long website never runs past the panel */
+.dl-panel__contact .cc-contact__group{grid-column:auto}
+.dl-panel__contact .cc-contact__lines{grid-column:1/-1;grid-auto-flow:row;grid-template-rows:none}
 
 /* cover: the title set large, the mark cropped off the foot */
 .dl-panel--cover{justify-content:space-between}

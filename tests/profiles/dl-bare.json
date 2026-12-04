@@ -1,0 +1,77 @@
+{
+  "template": "dl",
+  "slug": "test-dl-bare",
+  "_note": "Test: a DL with only the required fields (a title and a heading per panel, no eyebrows, subtitle or cover lead), for a clinic with no contact details. Must render cleanly; not a sample.",
+  "clinic": {
+    "address": null,
+    "address2": null,
+    "phone": null,
+    "fax": null,
+    "email": null,
+    "website": null,
+    "abn": null,
+    "tagline": null
+  },
+  "data": {
+    "title": "Heel *pain*",
+    "flap": {
+      "heading": "Right for you?",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Your {profession} checks what is causing the pain before suggesting a plan."
+          ]
+        }
+      ]
+    },
+    "back": {
+      "heading": "Find us",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Ask at reception to book a visit."
+          ]
+        }
+      ],
+      "contact": true
+    },
+    "inside": [
+      {
+        "heading": "What it is",
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "Heel pain usually settles slowly, over three to six months."
+            ]
+          }
+        ]
+      },
+      {
+        "tone": "deep",
+        "heading": "What helps",
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "Supportive shoes, stretches before your first steps, and changing the load rather than stopping."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "When to call",
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "If the pain wakes you at night, or comes with swelling or numbness."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

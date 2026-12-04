@@ -1,0 +1,16 @@
+{
+  "template": "brand-sheets",
+  "slug": "test-brand-sheets-bare",
+  "_note": "Test: brand sheets with no title, sample sentence or logo note, for a clinic with no contact details. Must render cleanly; not a sample.",
+  "clinic": {
+    "address": null,
+    "address2": null,
+    "phone": null,
+    "fax": null,
+    "email": null,
+    "website": null,
+    "abn": null,
+    "tagline": null
+  },
+  "data": {}
+}

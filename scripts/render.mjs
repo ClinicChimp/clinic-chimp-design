@@ -164,6 +164,10 @@ const problems = await page.evaluate(() => {
       for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead, .cc-device, .cc-letter__foot') || el.matches('.cc-sheet--last .cc-end')) continue; const e = el.getBoundingClientRect();
         if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || (e.right > r.right + 1 && !el.closest('.cc-hero-fig')))) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
     }
+    // DL panels: nothing may run into a panel's foot margin, or past it where the panel clips it (a photo bled off the foot is meant to).
+    for (const panel of s.querySelectorAll('.dl-panel')) { const r = panel.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(panel).paddingBottom);
+      for (const el of panel.querySelectorAll('.dl-panel__body *, .dl-panel__foot *, .dl-panel__contact *')) { const e = el.getBoundingClientRect();
+        if (e.width && e.height && e.bottom > r.bottom - pad + 1) { out.push(`page ${i + 1}: a DL panel's content runs ${Math.round((e.bottom - r.bottom + pad) / 3.78)} mm into its foot margin (${(el.innerText || el.tagName).trim().slice(0, 60)}...); shorten the panel`); break; } } }
     // No rule may sit just under a coloured panel (Konrad, 2026-12-03: looks too busy).
     const bg = c => c && c !== 'transparent' && !/rgba\(.*, 0\)$/.test(c);
     const paper = getComputedStyle(s).backgroundColor;

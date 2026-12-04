@@ -6,7 +6,7 @@ Documents look the same because they are all built the same way:
 
 1. **One design system** (`system/core.css`, `system/formats.json`), rebuilt from the printed myPod flyers so new documents match what the clinics already hand out: page sizes, one type scale, one spacing scale and a fixed set of blocks.
 2. **Swatch sets and brand packs.** `system/swatches/` holds ready-made colour sets, with Clinic Chimp teal as the default. `brands/<brand>/brand.json` names a set (or its own colours), the fonts, the logo and the clinic locations. A pack only sets values. It never adds layout.
-3. **Page templates** (`templates/a4.html`, `dl-trifold.html`, `business-card.html`, `letterhead.html`, `envelope.html`, `brand-sheets.html`) and **blocks** (`templates/blocks/`). A document is a list of blocks placed on pages or DL panels.
+3. **Page templates** (`templates/a4.html`, `dl.html`, `business-card.html`, `letterhead.html`, `envelope.html`, `brand-sheets.html`) and **blocks** (`templates/blocks/`). A document is a list of blocks placed on pages or DL panels.
 4. **Content** (a JSON file per document): the words, written to [`docs/writing-guide.md`](docs/writing-guide.md).
 5. **One renderer** (`scripts/render.mjs`): builds the PDF and a preview image per page, and fails if anything runs outside the safe area, a placeholder is left behind, or an em dash is used.
 
@@ -79,7 +79,7 @@ Images and icons are looked up next to the content file, then in `brands/<brand>
 | Template | Format | Fields |
 |---|---|---|
 | `a4` | A4 handout or brochure | `pages[]`; optional `cover: {statement[], sub}` adds a full-colour cover sheet (the last statement line takes the accent colour) |
-| `dl-trifold` | DL tri-fold, two sides | `panels` |
+| `dl` | DL tri-fold, two sides, art-directed panels | eyebrow, title, subtitle, `cover{lead}`, `flap`, `back`, `inside[3]`; each panel takes tone (paper, tint, deep), eyebrow, a one-line heading, `blocks`, `bottom`, an optional photo bled off its foot, and `contact: true` for the clinic's details |
 | `business-card` | 90 x 55 mm, front and back | showPhoto; person and clinic from the profile |
 | `letterhead` | A4 letter | date, `to[]`, subject, salutation, `paragraphs[]`, signoff; clinic details and signature from the profile |
 | `envelope` | DL envelope, front and flap | flapLine; return address from the profile |
@@ -111,7 +111,7 @@ Add a clinic by copying a pack folder and changing its values.
 |---|---|---|
 | `a4` | 210 x 297 mm | office printing, no bleed (how the current flyers are printed) |
 | `a4-press` | 210 x 297 mm | print shop, 3 mm bleed, use `--crop` |
-| `dl-trifold` | A4 landscape | double-sided, folded in three; outside reads flap, back, cover |
+| `dl` | A4 landscape | double-sided, folded in three; outside reads flap, back, cover |
 | `business-card` | 90 x 55 mm | 3 mm bleed |
 | `a3-poster` | 297 x 420 mm | 3 mm bleed |
 

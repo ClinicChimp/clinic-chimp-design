@@ -1,5 +1,6 @@
 {
   "template": "dl",
+  "audience": "patient",
   "brand": "mypod",
   "slug": "mypod-shockwave-dl",
   "_note": "Rebuild of the printed Shockwave DL brochure on the art-directed DL template, which is always the graphic style in Instrument Sans. Wording is the original's, shortened to fit the panels.",

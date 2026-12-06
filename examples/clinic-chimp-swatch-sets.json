@@ -1,5 +1,6 @@
 {
   "template": "a4",
+  "audience": "patient",
   "brand": "clinic-chimp",
   "slug": "clinic-chimp-swatch-sets",
   "data": {

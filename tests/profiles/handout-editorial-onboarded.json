@@ -1,5 +1,6 @@
 {
   "template": "a4",
+  "audience": "patient",
   "brand": "example-clinic",
   "slug": "test-handout-editorial-onboarded",
   "_note": "Test: an editorial handout for a clinic onboarded with new-brand.mjs, which has no font of its own (issue 16).",

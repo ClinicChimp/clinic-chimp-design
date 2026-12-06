@@ -1,5 +1,6 @@
 {
   "template": "a4",
+  "audience": "patient",
   "brand": "mypod",
   "slug": "mypod-shockwave-a4",
   "_note": "Rebuild of the printed Shockwave A4 flyer (v1, Sep 2026). Wording is the original's, lightly cut to fit the editorial layout.",

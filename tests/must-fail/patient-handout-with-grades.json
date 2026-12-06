@@ -1,0 +1,14 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "audience": "patient",
+  "slug": "test-patient-handout-with-grades",
+  "_note": "Must FAIL: patient material that prints an evidence level, a grade and a DOI. npm test expects the render to refuse it.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Heel *pain*",
+    "pages": [ { "blocks": [
+      { "type": "prose", "lead": true, "paragraphs": ["Calf stretches help most people (NHMRC grade B, Level II evidence; doi.org/10.5555/example.0001)."] }
+    ] } ]
+  }
+}

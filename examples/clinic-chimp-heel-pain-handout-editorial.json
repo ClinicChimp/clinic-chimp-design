@@ -1,5 +1,6 @@
 {
   "template": "a4",
+  "audience": "patient",
   "brand": "clinic-chimp",
   "slug": "clinic-chimp-plantar-heel-pain-handout-editorial",
   "_note": "Same content as the myPod handout, in the Clinic Chimp brand, to compare.",

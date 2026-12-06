@@ -1,5 +1,6 @@
 {
   "template": "a4",
+  "audience": "patient",
   "brand": "clinic-chimp",
   "slug": "test-handout-bare",
   "_note": "Test: handout for a clinic with no contact details.",

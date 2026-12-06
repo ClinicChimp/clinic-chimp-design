@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // npm test: render every sparse test profile, example and brand style guide, and fail if any
-// document fails to render or fails a layout check. Each file in tests/final must instead be
+// document fails to render or fails a layout check. Each file in tests/must-fail must be refused
+// by a normal render. Each file in tests/final must instead be
 // refused by a --final render, because it would print a made-up default. Output goes to the system temp folder.
 //   node scripts/test.mjs
 import os from 'node:os'; import path from 'node:path';
@@ -18,6 +19,13 @@ for (const f of files) {
 for (const f of jsonIn(path.join('tests', 'final'))) {
   const refused = !render(f, ['--out', outDir, '--final'], true);
   console.log(`${refused ? 'pass' : 'FAIL'}  ${f} (final render refuses made-up defaults)`);
+  if (!refused) failed.push(f);
+}
+// Must-fail documents (tests/must-fail): each breaks a rule the renderer enforces, such as evidence
+// jargon on patient material, and must be refused by a normal render.
+for (const f of jsonIn(path.join('tests', 'must-fail'))) {
+  const refused = !render(f, ['--out', outDir], true);
+  console.log(`${refused ? 'pass' : 'FAIL'}  ${f} (render refuses it)`);
   if (!refused) failed.push(f);
 }
 console.log('');

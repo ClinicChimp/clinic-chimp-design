@@ -1,5 +1,6 @@
 {
   "template": "a4",
+  "audience": "patient",
   "brand": "mypod",
   "slug": "mypod-shockwave-a4-graphic",
   "_note": "The Shockwave flyer as a four-page brochure in the graphic style: cover, then three pages.",

@@ -1,5 +1,6 @@
 {
   "template": "a4",
+  "audience": "patient",
   "brand": "mypod",
   "slug": "mypod-plantar-heel-pain-handout",
   "_note": "New content written to the writing guide, to show the voice on a topic with no existing flyer. Clinical wording is a draft for a Podiatrist to check before it is printed.",

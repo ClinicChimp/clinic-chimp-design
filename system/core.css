@@ -141,6 +141,18 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-list li::before{content:"";position:absolute;left:0;top:1.75mm;width:2.4mm;height:1.3pt;background:var(--brand)}
 .cc-list--2{column-count:2;column-gap:7mm}
 
+/* clinician evidence: the statement, then its level, grade, certainty and references as a quiet meta line (never a badge) */
+.cc-evidence__item{break-inside:avoid} .cc-evidence__item+.cc-evidence__item{margin-top:3.2mm}
+.cc-evidence__text{font-size:var(--t-body);line-height:1.45;color:var(--ink-body)}
+.cc-evidence__meta{margin-top:1mm;display:flex;flex-wrap:wrap;gap:0 3.2mm;color:var(--brand-deep)}
+
+/* clinician references: numbered, each with its DOI or PubMed link live in the PDF */
+.cc-refs{list-style:none;padding:0;font-size:var(--t-micro);line-height:1.45;color:var(--text)}
+.cc-refs li{display:grid;grid-template-columns:5mm 1fr;break-inside:avoid} .cc-refs li+li{margin-top:1.4mm}
+.cc-refs__n{font-weight:600;font-variant-numeric:tabular-nums;color:var(--brand-deep)}
+.cc-refs__journal{font-style:normal;color:var(--ink-body)}
+.cc-refs a{color:var(--brand-deep);text-decoration:none;font-weight:600;white-space:nowrap}
+
 /* label and text rows in a panel (schedules, details) */
 .cc-defs{background:var(--tint);border-radius:var(--radius-sm);padding:3.4mm 4mm}
 .cc-defs>.cc-eyebrow{margin-bottom:1.6mm}

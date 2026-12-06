@@ -60,11 +60,11 @@ const audience = doc.audience || (['a4', 'dl', 'dl-trifold'].includes(doc.templa
 if (doc.audience && !AUDIENCES.includes(doc.audience)) throw new Error(`Unknown audience "${doc.audience}". Use one of: ${AUDIENCES.join(', ')}`);
 data.audience = audience; data.forClinicians = audience === 'clinician';
 // References: numbered in order, each linked to its DOI, or else PubMed, so a clinician can open the paper from the PDF.
-const refLink = r => r.doi ? 'https://doi.org/' + r.doi : r.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/' : r.link || null;
+const refLink = r => r.doi ? 'https://doi.org/' + r.doi : r.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/' : (typeof r.link === 'string' && /^https:\/\//.test(r.link) ? r.link : null);
 const eachBlock = (o, fn) => { if (Array.isArray(o)) return o.forEach(x => eachBlock(x, fn)); if (o && typeof o === 'object') { if (typeof o.type === 'string') fn(o); for (const v of Object.values(o)) eachBlock(v, fn); } };
 eachBlock(data.pages || [], b => {
   if ((b.type === 'evidence' || b.type === 'references') && audience !== 'clinician') throw new Error(`The ${b.type} block is for clinician documents. Set "audience": "clinician", or say the evidence plainly for patients (docs/writing-guide.md).`);
-  if (b.type === 'references') (b.items || []).forEach((r, i) => { r.n = i + 1; r.link = refLink(r); r.linkText = r.doi ? 'doi.org/' + r.doi : r.pmid ? 'PubMed ' + r.pmid : r.link; if (!r.link) throw new Error(`Reference ${i + 1} has no doi, pmid or link`); });
+  if (b.type === 'references') (b.items || []).forEach((r, i) => { r.n = i + 1; r.link = refLink(r); r.linkText = r.doi ? 'doi.org/' + r.doi : r.pmid ? 'PubMed ' + r.pmid : r.link; if (!r.link) throw new Error(`Reference ${i + 1} has no doi, pmid or https link`); });
 });
 // The sign-up profile: clinic.* and user.* come from the platform (brand.json "clinic", the
 // document's "user"), over the made-up defaults in system/placeholders.json.

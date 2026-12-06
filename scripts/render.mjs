@@ -31,8 +31,9 @@ for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i ==
 // Keys a block partial may read. Missing ones are set to null so Mustache never borrows a value from the page or document.
 const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
-  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alertCount', 'hasAlerts'];
-const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen'];
+  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alertCount', 'hasAlerts',
+  'statement', 'level', 'grade', 'certainty', 'refs', 'authors', 'year', 'journal', 'doi', 'pmid', 'link', 'linkText', 'n'];
+const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen', 'evidence', 'references'];
 const prep = (o, inBlock) => {
   if (Array.isArray(o)) return o.forEach(x => prep(x, inBlock));
   if (!o || typeof o !== 'object') return;
@@ -52,6 +53,19 @@ const prep = (o, inBlock) => {
   if (inBlock) for (const k of KEYS) if (!(k in o)) o[k] = null;
 };
 const data = structuredClone(doc.data);
+// Who reads it (Konrad, 2026-12-06). Patient material says evidence plainly; clinician material names each claim's
+// NHMRC level and grade and links its source. Handouts and DLs are for patients unless they say otherwise.
+const AUDIENCES = ['patient', 'clinician'];
+const audience = doc.audience || (['a4', 'dl', 'dl-trifold'].includes(doc.template) ? 'patient' : null);
+if (doc.audience && !AUDIENCES.includes(doc.audience)) throw new Error(`Unknown audience "${doc.audience}". Use one of: ${AUDIENCES.join(', ')}`);
+data.audience = audience; data.forClinicians = audience === 'clinician';
+// References: numbered in order, each linked to its DOI, or else PubMed, so a clinician can open the paper from the PDF.
+const refLink = r => r.doi ? 'https://doi.org/' + r.doi : r.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/' : r.link || null;
+const eachBlock = (o, fn) => { if (Array.isArray(o)) return o.forEach(x => eachBlock(x, fn)); if (o && typeof o === 'object') { if (typeof o.type === 'string') fn(o); for (const v of Object.values(o)) eachBlock(v, fn); } };
+eachBlock(data.pages || [], b => {
+  if ((b.type === 'evidence' || b.type === 'references') && audience !== 'clinician') throw new Error(`The ${b.type} block is for clinician documents. Set "audience": "clinician", or say the evidence plainly for patients (docs/writing-guide.md).`);
+  if (b.type === 'references') (b.items || []).forEach((r, i) => { r.n = i + 1; r.link = refLink(r); r.linkText = r.doi ? 'doi.org/' + r.doi : r.pmid ? 'PubMed ' + r.pmid : r.link; if (!r.link) throw new Error(`Reference ${i + 1} has no doi, pmid or link`); });
+});
 // The sign-up profile: clinic.* and user.* come from the platform (brand.json "clinic", the
 // document's "user"), over the made-up defaults in system/placeholders.json.
 const placeholders = JSON.parse(fs.readFileSync(path.join(root, 'system', 'placeholders.json'), 'utf8'));
@@ -342,7 +356,18 @@ problems.push(...await page.evaluate(({ family, graphic }) => {
 if (finalRender) { const text = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
   for (const [field, value] of defaulted) if (typeof value === 'string' && value.trim() && text.includes(value.trim()))
     problems.push(`${field} is still the made-up default ("${value.trim()}"); add it to the clinic's profile or leave it out`); }
+// Patient material never shows how the evidence was graded (Konrad, 2026-12-06): it may say research supports
+// the advice, in plain words, but a level, a grade or a DOI means nothing to a patient. docs/writing-guide.md.
+if (audience === 'patient') { const text = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+  const JARGON = [[/\bNHMRC\b/, 'NHMRC'], [/\bGRADE\b/, 'GRADE'], [/\bLevel (I{1,3}|IV)(-[123])?\b/i, 'an evidence level'], [/\bgrade [A-D]\b/i, 'an evidence grade'],
+    [/\b(very low|low|moderate|high) certainty\b/i, 'a GRADE certainty'], [/doi\.org|\bdoi:/i, 'a DOI'], [/\bPMID\b|PubMed/i, 'a PubMed id'], [/\bet al\b/i, '"et al."'],
+    [/\bRCTs?\b|randomi[sz]ed controlled/i, 'a study design'], [/meta-analys[ie]s|systematic review/i, 'a study design']];
+  for (const [re, what] of JARGON) { const m = text.match(re); if (m) problems.push(`patient material names ${what} ("${m[0]}"). Say it plainly, for example "Good research supports this", or set "audience": "clinician" (docs/writing-guide.md)`); } }
 await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true });
+// Clinician references must stay clickable in the PDF: count the link annotations against the references.
+const refCount = await page.locator('.cc-refs a[href]').count();
+if (refCount) { const pdf = fs.readFileSync(base + '.pdf', 'latin1'); const links = (pdf.match(/\/URI\s*\(https:\/\/(doi\.org|pubmed\.ncbi\.nlm\.nih\.gov)/g) || []).length;
+  if (links < refCount) problems.push(`only ${links} of ${refCount} reference links survived into the PDF`); }
 let n = 0; for (const s of await page.locator('.cc-sheet').all()) { const b = await s.boundingBox(); const y = Math.ceil(b.y);
   await page.screenshot({ path: `${base}-p${++n}.png`, clip: { x: Math.round(b.x), y, width: Math.floor(b.width), height: Math.floor(b.y + b.height) - y }, fullPage: true }); }
 await browser.close();

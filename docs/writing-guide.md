@@ -10,6 +10,22 @@ Every word on a Clinic Chimp document is written to this guide. Documents are ma
 - Logo and colour come from the clinic's upload and swatch, so the words never mention a colour or describe a logo.
 - If a field might be empty, write so the sentence still reads well without it.
 
+## Who reads it (Konrad, 2026-12-06)
+
+Decide the audience before writing a word, and write it into the content file as `"audience": "patient"` or `"audience": "clinician"`. Handouts, flyers and DLs are for patients unless they say otherwise.
+
+**Patients** need to know the advice is backed by research, not how it was graded. "Level III-2, grade C" means nothing to them.
+
+- Say it plainly, at most once per claim: "Good research supports this", "Some research supports this", "Research is limited, so this is based on expert advice". Use the wording the evidence repository gives for that recommendation (its plain evidence line) when it has one.
+- Never print NHMRC, GRADE, a level (Level II) or a grade (grade B), a certainty (moderate certainty), a DOI or PubMed id, a journal or study name, "et al.", or study designs (RCT, meta-analysis, systematic review). The renderer fails patient material that does.
+- A short closing line may say where the advice comes from: "This advice follows current research, reviewed by your {profession}."
+
+**Clinicians** (protocols, quick references, evidence summaries) can have the science in full.
+
+- Use the precise term. Each claim carries its NHMRC level, NHMRC grade, GRADE certainty and reference numbers, in the `evidence` block.
+- End with a `references` block. Every reference has a DOI (or a PubMed id), which becomes a live link in the PDF.
+- The same evidence repository records feed both versions, so a patient handout and its clinician reference never disagree.
+
 ## The voice
 
 A clinician explaining something to one patient across the desk: calm, specific, honest about limits, never selling.
@@ -26,7 +42,7 @@ What that looks like in good flyers:
 | Name what the patient will feel | "It feels like a broad, dull thumping." |
 | Land the point with a colon | "That is the point: it starts the repair process again." |
 | Tell them what we do, as "we" | "We ask for a score out of ten as we go." |
-| Quote the source of any figure | "Manufacturer-reported, 2017." |
+| Quote the source of any figure, plainly | "Manufacturer-reported, 2017." |
 
 ## Rules
 
@@ -40,7 +56,7 @@ What that looks like in good flyers:
 - Australian English: organised, colour, centre, orthoses, paracetamol.
 - "Podiatrist" and "Podiatry" are capitalised. No em or en dashes. No exclamation marks.
 - Prices, item codes, Medicare figures and dates come from the clinic's own price list in Clinic Chimp or a document the clinic supplied, never from memory. Clinic details come only from the profile. Each priced document states the date the fees are current from.
-- Clinical claims come from a Podiatrist-approved guide or an approved recommendation in the evidence repository. Never add a statistic, success rate or claim that has no source.
+- Clinical claims come from a Podiatrist-approved guide or an approved recommendation in the evidence repository. Never add a statistic, success rate or claim that has no source. How that evidence is shown depends on who reads it (see Who reads it).
 
 ## Words and habits that make writing sound generated
 

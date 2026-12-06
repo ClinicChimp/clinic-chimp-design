@@ -1,5 +1,6 @@
 {
   "template": "dl",
+  "audience": "patient",
   "brand": "mypod",
   "slug": "mypod-shockwave-dl-graphic",
   "_note": "The same content as mypod-shockwave-dl. Since the DL became graphic-only (2026-12-04) the two render the same; kept so earlier comparisons still resolve.",

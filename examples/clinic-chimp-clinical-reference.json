@@ -1,0 +1,33 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "audience": "clinician",
+  "slug": "clinic-chimp-clinical-reference",
+  "_note": "Clinician reference template. Every statement, study and DOI here is made up (10.5555 is the DOI prefix reserved for examples): no recommendation in the evidence repository is approved yet.",
+  "data": {
+    "eyebrow": "Clinical reference",
+    "title": "Example condition: *evidence* summary",
+    "subtitle": "A made-up sample showing how evidence is set out for clinicians. It is not clinical advice.",
+    "pages": [
+      {
+        "blocks": [
+          { "type": "prose", "lead": true, "paragraphs": ["Each recommendation is followed by its NHMRC level of evidence, its NHMRC grade, its GRADE certainty and the references behind it. Every reference links to the paper, so the source is one click away from the PDF."] },
+          { "type": "evidence", "heading": "First-line care", "items": [
+            { "statement": "Offer graded loading as first-line care for example condition A, reviewed at six weeks.", "level": "I", "grade": "B", "certainty": "Moderate", "refs": "1, 2" },
+            { "statement": "Short-term taping may be added for pain in the first two weeks; it does not change the outcome at three months.", "level": "II", "grade": "C", "certainty": "Low", "refs": "3" }
+          ] },
+          { "type": "evidence", "heading": "When to refer", "items": [
+            { "statement": "Refer for imaging when pain persists past twelve weeks of adherent care, or sooner with red flags.", "level": "III-2", "grade": "D", "certainty": "Very low", "refs": "4" }
+          ] },
+          { "type": "prose", "heading": "The grades", "paragraphs": ["NHMRC levels run from I (a systematic review of randomised trials) to IV (a case series). Grades run from A (can be trusted to guide practice) to D (weak; apply with care). In patient material the same evidence is said plainly, for example \"Good research supports this\", never as a level or grade."] },
+          { "type": "references", "heading": "References", "items": [
+            { "authors": "Sample A, Example B, Fictional C", "year": "2025", "title": "Graded loading for example condition A: a made-up systematic review.", "journal": "Journal of Example Studies", "doi": "10.5555/example.0001" },
+            { "authors": "Placeholder D, Sample A", "year": "2024", "title": "A made-up randomised trial of loading programmes.", "journal": "Example Clinical Trials", "doi": "10.5555/example.0002" },
+            { "authors": "Fictional C", "year": "2023", "title": "Taping in the first two weeks: a made-up trial.", "journal": "Journal of Example Studies", "doi": "10.5555/example.0003" },
+            { "authors": "Example B, Placeholder D", "year": "2022", "title": "Persistent pain and imaging findings: a made-up cohort.", "journal": "Example Imaging", "doi": "10.5555/example.0004" }
+          ] }
+        ]
+      }
+    ]
+  }
+}

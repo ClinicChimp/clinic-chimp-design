@@ -1,5 +1,5 @@
 {
-  "template": "a4", "brand": "mypod", "slug": "mypod-pact-price-list",
+  "template": "a4", "audience": "patient", "brand": "mypod", "slug": "mypod-pact-price-list",
   "_note": "One-page price list in the style of the PACT flyer's pricing page. Prices copied from the printed PACT flyer (Sep 2026) for layout only; confirm before printing.",
   "data": {
     "eyebrow": "Fees", "title": "PACT treatment pricing", "subtitle": "Photodynamic antimicrobial therapy for fungal nails",

@@ -69,6 +69,8 @@ Any block may take `heading` (one line) and `kicker` (a short line under it, on 
 | `cta` | The call to action band | Every flyer |
 | `statement` | Two to four short lines set large, the last in the brand colour (`lines`) | |
 | `swatches`, `specimen` | Colour chips and type samples, for style guides | |
+| `evidence` | Clinician documents only: each statement with its NHMRC level, grade, certainty and reference numbers as a quiet meta line (`items[{statement, level, grade, certainty, refs}]`) | Clinical reference "First-line care" |
+| `references` | Clinician documents only: numbered references, each linked to its DOI or PubMed record in the PDF (`items[{authors, year, title, journal, doi or pmid}]`) | Clinical reference "References" |
 
 Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
 
@@ -78,7 +80,7 @@ Images and icons are looked up next to the content file, then in `brands/<brand>
 
 | Template | Format | Fields |
 |---|---|---|
-| `a4` | A4 handout or brochure | `pages[]`; optional `cover: {statement[], sub}` adds a full-colour cover sheet (the last statement line takes the accent colour) |
+| `a4` | A4 handout, brochure or clinician reference (`"audience": "clinician"`, see `examples/clinic-chimp-clinical-reference.json`) | `pages[]`; optional `cover: {statement[], sub}` adds a full-colour cover sheet (the last statement line takes the accent colour) |
 | `dl` | DL tri-fold, two sides, art-directed panels, always in the graphic style | eyebrow, title, subtitle, `cover{lead}`, `flap`, `back`, `inside[3]`; each panel takes tone (paper, tint, deep), eyebrow, a one-line heading, `blocks`, `bottom` (closing blocks), an optional duotone photo bled off its foot (`image`, `imageHeight` as its minimum), and `contact: true` for the clinic's details. Blocks spread down the panel with even gaps; see docs/design-brief.md |
 | `business-card` | 90 x 55 mm, front and back | showPhoto; person and clinic from the profile |
 | `letterhead` | A4 letter | date, `to[]`, subject, salutation, `paragraphs[]`, signoff; clinic details and signature from the profile |
@@ -131,6 +133,7 @@ Each pull request carries a `risk: low`, `risk: clinical` or `risk: structural` 
 
 - Never add styles to a template or to content. If a layout needs something new, add a block to `system/core.css` and `templates/blocks/` in its own PR so every document can use it.
 - Every document is written to `docs/writing-guide.md` and gets its editing pass.
+- Every handout, flyer and DL says who reads it: `"audience": "patient"` (the default for `a4` and `dl`) or `"clinician"`. Patient material never shows how evidence was graded; the renderer fails one that names NHMRC, GRADE, a level or grade, a certainty, a DOI or PubMed id, "et al." or a study design. `tests/must-fail/` holds documents that must be refused.
 - Every document meets the layout rules in `docs/design-brief.md` (no line under a coloured panel, no double lines, even box spacing, matching item and column lengths). The renderer checks them.
 - No patient details in this repository, ever. Photos of a patient need their consent and are kept out of the repository.
 - "myPod Podiatry" appears on clinic documents. "Clinic Chimp" is the platform.

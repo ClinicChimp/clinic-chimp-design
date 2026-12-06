@@ -1,5 +1,6 @@
 {
   "template": "dl",
+  "audience": "patient",
   "brand": "clinic-chimp",
   "slug": "clinic-chimp-shockwave-dl",
   "_note": "Default Clinic Chimp sample. Clinic details are made-up placeholders.",

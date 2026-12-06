@@ -59,6 +59,10 @@ These templates are the parts every future brochure, flyer and catalogue is buil
 
 A geometric chimp face: a round head, two ears, a face window cut from two brow circles and a wide muzzle, and two round eyes. Konrad tried C-shaped eyes and several sharper reworks and preferred this first version, so it stays, with subtle refinements only: smaller ears so it fits a square, a slightly fuller muzzle, and eyes a touch larger and lower. The name is set as a light "Clinic" (Regular) beside a heavy "Chimp" (SemiBold) with tight tracking (Konrad's pick, `--word contrast`). Built by `scripts/clinic-chimp-logo.py` into `logo.svg`, `logo-reverse.svg`, `mark.svg` and `icon.svg`; always vector, never a raster or a blurred copy.
 
+## Patient and clinician documents (Konrad, 2026-12-06)
+
+Every document is for patients or for clinicians, and the two look like the same studio made them: the same grid, type and colour. Patient documents say evidence plainly and never show a level, a grade or a DOI (docs/writing-guide.md). Clinician references may be denser: each statement is followed by its level, grade, certainty and reference numbers as a quiet meta line in the brand's deep colour, never a coloured badge, and the document ends with numbered references whose DOI or PubMed links stay live in the PDF. The renderer enforces both.
+
 ## Colour
 
 Clinic Chimp teal is the default swatch set. A clinic can choose another set (`system/swatches/`) or have one made from its logo with `scripts/new-brand.mjs`. Swatches only set colours.

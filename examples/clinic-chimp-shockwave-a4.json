@@ -1,5 +1,6 @@
 {
   "template": "a4",
+  "audience": "patient",
   "brand": "clinic-chimp",
   "slug": "clinic-chimp-shockwave-brochure",
   "_note": "Default Clinic Chimp sample. Clinic names, addresses and phone numbers are made-up placeholders.",

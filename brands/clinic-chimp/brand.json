@@ -1,16 +1,5 @@
 {
   "name": "Clinic Chimp",
-  "font": {
-    "package": "@fontsource/geist",
-    "family": "Geist",
-    "file": "geist",
-    "weights": [
-      400,
-      500,
-      600,
-      700
-    ]
-  },
   "logo": "logo.svg",
   "logoReverse": "logo-reverse.svg",
   "website": "www.clinicchimp.com",

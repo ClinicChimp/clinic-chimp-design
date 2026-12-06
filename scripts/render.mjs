@@ -140,6 +140,8 @@ const styleName = tplStyle || doc.style || brand.style || 'graphic';
 if (!styles[styleName]) throw new Error(`Unknown style "${styleName}". Use one of: ${Object.keys(styles).filter(k => k[0] !== '_').join(', ')}`);
 const styleFonts = brand.fontsByStyle?.[styleName] || styles[styleName];
 if (styleFonts.font) { brand.font = styleFonts.font; brand.displayFont = styleFonts.displayFont || null; }
+// Typography is fixed (Instrument Sans): a style or brand with no font of its own, such as the editorial style for an onboarded clinic, uses the graphic style's.
+if (!brand.font) { brand.font = styles.graphic.font; brand.displayFont = null; }
 brand.fontFamily = brand.font.family; brand.displayFamily = (brand.displayFont || brand.font).family;
 brand.weightList = (brand.font.weights || [400, 700]).map(w => ({ weight: w, name: WEIGHT_NAMES[w] || String(w) }));
 const partials = {}; const bdir = path.join(root, 'templates/blocks');

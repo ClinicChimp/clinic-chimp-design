@@ -10,7 +10,6 @@
     "diff": "node scripts/visual-diff.mjs"
   },
   "dependencies": {
-    "@fontsource/geist": "^5.2.8",
     "@fontsource/instrument-sans": "^5.2.8",
     "@fontsource/newsreader": "^5.2.8",
     "@fontsource/poppins": "^5.2.7",

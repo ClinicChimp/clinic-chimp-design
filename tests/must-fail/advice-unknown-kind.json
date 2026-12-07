@@ -10,9 +10,23 @@
     "pages": [
       {
         "blocks": [
-          { "advice": [ { "kind": "tips", "heading": "What helps", "items": [ { "title": "Rest", "text": "Rest the foot." } ] } ] }
+          {
+            "advice": [
+              {
+                "kind": "tips",
+                "heading": "What helps",
+                "items": [
+                  {
+                    "title": "Rest",
+                    "text": "Rest the foot."
+                  }
+                ]
+              }
+            ]
+          }
         ]
       }
     ]
-  }
+  },
+  "_expect": "unknown advice kind \"tips\""
 }

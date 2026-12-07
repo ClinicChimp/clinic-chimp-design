@@ -1,0 +1,23 @@
+id: pmid-35272050
+pmid: '35272050'
+doi: 10.1016/j.joca.2022.01.014
+title: 'Effect of foot orthoses vs sham insoles on first metatarsophalangeal joint osteoarthritis symptoms: a randomized controlled trial.'
+authors:
+- Paterson KL
+- Hinman RS
+- Metcalf BR
+- McManus F
+- Jones SE
+journal: Osteoarthritis and cartilage
+year: 2022
+design: randomised controlled trial
+question_type: intervention
+nhmrc_level: II
+risk_of_bias: low
+risk_of_bias_tool: RoB 2
+population: Adults with first MTPJ osteoarthritis, Australia
+sample_size: 88
+status: current
+status_checked_on: '2026-12-04'
+date_added: '2026-12-04'
+summary: Prefabricated contoured foot orthoses were no better than flat sham insoles for pain at 12 weeks (mean difference -0.3 of 10, 95% CI -1.2 to 0.6) or any secondary outcome.

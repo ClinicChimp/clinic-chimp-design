@@ -1,0 +1,8 @@
+id: pmid-42202645-function
+source: pmid-42202645
+condition: toes.hallux.hallux-limitus-rigidus
+intervention: Orthoses and modified footwear
+comparator: Control or sham
+outcome: Foot Function Index
+direction: no difference
+effect_size: SMD -4.27 (-8.55 to 0.01), I squared 97%

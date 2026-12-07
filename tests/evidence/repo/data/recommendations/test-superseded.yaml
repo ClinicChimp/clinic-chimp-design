@@ -1,0 +1,16 @@
+# Made up for tests/must-fail/evidence-superseded-record.json. Not evidence.
+id: test-superseded
+condition: test.made-up
+statement: A made-up recommendation that a newer one replaced.
+strength: conditional
+certainty: low
+nhmrc_grade: C
+evidence_levels:
+  highest: II
+  sources: 1
+  counts:
+    II: 1
+findings:
+- pmid-35272050-pain
+approval:
+  status: superseded

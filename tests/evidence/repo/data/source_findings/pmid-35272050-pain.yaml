@@ -1,0 +1,9 @@
+id: pmid-35272050-pain
+source: pmid-35272050
+condition: toes.hallux.hallux-limitus-rigidus
+intervention: Prefabricated contoured foot orthoses
+comparator: Flat sham insoles
+outcome: Pain (NRS)
+direction: no difference
+effect_size: -0.3 (-1.2 to 0.6)
+follow_up: 12 weeks

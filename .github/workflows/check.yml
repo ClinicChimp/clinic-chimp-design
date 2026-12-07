@@ -32,11 +32,11 @@ jobs:
           BASE: ${{ github.base_ref }}
         run: |
           mkdir -p out/after out/before
-          for f in examples/*.json; do node scripts/render.mjs "$f" --out out/after > /dev/null; done
+          for f in examples/*.json; do node scripts/render.mjs "$f" --out out/after --evidence tests/evidence/repo > /dev/null; done
           git fetch -q --depth 1 origin "refs/heads/${BASE}:refs/remotes/origin/${BASE}"
           git worktree add -q base "origin/${BASE}"
           ln -s "$PWD/node_modules" base/node_modules
-          (cd base && for f in examples/*.json; do node scripts/render.mjs "$f" --out ../out/before > /dev/null || echo "base could not render $f"; done)
+          (cd base && for f in examples/*.json; do node scripts/render.mjs "$f" --out ../out/before --evidence tests/evidence/repo > /dev/null || echo "base could not render $f"; done)
           node scripts/visual-diff.mjs out/before out/after out/changed
           cat out/changed/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload changed pages

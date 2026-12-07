@@ -1,0 +1,48 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "audience": "clinician",
+  "slug": "clinic-chimp-clinical-reference-records",
+  "_note": "Clinician reference built from evidence records: each evidence item names a recommendation id, and the statement, levels, grade, certainty and numbered references come from the evidence repository (--evidence <path> or EVIDENCE_REPO). npm test renders it from the snapshot in tests/evidence/. These recommendations are drafts, so a final render refuses them until a Podiatrist approves them.",
+  "data": {
+    "eyebrow": "Clinical reference",
+    "title": "Hallux *rigidus*",
+    "subtitle": "Built from draft records in the evidence repository, not yet approved by a {profession}. It is not clinical advice.",
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "lead": true,
+            "paragraphs": [
+              "Each recommendation is followed by its NHMRC level of evidence, its NHMRC grade, its GRADE certainty and the references behind it. Every reference links to the paper, so the source is one click away from the PDF."
+            ]
+          },
+          {
+            "type": "evidence",
+            "heading": "Orthoses",
+            "items": [
+              {
+                "from": "hallux-rigidus-foot-orthoses"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "heading": "When to refer",
+            "items": [
+              {
+                "from": "hallux-rigidus-refer-for-fusion"
+              }
+            ]
+          },
+          {
+            "type": "references",
+            "heading": "References",
+            "from": "evidence"
+          }
+        ]
+      }
+    ]
+  }
+}

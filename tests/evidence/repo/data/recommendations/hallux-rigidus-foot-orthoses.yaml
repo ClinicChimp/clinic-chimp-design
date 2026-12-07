@@ -1,0 +1,35 @@
+id: hallux-rigidus-foot-orthoses
+condition: toes.hallux.hallux-limitus-rigidus
+statement: "Foot orthoses can relieve big toe joint pain caused by excessive plantar pressure. Arch contouring on its own was no better than a flat insole in one trial, so build in features that limit big toe joint dorsiflexion, such as a Morton's (rigid) extension, and consider a stiff-plated or forefoot rocker shoe alongside them."
+strength: conditional
+certainty: moderate
+nhmrc_grade: B
+evidence_levels:
+  highest: I
+  sources: 3
+  counts:
+    I: 2
+    II: 1
+  by_direction:
+    no difference:
+      I: 2
+      II: 1
+  question_types:
+  - intervention
+grade_domains:
+  starting_certainty: high
+  risk_of_bias: not serious
+  inconsistency: not serious
+  indirectness: not serious
+  imprecision: serious
+  publication_bias: undetected
+  upgraded_for: []
+grade_rationale: 'A low-risk-of-bias sham-controlled RCT (88 people) found no difference in pain or any secondary outcome at 12 weeks, rated moderate certainty in the 2024 Cochrane review. A 2026 meta-analysis found mechanical changes but no change in foot function. Downgraded for imprecision (single trial). Podiatrist review (Konrad, 2026-12-04): rigid (Morton''s) extensions and stiff-plated shoes reduce first MTPJ dorsiflexion, a forefoot rocker should be considered with orthoses, and pain from excessive plantar pressure can be relieved with foot orthoses. The statement was reworded from ''do not expect benefit'' to reflect this; the NHMRC grade B applies to the trial finding on arch contouring alone.'
+findings:
+- pmid-35272050-pain
+- pmid-38884172-orthoses
+- pmid-42202645-function
+approval:
+  status: draft
+last_reviewed: '2026-12-04'
+next_review_due: '2027-12-04'

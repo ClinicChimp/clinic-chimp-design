@@ -1,0 +1,23 @@
+id: pmid-38884172
+pmid: '38884172'
+doi: 10.1002/14651858.CD007809.pub3
+title: Non-surgical interventions for treating osteoarthritis of the big toe joint.
+authors:
+- Munteanu SE
+- Buldt A
+- Lithgow MJ
+- Cotchett M
+- Landorf KB
+journal: The Cochrane database of systematic reviews
+year: 2024
+design: systematic review
+question_type: intervention
+nhmrc_level: I
+risk_of_bias: low
+risk_of_bias_tool: AMSTAR 2
+population: Six RCTs (547 adults) of non-surgical care for big toe joint osteoarthritis (Cochrane review update)
+sample_size: 547
+status: current
+status_checked_on: '2026-12-04'
+date_added: '2026-12-04'
+summary: Moderate-certainty evidence from three single placebo or sham-controlled trials of no clinically important benefit from arch-contouring foot orthoses, shoe-stiffening inserts or a single hyaluronic acid injection at 12 weeks. No meta-analysis.

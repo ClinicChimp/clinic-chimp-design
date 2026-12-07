@@ -1,0 +1,13 @@
+# Made up for the must-fail tests (10.5555 is the DOI prefix reserved for examples). Not evidence.
+id: test-retracted
+doi: 10.5555/example.retracted
+title: A made-up trial that has been retracted.
+authors:
+- Sample A
+journal: Journal of Example Studies
+year: 2024
+design: randomised controlled trial
+nhmrc_level: II
+status: retracted
+date_added: '2026-12-07'
+summary: Made up for a test.

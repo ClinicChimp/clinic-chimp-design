@@ -69,8 +69,8 @@ Any block may take `heading` (one line) and `kicker` (a short line under it, on 
 | `cta` | The call to action band | Every flyer |
 | `statement` | Two to four short lines set large, the last in the brand colour (`lines`) | |
 | `swatches`, `specimen` | Colour chips and type samples, for style guides | |
-| `evidence` | Clinician documents only: each statement with its NHMRC level, grade, certainty and reference numbers as a quiet meta line (`items[{statement, level, grade, certainty, refs}]`) | Clinical reference "First-line care" |
-| `references` | Clinician documents only: numbered references, each linked to its DOI or PubMed record in the PDF (`items[{authors, year, title, journal, doi or pmid}]`) | Clinical reference "References" |
+| `evidence` | Clinician documents only: each statement with its NHMRC level, grade, certainty and reference numbers as a quiet meta line (`items[{statement, level, grade, certainty, refs}]`, or `items[{from: "<recommendation id>"}]` to build each item from the evidence repository; see Evidence records) | Clinical reference "First-line care" |
+| `references` | Clinician documents only: numbered references, each linked to its DOI or PubMed record in the PDF (`items[{authors, year, title, journal, doi or pmid}]`, or `"from": "evidence"` to list every source behind the record-built evidence items, numbered in order of first use) | Clinical reference "References" |
 
 Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
 
@@ -104,6 +104,25 @@ A content file lists advice in an advice group, which may stand anywhere a block
 - Every other kind makes its own block, in the order listed. Each entry also takes the section fields (`heading`, `kicker`, `eyebrow`, `label`, `divided`, `wide`); for a do and avoid pair the first entry's apply.
 - An unknown kind, or a field a kind does not take, fails the render and names the entry and the kinds allowed. `tests/must-fail/advice-unknown-kind.json` checks it.
 - Anything that is not advice (facts, chips, a split, an info note, the steps of a session) stays a plain block.
+
+### Evidence records
+
+Clinician `evidence` and `references` blocks can be built from the evidence repository (konradevjob/clinic-chimp-evidence) instead of typed by hand:
+
+```json
+{ "type": "evidence", "heading": "Orthoses", "items": [ { "from": "hallux-rigidus-foot-orthoses" } ] },
+{ "type": "references", "heading": "References", "from": "evidence" }
+```
+
+Each item takes the recommendation's statement, its NHMRC levels (from the sources behind it), its NHMRC grade and its GRADE certainty. The references block lists every source behind those findings (authors, year, title, journal and a DOI or PubMed link), numbered in order of first use, and each item's `refs` point at those numbers. Give the repository with `--evidence <path>` or `EVIDENCE_REPO` (a local checkout):
+
+```
+node scripts/render.mjs examples/clinic-chimp-clinical-reference-records.json --evidence ../clinic-chimp-evidence
+```
+
+- The render fails when a record is missing, superseded (its approval says so, or another recommendation `supersedes` it), or rests on a source whose `status` is `retracted`. A final render also refuses a recommendation that is not approved yet.
+- A document uses records for every evidence item or types them all, never a mix, so reference numbers cannot clash. Hand-typed documents work as before.
+- `npm test` reads the snapshot in `tests/evidence/repo` (real records copied from the evidence repository, plus made-up `test-*` records for the must-fail tests), and checks that `examples/clinic-chimp-clinical-reference-records.json` renders exactly as `tests/evidence/typed-twin.json`, the same document typed by hand.
 
 Images and icons are looked up next to the content file, then in `brands/<brand>/images/`, then in the shared library `images/` (icons in `icons/`).
 

@@ -6,6 +6,7 @@
 // Exit code 1 when a layout check fails: fix the content (shorter text, another page), never the styles.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 import Mustache from 'mustache';
+import { resolveEvidence } from './lib/evidence.mjs';
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = createRequire('/opt/node-tools/')('playwright')); }
@@ -100,6 +101,9 @@ data.audience = audience; data.forClinicians = audience === 'clinician';
 // References: numbered in order, each linked to its DOI, or else PubMed, so a clinician can open the paper from the PDF.
 const refLink = r => r.doi ? 'https://doi.org/' + r.doi : r.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/' : (typeof r.link === 'string' && /^https:\/\//.test(r.link) ? r.link : null);
 const eachBlock = (o, fn) => { if (Array.isArray(o)) return o.forEach(x => eachBlock(x, fn)); if (o && typeof o === 'object') { if (typeof o.type === 'string') fn(o); for (const v of Object.values(o)) eachBlock(v, fn); } };
+// Evidence records: {"from": "<recommendation id>"} items, read from --evidence <path> or EVIDENCE_REPO (scripts/lib/evidence.mjs).
+if (audience === 'clinician') resolveEvidence(data.pages || [], { repo: args.includes('--evidence') ? args[args.indexOf('--evidence') + 1] : process.env.EVIDENCE_REPO,
+  final: args.includes('--final') || path.relative(root, path.resolve(file)).split(path.sep)[0] === 'content' });
 eachBlock(data.pages || [], b => {
   if ((b.type === 'evidence' || b.type === 'references') && audience !== 'clinician') throw new Error(`The ${b.type} block is for clinician documents. Set "audience": "clinician", or say the evidence plainly for patients (docs/writing-guide.md).`);
   if (b.type === 'references') (b.items || []).forEach((r, i) => { r.n = i + 1; r.link = refLink(r); r.linkText = r.doi ? 'doi.org/' + r.doi : r.pmid ? 'PubMed ' + r.pmid : r.link; if (!r.link) throw new Error(`Reference ${i + 1} has no doi, pmid or https link`); });

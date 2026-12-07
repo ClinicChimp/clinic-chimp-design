@@ -62,7 +62,7 @@ A geometric chimp face: a round head, two ears, a face window cut from two brow 
 
 ## Patient and clinician documents (Konrad, 2026-12-06)
 
-Every document is for patients or for clinicians, and the two look like the same studio made them: the same grid, type and colour. Patient documents say evidence plainly and never show a level, a grade or a DOI (docs/writing-guide.md). Clinician references may be denser: each statement is followed by its level, grade, certainty and reference numbers as a quiet meta line in the brand's deep colour, never a coloured badge, and the document ends with numbered references whose DOI or PubMed links stay live in the PDF. The renderer enforces both.
+Every document is for patients or for clinicians, and the two look like the same studio made them: the same grid, type and colour. Patient documents never say how strong the research is and never show a level, a grade or a DOI; each claim carries a small superscript number instead, and a quiet numbered Harvard reference list sits at the foot of the last A4 page (above the closing field) or on a DL's back panel, in the smallest type style (docs/writing-guide.md, idea 03, 2026-12-07). Clinician references may be denser: each statement is followed by its level, grade, certainty and reference numbers as a quiet meta line in the brand's deep colour, never a coloured badge, and the document ends with numbered references whose DOI or PubMed links stay live in the PDF. The renderer enforces both.
 
 ## Colour
 

@@ -1,0 +1,19 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "must-fail-reference-without-citation",
+  "_note": "Must fail: the content lists a source (made up) that no text cites, so the reference list would carry a number nothing points to.",
+  "_expect": "no text cites",
+  "sources": {
+    "test-cited": { "authors": ["Sample A"], "year": 2025, "title": "A made-up study.", "journal": "Journal of Example Studies", "volume": 1, "pages": "1-9" },
+    "test-uncited": { "authors": ["Example B"], "year": 2024, "title": "Another made-up study.", "journal": "Journal of Example Studies" }
+  },
+  "data": {
+    "eyebrow": "Test",
+    "title": "Citation *check*",
+    "pages": [ { "blocks": [
+      { "type": "prose", "lead": true, "paragraphs": ["A made-up claim.{ref:test-cited}"] }
+    ] } ]
+  }
+}

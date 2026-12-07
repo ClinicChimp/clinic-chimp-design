@@ -1,5 +1,5 @@
 <!-- format: a4 | Patient handouts, A4 flyers, cost sheets and price lists. One or more pages of blocks.
-Fields: eyebrow, title, subtitle, cover{statement[], sub} (optional full-page cover, used by the graphic style), pages[{blocks[]}], cta{text, sub}, showLocations, badge (private|concession), footnote -->
+Fields: eyebrow, title, subtitle, cover{statement[], sub} (optional full-page cover, used by the graphic style), pages[{blocks[]}], cta{text, sub}, showLocations, badge (private|concession), footnote. Text may cite a source with {ref:<source id>}; the numbered references print at the foot of the last page. -->
 {{#cover}}<section class="cc-sheet cc-cover"><div class="cc-cover__field">{{> device}}</div><div class="cc-safe">
   <div class="cc-cover__top">{{> logos}}<span>{{eyebrow}}</span></div>
   <h1 class="cc-cover__statement">{{#statement}}<span>{{.}}</span>{{/statement}}</h1>
@@ -17,7 +17,7 @@ Fields: eyebrow, title, subtitle, cover{statement[], sub} (optional full-page co
   <div class="cc-masthead-rule"></div>
   {{/first}}
   {{#blocks}}{{> block}}{{/blocks}}
-  {{#last}}{{> closing}}{{/last}}
+  {{#last}}{{#citations}}{{> cites}}{{/citations}}{{> closing}}{{/last}}
   <div class="cc-folio"><span>{{docTitle}}</span><span>{{number}} / {{pageCount}}</span></div>
 </div></section>
 {{/pages}}

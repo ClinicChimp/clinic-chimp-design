@@ -1,0 +1,23 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-handout-citations",
+  "_note": "Test: numbered citations on a patient handout. Each claim is quoted from a recommendation in the evidence repository and cites a source behind it, read from tests/evidence/repo; the reference list prints at the foot of the last page in Harvard style. Not a sample.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Big toe *joint*",
+    "subtitle": "Numbered citations on a patient handout",
+    "cta": { "text": "Ask your {profession} which parts suit you." },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          { "type": "prose", "heading": "Orthoses", "paragraphs": ["Arch contouring on its own was no better than a flat insole in one trial.{ref:pmid-35272050}"] },
+          { "type": "prose", "heading": "Surgery", "paragraphs": ["Joint fusion clearly reduced walking pain at 12 months compared with waiting.{ref:pmid-42574728}"] }
+        ]
+      }
+    ]
+  }
+}

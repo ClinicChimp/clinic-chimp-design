@@ -1,0 +1,15 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "must-fail-citation-without-reference",
+  "_note": "Must fail: a claim cites a source that neither the content nor the evidence repository holds, so it would print a number with no reference.",
+  "_expect": "has no reference",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Citation *check*",
+    "pages": [ { "blocks": [
+      { "type": "prose", "lead": true, "paragraphs": ["A made-up claim.{ref:test-no-such-source}"] }
+    ] } ]
+  }
+}

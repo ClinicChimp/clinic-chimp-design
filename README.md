@@ -124,6 +124,19 @@ node scripts/render.mjs examples/clinic-chimp-clinical-reference-records.json --
 - A document uses records for every evidence item or types them all, never a mix, so reference numbers cannot clash. Hand-typed documents work as before.
 - `npm test` reads the snapshot in `tests/evidence/repo` (real records copied from the evidence repository, plus made-up `test-*` records for the must-fail tests), and checks that `examples/clinic-chimp-clinical-reference-records.json` renders exactly as `tests/evidence/typed-twin.json`, the same document typed by hand.
 
+### Citations on patient documents
+
+Patient material references each claim with a small superscript number and ends with a numbered reference list in Harvard style (authors, year, title, journal, volume, pages), never with a DOI, PubMed id, level or grade (idea 03; docs/writing-guide.md). Write the marker straight after the claim:
+
+```json
+"paragraphs": ["Arch contouring on its own was no better than a flat insole in one trial.{ref:pmid-35272050}"]
+```
+
+- The id is a source in the evidence repository (`data/sources/<id>.yaml`, read with `--evidence <path>` or `EVIDENCE_REPO`) or in the content file's own `"sources"` map (`{"<id>": {authors[], year, title, journal, volume, issue, pages}}`). The evidence repository does not record volume and pages yet, so those print only from a content file's own sources.
+- Sources are numbered in order of first use; citing one again reuses its number. A4 prints the list at the foot of the last page, just above the closing field; a DL prints it on the back panel. Business documents take no citations.
+- The render fails when a marker has no reference, a listed source is never cited, a cited source is retracted, or a number on the page and the list disagree. `tests/profiles/handout-citations.json` and `dl-citations.json` show both placements.
+- Clinician documents use the `evidence` and `references` blocks instead.
+
 Images and icons are looked up next to the content file, then in `brands/<brand>/images/`, then in the shared library `images/` (icons in `icons/`).
 
 ## Templates
@@ -183,7 +196,7 @@ Each pull request carries a `risk: low`, `risk: clinical` or `risk: structural` 
 
 - Never add styles to a template or to content. If a layout needs something new, add a block to `system/core.css` and `templates/blocks/` in its own PR so every document can use it.
 - Every document is written to `docs/writing-guide.md` and gets its editing pass.
-- Every handout, flyer and DL says who reads it: `"audience": "patient"` (the default for `a4` and `dl`) or `"clinician"`. Patient material never shows how evidence was graded; the renderer fails one that names NHMRC, GRADE, a level or grade, a certainty, a DOI or PubMed id, "et al." or a study design. `tests/must-fail/` holds documents that must be refused.
+- Every handout, flyer and DL says who reads it: `"audience": "patient"` (the default for `a4` and `dl`) or `"clinician"`. Patient material never says how strong the evidence is; it cites each claim with a numbered reference instead (see Citations on patient documents). Outside its reference list the renderer fails one that names NHMRC, GRADE, a level or grade, a certainty, a DOI or PubMed id, "et al." or a study design. `tests/must-fail/` holds documents that must be refused.
 - Every document meets the layout rules in `docs/design-brief.md` (no line under a coloured panel, no double lines, even box spacing, matching item and column lengths). The renderer checks them.
 - No patient details in this repository, ever. Photos of a patient need their consent and are kept out of the repository.
 - "myPod Podiatry" appears on clinic documents. "Clinic Chimp" is the platform.

@@ -7,6 +7,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 import Mustache from 'mustache';
 import { resolveEvidence } from './lib/evidence.mjs';
+import { resolveCitations, supHtml } from './lib/citations.mjs';
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = createRequire('/opt/node-tools/')('playwright')); }
@@ -102,8 +103,12 @@ data.audience = audience; data.forClinicians = audience === 'clinician';
 const refLink = r => r.doi ? 'https://doi.org/' + r.doi : r.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/' : (typeof r.link === 'string' && /^https:\/\//.test(r.link) ? r.link : null);
 const eachBlock = (o, fn) => { if (Array.isArray(o)) return o.forEach(x => eachBlock(x, fn)); if (o && typeof o === 'object') { if (typeof o.type === 'string') fn(o); for (const v of Object.values(o)) eachBlock(v, fn); } };
 // Evidence records: {"from": "<recommendation id>"} items, read from --evidence <path> or EVIDENCE_REPO (scripts/lib/evidence.mjs).
-if (audience === 'clinician') resolveEvidence(data.pages || [], { repo: args.includes('--evidence') ? args[args.indexOf('--evidence') + 1] : process.env.EVIDENCE_REPO,
-  final: args.includes('--final') || path.relative(root, path.resolve(file)).split(path.sep)[0] === 'content' });
+const evidenceRepo = args.includes('--evidence') ? args[args.indexOf('--evidence') + 1] : process.env.EVIDENCE_REPO;
+if (audience === 'clinician') resolveEvidence(data.pages || [], { repo: evidenceRepo, final: args.includes('--final') || path.relative(root, path.resolve(file)).split(path.sep)[0] === 'content' });
+// Numbered citations (patient documents): {ref:<source id>} markers in any text, with the reference list placed by the
+// template, A4 at the foot of the last page and a DL on its back panel (scripts/lib/citations.mjs).
+data.citations = resolveCitations(data, { local: doc.sources, repo: evidenceRepo, audience, template: doc.template });
+if (data.citations && doc.template === 'dl') { if (!data.back) throw new Error('A DL with citations needs a back panel for its references'); data.back.cites = data.citations; }
 eachBlock(data.pages || [], b => {
   if ((b.type === 'evidence' || b.type === 'references') && audience !== 'clinician') throw new Error(`The ${b.type} block is for clinician documents. Set "audience": "clinician", or say the evidence plainly for patients (docs/writing-guide.md).`);
   if (b.type === 'references') (b.items || []).forEach((r, i) => { r.n = i + 1; r.link = refLink(r); r.linkText = r.doi ? 'doi.org/' + r.doi : r.pmid ? 'PubMed ' + r.pmid : r.link; if (!r.link) throw new Error(`Reference ${i + 1} has no doi, pmid or https link`); });
@@ -202,7 +207,7 @@ brand.fontFamily = brand.font.family; brand.displayFamily = (brand.displayFont |
 brand.weightList = (brand.font.weights || [400, 700]).map(w => ({ weight: w, name: WEIGHT_NAMES[w] || String(w) }));
 const partials = {}; const bdir = path.join(root, 'templates/blocks');
 for (const f of fs.readdirSync(bdir)) partials[path.basename(f, '.html')] = fs.readFileSync(path.join(bdir, f), 'utf8');
-const body = Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand, clinic, user }, partials);
+const body = supHtml(Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand, clinic, user }, partials));
 
 const faces = [brand.font, ...(brand.displayFont ? [brand.displayFont] : [])];
 // A font is either a @fontsource package, or the clinic's own files in brands/<brand>/fonts ({ "files": { "400": "Name-Regular.woff2", "400italic": ... } }).
@@ -400,11 +405,18 @@ if (finalRender) { const text = (await page.evaluate(() => document.body.innerTe
     problems.push(`${field} is still the made-up default ("${value.trim()}"); add it to the clinic's profile or leave it out`); }
 // Patient material never shows how the evidence was graded (Konrad, 2026-12-06): it may say research supports
 // the advice, in plain words, but a level, a grade or a DOI means nothing to a patient. docs/writing-guide.md.
-if (audience === 'patient') { const text = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+// Citations: every superscript number has a reference in the list, and every reference is cited at least once.
+{ const { cited, listed } = await page.evaluate(() => ({ cited: [...document.querySelectorAll('.cc-cite')].map(e => e.textContent.trim()), listed: [...document.querySelectorAll('.cc-cites > li')].map(e => e.dataset.n) }));
+  const noRef = [...new Set(cited)].filter(n => !listed.includes(n)); const noMark = listed.filter(n => !cited.includes(n));
+  if (noRef.length) problems.push(`citation ${noRef.join(', ')} has no reference in the list on the page`);
+  if (noMark.length) problems.push(`reference ${noMark.join(', ')} is listed but no claim on the page cites it`);
+  if (/\{ref:/.test(await page.evaluate(() => document.body.innerText))) problems.push('a citation marker {ref:...} was left unresolved on the page'); }
+// The patient reference list is the one place a journal and a paper's own title may appear; the rest is checked.
+if (audience === 'patient') { const text = (await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('.cc-cites').forEach(e => e.remove()); document.documentElement.appendChild(c); const t = c.innerText; c.remove(); return t; })).replace(/\s+/g, ' ');
   const JARGON = [[/\bNHMRC\b/, 'NHMRC'], [/\bGRADE\b/, 'GRADE'], [/\bLevel (I{1,3}|IV)(-[123])?\b/i, 'an evidence level'], [/\bgrade [A-D]\b/i, 'an evidence grade'],
     [/\b(very low|low|moderate|high) certainty\b/i, 'a GRADE certainty'], [/doi\.org|\bdoi:/i, 'a DOI'], [/\bPMID\b|PubMed/i, 'a PubMed id'], [/\bet al\b/i, '"et al."'],
     [/\bRCTs?\b|randomi[sz]ed controlled/i, 'a study design'], [/meta-analys[ie]s|systematic review/i, 'a study design']];
-  for (const [re, what] of JARGON) { const m = text.match(re); if (m) problems.push(`patient material names ${what} ("${m[0]}"). Say it plainly, for example "Good research supports this", or set "audience": "clinician" (docs/writing-guide.md)`); } }
+  for (const [re, what] of JARGON) { const m = text.match(re); if (m) problems.push(`patient material names ${what} ("${m[0]}"). Patients are never told how strong the research is: reference the claim with a {ref:<source id>} marker instead, or set "audience": "clinician" (docs/writing-guide.md)`); } }
 await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true });
 // Clinician references must stay clickable in the PDF: count the link annotations against the references.
 const refCount = await page.locator('.cc-refs a[href]').count();

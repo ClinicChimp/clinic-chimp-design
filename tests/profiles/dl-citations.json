@@ -1,0 +1,85 @@
+{
+  "template": "dl",
+  "audience": "patient",
+  "slug": "test-dl-citations",
+  "_note": "Test: numbered citations on a DL. The claim is quoted from a recommendation in the evidence repository and cites the source behind it (tests/evidence/repo); the reference list prints on the back panel. \"sparse\": true as in dl-bare. Not a sample.",
+  "clinic": {
+    "address": null,
+    "address2": null,
+    "phone": null,
+    "fax": null,
+    "email": null,
+    "website": null,
+    "abn": null,
+    "tagline": null
+  },
+  "data": {
+    "title": "Heel *pain*",
+    "flap": {
+      "heading": "Right for you?",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Your {profession} checks what is causing the pain before suggesting a plan."
+          ]
+        }
+      ]
+    },
+    "back": {
+      "heading": "Find us",
+      "blocks": [
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Ask at reception to book a visit."
+          ]
+        },
+        {
+          "type": "prose",
+          "paragraphs": [
+            "Arch contouring on its own was no better than a flat insole in one trial.{ref:pmid-35272050}"
+          ]
+        }
+      ],
+      "contact": true
+    },
+    "inside": [
+      {
+        "heading": "What it is",
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "Heel pain usually settles slowly, over three to six months."
+            ]
+          }
+        ]
+      },
+      {
+        "tone": "deep",
+        "heading": "What helps",
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "Supportive shoes, stretches before your first steps, and changing the load rather than stopping."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "When to call",
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "If the pain wakes you at night, or comes with swelling or numbness."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sparse": true
+}

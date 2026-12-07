@@ -15,7 +15,7 @@
             "type": "prose",
             "lead": true,
             "paragraphs": [
-              "Each recommendation is followed by its NHMRC level of evidence, its NHMRC grade, its GRADE certainty and the references behind it. Every reference links to the paper, so the source is one click away from the PDF."
+              "Each recommendation is followed by its NHMRC level, NHMRC grade, GRADE certainty and references. Every reference links to its paper from the PDF."
             ]
           },
           {

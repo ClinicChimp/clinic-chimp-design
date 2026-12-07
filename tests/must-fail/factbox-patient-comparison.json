@@ -1,0 +1,38 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-factbox-dummy",
+  "_note": "Test: patient material shows the treatment's figure alone; a placebo or dummy comparison is for clinician material (Konrad, 2026-12-07).",
+  "_expect": "figure alone",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Test",
+    "cta": {
+      "text": "Test."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "factbox",
+            "outcome": "Test outcome{ref:pmid-17062050}",
+            "groups": [
+              {
+                "label": "With treatment",
+                "n": 6,
+                "of": 10
+              },
+              {
+                "label": "With a dummy",
+                "n": 1,
+                "of": 6
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

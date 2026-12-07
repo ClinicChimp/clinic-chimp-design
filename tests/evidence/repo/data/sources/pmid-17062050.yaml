@@ -1,0 +1,23 @@
+id: pmid-17062050
+pmid: '17062050'
+doi: 10.1111/j.1468-3083.2006.01807.x
+title: 'Efficacy and safety of a new single-dose terbinafine 1% formulation in patients with tinea pedis (athlete''s foot): a randomized, double-blind, placebo-controlled study.'
+authors:
+- Ortonne JP
+- Korting HC
+- Viguie-Vallanet C
+- Larnier C
+- Savaluny E
+journal: Journal of the European Academy of Dermatology and Venereology
+year: 2006
+design: randomised controlled trial
+question_type: intervention
+nhmrc_level: II
+risk_of_bias: some concerns
+risk_of_bias_tool: RoB 2
+population: Adults with confirmed tinea pedis in France and Germany (54 centres)
+sample_size: 273
+status: current
+status_checked_on: '2026-12-04'
+date_added: '2026-12-04'
+summary: One application of terbinafine 1% film-forming solution gave effective treatment in 63% at 6 weeks against 17% with placebo (mycological cure 72% v 21%). Recurrence by 3 months was 12.5% of those treated effectively. Industry funded.

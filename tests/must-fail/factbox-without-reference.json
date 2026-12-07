@@ -1,0 +1,33 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-factbox-noref",
+  "_note": "Test: a fact box on patient material must cite where its numbers come from.",
+  "_expect": "without a reference",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Test",
+    "cta": {
+      "text": "Test."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "factbox",
+            "outcome": "Test outcome",
+            "groups": [
+              {
+                "label": "A",
+                "n": 3,
+                "of": 10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

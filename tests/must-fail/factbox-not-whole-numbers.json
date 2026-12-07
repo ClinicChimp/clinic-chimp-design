@@ -1,0 +1,33 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-factbox-share",
+  "_note": "Test: a fact box takes whole numbers as the finding states them, never shares or percentages to work out.",
+  "_expect": "whole numbers",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Test",
+    "cta": {
+      "text": "Test."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "factbox",
+            "outcome": "Test outcome{ref:pmid-17062050}",
+            "groups": [
+              {
+                "label": "A",
+                "n": 0.63,
+                "of": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

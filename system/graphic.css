@@ -336,3 +336,6 @@ body:not(.cc-proof) .cc-split:not(:has(img)){grid-template-columns:1fr}
 /* section headings sit on a subtle shaded panel that fades down the section, so sections read as units without lines (Konrad, 2026-12-03) */
 .cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head{position:relative;isolation:isolate}
 .cc-sheet:not(.cc-sheet--compact) .cc-block--headed:not(.cc-block--wide)>.cc-block__head::before{content:"";position:absolute;z-index:-1;left:-5mm;right:0;top:-4.2mm;bottom:-4mm;border-radius:0;background:linear-gradient(180deg,var(--tint) 0%,color-mix(in srgb,var(--tint) 45%,transparent) 55%,transparent 100%)}
+/* Large print (idea 44): headings sit above their text, as a wide section does, because a 24 pt heading does not fit the hanging column. */
+.cc-large .cc-block--headed{display:flex;flex-direction:column;gap:4mm}
+.cc-large .cc-steps,.cc-large .cc-features,.cc-large .cc-actions{grid-template-columns:1fr!important}

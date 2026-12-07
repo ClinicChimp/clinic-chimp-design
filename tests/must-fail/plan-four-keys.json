@@ -1,0 +1,57 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-plan-four",
+  "_note": "Test: the Your plan box takes at most three key lines.",
+  "_expect": "at most three",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Test",
+    "cta": {
+      "text": "Test."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "advice": [
+              {
+                "kind": "do",
+                "key": "One",
+                "items": [
+                  "Test one"
+                ]
+              },
+              {
+                "kind": "avoid",
+                "key": "Two",
+                "items": [
+                  "Test two"
+                ]
+              },
+              {
+                "kind": "self-care",
+                "key": "Three",
+                "items": [
+                  {
+                    "title": "T",
+                    "text": "T."
+                  }
+                ]
+              },
+              {
+                "kind": "about",
+                "key": "Four",
+                "paragraphs": [
+                  "Test."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

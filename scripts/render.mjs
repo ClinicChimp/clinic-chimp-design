@@ -7,7 +7,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 import Mustache from 'mustache';
 import { resolveEvidence } from './lib/evidence.mjs';
-import { resolveCitations, supHtml } from './lib/citations.mjs';
+import { resolveCitations, supHtml, OPEN } from './lib/citations.mjs';
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = createRequire('/opt/node-tools/')('playwright')); }
@@ -34,8 +34,9 @@ for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i ==
 const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
   'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alerts', 'alertCount', 'hasAlerts',
-  'statement', 'level', 'grade', 'certainty', 'refs', 'authors', 'year', 'journal', 'doi', 'pmid', 'link', 'linkText', 'n'];
-const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen', 'evidence', 'references'];
+  'statement', 'level', 'grade', 'certainty', 'refs', 'authors', 'year', 'journal', 'doi', 'pmid', 'link', 'linkText', 'n',
+  'grid', 'outcome', 'of', 'dots', 'emergency', 'head', 'cell', 'on'];
+const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen', 'evidence', 'references', 'plan', 'options', 'factbox'];
 const prep = (o, inBlock) => {
   if (Array.isArray(o)) return o.forEach(x => prep(x, inBlock));
   if (!o || typeof o !== 'object') return;
@@ -59,15 +60,24 @@ const data = structuredClone(doc.data);
 // blocks (or as one side of a pair) becomes the fixed part for each kind, so the same advice always looks the same.
 // do and avoid next to each other share one actions row; get-help in a group with them joins that row's alerts.
 const blockKinds = JSON.parse(fs.readFileSync(path.join(root, 'system/block-kinds.json'), 'utf8'));
+const planLines = [];
 const adviceBlocks = (group, where) => {
   if (!Array.isArray(group.advice) || !group.advice.length) throw new Error(`${where}: "advice" must be a list of entries, each with a "kind"`);
   const extra = Object.keys(group).filter(k => k !== 'advice' && k[0] !== '_'); if (extra.length) throw new Error(`${where}: an advice group takes only "advice"; put ${extra.join(', ')} on an entry`);
   const out = []; let actions = null; const kinds = Object.keys(blockKinds.kinds);
   const hasActions = group.advice.some(e => e && ['do', 'avoid'].includes(e.kind));
-  group.advice.forEach((e, i) => {
+  // Fixed reading order (idea 42): entries are set by kind in blockKinds.order, get-help most urgent first (idea 45),
+  // whatever order they were picked in. The sort is stable, so entries of one kind keep their given order.
+  const levels = Object.keys(blockKinds.urgency);
+  const rankOf = e => blockKinds.order.indexOf(e && e.kind) * 10 + (e && e.kind === 'get-help' && e.urgency ? levels.indexOf(e.urgency) : levels.length);
+  const entries = group.advice.map((e, i) => ({ e, i })).sort((a, b) => rankOf(a.e) - rankOf(b.e));
+  entries.forEach(({ e, i }) => {
     const at = `${where}, advice entry ${i + 1}`; const def = blockKinds.kinds[e && e.kind];
     if (!def) throw new Error(`${at}: unknown advice kind "${e && e.kind}". Use one of: ${kinds.join(', ')} (system/block-kinds.json)`);
-    const allowed = ['kind', ...blockKinds.section, ...def.fields];
+    if ('key' in e) { if (typeof e.key !== 'string' || !e.key.trim()) throw new Error(`${at}: "key" is the short line for the Your plan box, a non-empty string`); planLines.push({ text: e.key.trim(), at }); }
+    if ('urgency' in e && !levels.includes(e.urgency)) throw new Error(`${at}: unknown urgency "${e.urgency}". Use one of: ${levels.join(', ')}`);
+    if (e.urgency && 'label' in e) throw new Error(`${at}: an entry with an urgency takes its fixed heading ("${blockKinds.urgency[e.urgency]}"), so leave out "label"`);
+    const allowed = ['kind', 'key', ...blockKinds.section, ...def.fields];
     const bad = Object.keys(e).filter(k => !allowed.includes(k) && k[0] !== '_'); if (bad.length) throw new Error(`${at}: a ${e.kind} entry does not take ${bad.join(', ')}. It takes ${[...def.fields, ...blockKinds.section].join(', ')}`);
     const section = Object.fromEntries(blockKinds.section.filter(k => k in e && !(e.kind === 'get-help' && k === 'label')).map(k => [k, e[k]]));
     if (def.part === 'actions') {
@@ -75,11 +85,11 @@ const adviceBlocks = (group, where) => {
       for (const [k, v] of Object.entries(section)) actions[k] ??= v;
       actions[def.slot] = Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]]));
     } else if (e.kind === 'get-help') {
-      const alert = { label: e.label || def.defaultLabel, paragraphs: e.paragraphs || [] };
+      const alert = { label: e.urgency ? blockKinds.urgency[e.urgency] : e.label || def.defaultLabel, paragraphs: e.paragraphs || [], level: e.urgency || null, emergency: e.urgency === 'emergency' };
       if (!alert.paragraphs.length) throw new Error(`${at}: a get-help entry needs "paragraphs" saying exactly what to look for`);
       if (hasActions && actions) (actions.alerts ||= []).push(alert);
       else if (hasActions) throw new Error(`${at}: list get-help after the do and avoid entries it belongs with`);
-      else { actions = null; out.push({ type: def.part, kind: def.callout, ...section, label: alert.label, paragraphs: alert.paragraphs }); }
+      else { actions = null; out.push({ type: def.part, kind: alert.emergency ? 'emergency' : def.callout, ...section, label: alert.label, paragraphs: alert.paragraphs }); }
     } else { actions = null; out.push({ type: def.part, ...section, ...Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]])) }); }
   });
   return out;
@@ -93,6 +103,13 @@ const expandAdvice = (o, where) => {
   }
 };
 expandAdvice(data, 'data');
+// Your plan (idea 43): up to three entries marked "key" give one short line each, in reading order, in a box at the
+// top of page 1, so the actions come first for readers with low health literacy.
+if (planLines.length) {
+  if (!Array.isArray(data.pages) || !data.pages.length || !Array.isArray(data.pages[0].blocks)) throw new Error(`${planLines[0].at}: "key" (the Your plan box) is for A4 handouts with pages`);
+  if (planLines.length > 3) throw new Error(`${planLines.length} entries are marked "key"; the Your plan box takes at most three (${planLines.slice(3).map(l => l.at).join('; ')})`);
+  data.pages[0].blocks.unshift({ type: 'plan', items: planLines.map(l => l.text) });
+}
 // Who reads it (Konrad, 2026-12-06). Patient material says evidence plainly; clinician material names each claim's
 // NHMRC level and grade and links its source. Handouts and DLs are for patients unless they say otherwise.
 const AUDIENCES = ['patient', 'clinician'];
@@ -110,6 +127,33 @@ if (audience === 'clinician') resolveEvidence(data.pages || [], { repo: evidence
 data.citations = resolveCitations(data, { local: doc.sources, repo: evidenceRepo, audience, template: doc.template });
 if (data.citations && doc.template === 'dl') { if (!data.back) throw new Error('A DL with citations needs a back panel for its references'); data.back.cites = data.citations; }
 eachBlock(data.pages || [], b => {
+  // Options grid (idea 29): two or three options as columns, the same questions as rows, so the trade-offs sit side by
+  // side (IPDAS: options described in a balanced way). One CSS grid, so a row is as tall as its tallest cell in every column.
+  if (b.type === 'options') {
+    const rows = b.rows, items = b.items;
+    if (!Array.isArray(rows) || !rows.length || !rows.every(r => typeof r === 'string' && r.trim())) throw new Error('An options block needs "rows": the questions every option answers, such as "What it is" or "Downsides"');
+    if (!Array.isArray(items) || items.length < 2 || items.length > 3) throw new Error('An options block compares two or three options ("items")');
+    items.forEach((o, k) => { if (!o || !o.title || !Array.isArray(o.cells) || o.cells.length !== rows.length) throw new Error(`Option ${k + 1} ("${o && o.title}") needs a title and one cell for each of the ${rows.length} rows`);
+      if (o.cells.some(c => typeof c !== 'string' || !c.trim())) throw new Error(`Option ${k + 1} ("${o.title}") has an empty cell; every option answers every row, the same questions for each (IPDAS)`); });
+    b.cols = items.length;
+    b.grid = [...items.map(o => ({ head: true, text: o.title })),
+      ...rows.flatMap((r, ri) => [{ label: true, text: r }, ...items.map(o => ({ cell: true, text: o.cells[ri] }))])];
+  }
+  // Fact box (idea 30): one outcome as "n in N" with a row of N marks. The numbers are typed from a finding that
+  // states them, never worked out here, and patient material must cite where they came from. Patient material shows the
+  // treatment's figure alone (Konrad, 2026-12-07: no "compared with a dummy" line for patients); clinician material
+  // may add the comparison group beside it.
+  if (b.type === 'factbox') {
+    if (!b.outcome || typeof b.outcome !== 'string') throw new Error('A factbox needs "outcome": the one result it shows, such as "Clear at 6 weeks"');
+    const most = audience === 'clinician' ? 2 : 1;
+    if (!Array.isArray(b.groups) || b.groups.length < 1 || b.groups.length > most) throw new Error(audience === 'clinician' ? 'A clinician factbox shows one group, or two to compare (such as the treatment and placebo)' : 'A patient factbox shows the treatment\'s figure alone ("groups" with one entry). Leave the placebo or dummy comparison to clinician material');
+    b.groups.forEach((g, k) => { const at = `factbox group ${k + 1} ("${g && g.label}")`;
+      if (!g || !g.label) throw new Error(`${at} needs a label`);
+      if (!Number.isInteger(g.n) || !Number.isInteger(g.of) || g.n < 0 || g.of < 1 || g.n > g.of || g.of > 20) throw new Error(`${at}: "n" and "of" are whole numbers as the finding states them (n of up to 20 people), with n no more than of; the renderer never works them out`);
+      g.value = `${g.n} in ${g.of}`; g.dots = Array.from({ length: g.of }, (_, d) => ({ on: d < g.n })); });
+    if (audience === 'patient' && !JSON.stringify(b).includes(OPEN)) throw new Error(`The factbox "${b.outcome}" gives numbers without a reference: cite the source they come from with {ref:<source id>}`);
+  }
+  if (b.type === 'plan' && b.items.some(t => t.length > 70)) throw new Error(`A Your plan line is over 70 characters ("${b.items.find(t => t.length > 70)}"); keep each to one short line`);
   if ((b.type === 'evidence' || b.type === 'references') && audience !== 'clinician') throw new Error(`The ${b.type} block is for clinician documents. Set "audience": "clinician", or say the evidence plainly for patients (docs/writing-guide.md).`);
   if (b.type === 'references') (b.items || []).forEach((r, i) => { r.n = i + 1; r.link = refLink(r); r.linkText = r.doi ? 'doi.org/' + r.doi : r.pmid ? 'PubMed ' + r.pmid : r.link; if (!r.link) throw new Error(`Reference ${i + 1} has no doi, pmid or https link`); });
 });
@@ -207,7 +251,7 @@ brand.fontFamily = brand.font.family; brand.displayFamily = (brand.displayFont |
 brand.weightList = (brand.font.weights || [400, 700]).map(w => ({ weight: w, name: WEIGHT_NAMES[w] || String(w) }));
 const partials = {}; const bdir = path.join(root, 'templates/blocks');
 for (const f of fs.readdirSync(bdir)) partials[path.basename(f, '.html')] = fs.readFileSync(path.join(bdir, f), 'utf8');
-const body = supHtml(Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand, clinic, user }, partials));
+const renderBody = () => supHtml(Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand, clinic, user }, partials));
 
 const faces = [brand.font, ...(brand.displayFont ? [brand.displayFont] : [])];
 // A font is either a @fontsource package, or the clinic's own files in brands/<brand>/fonts ({ "files": { "400": "Name-Regular.woff2", "400italic": ... } }).
@@ -221,21 +265,53 @@ const duo = [vars.deep, vars['brand-deep'] || vars.brand, mix(vars.brand, '#FFFF
 const table = ch => duo.map(c => (c[ch] / 255).toFixed(3)).join(' ');
 const duotoneSvg = `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="cc-duotone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="linear" slope="1.12" intercept="-.04"/><feFuncG type="linear" slope="1.12" intercept="-.04"/><feFuncB type="linear" slope="1.12" intercept="-.04"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="${table(0)}"/><feFuncG type="table" tableValues="${table(1)}"/><feFuncB type="table" tableValues="${table(2)}"/></feComponentTransfer></filter></svg>`;
 const W = fmt.width + 2 * fmt.bleed, H = fmt.height + 2 * fmt.bleed;
-const html = `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>${doc.slug}</title><style>
+// Large print (idea 44): a format with "textBody" sets body text at that size and scales every other text size with it,
+// from the same content. Text up to 12 pt is scaled to match the body and never below it; display type grows by a third.
+const styleCss = [path.join(root, 'system/core.css'), path.join(root, 'system', styleName + '.css'), path.join(root, 'system', doc.template + '.css')].filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
+const bodyPt = parseFloat([...styleCss.matchAll(/--t-body:\s*([\d.]+)pt/g)].pop()?.[1] || '9.4');
+const scalePt = v => { const n = parseFloat(v); return n <= 12 ? Math.max(fmt.textBody, n * fmt.textBody / bodyPt) : n * 4 / 3; };
+const sizedCss = fmt.textBody ? styleCss.replace(/(font-size:\s*|--t-[a-z0-9-]+:\s*)([\d.]+)pt/g, (m, k, v) => k + scalePt(v).toFixed(2) + 'pt') : styleCss;
+const makeHtml = () => `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>${data.docTitle || doc.slug}</title><style>
 ${fonts}
 @page{size:${W}mm ${H}mm;margin:0}
 :root{--trim-w:${fmt.width}mm;--trim-h:${fmt.height}mm;--bleed:${fmt.bleed}mm;--margin:${fmt.margin}mm}
-${fs.readFileSync(path.join(root, 'system/core.css'), 'utf8')}
-${fs.readFileSync(path.join(root, 'system', styleName + '.css'), 'utf8')}
-${fs.existsSync(path.join(root, 'system', doc.template + '.css')) ? fs.readFileSync(path.join(root, 'system', doc.template + '.css'), 'utf8') : ''}
+${sizedCss}
 ${brandCss}
-</style></head><body class="cc-style-${styleName}${proof ? ' cc-proof' : ''}">${duotoneSvg}${body}</body></html>`;
+</style></head><body class="cc-style-${styleName}${fmt.textBody ? ' cc-large' : ''}${proof ? ' cc-proof' : ''}">${duotoneSvg}${renderBody()}</body></html>`;
+let html = makeHtml();
 
 fs.mkdirSync(outDir, { recursive: true });
 const base = path.join(outDir, doc.slug);
-fs.writeFileSync(base + '.html', html);
 const browser = await chromium.launch(); const page = await browser.newPage({ deviceScaleFactor: 2 });
 await page.setContent(html, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready);
+// How full each A4 page is, and how tall each block (idea 28): the renderer never shrinks type or squeezes margins, so
+// the builder shows this and the clinician chooses what to leave out. fill = space used / space available (over 1 overflows).
+// Parts are measured at their natural height: in an overfull page the flex column would squeeze the masthead instead.
+const measure = () => page.evaluate(() => { const st = document.createElement('style'); st.textContent = '.cc-safe>*{flex-shrink:0!important}.cc-safe>.cc-end,.cc-safe>.cc-cites,.cc-safe>.cc-block--statement{margin-top:0!important}'; document.head.appendChild(st);
+  const out = [...document.querySelectorAll('.cc-sheet:not(.cc-cover)')].map(s => {
+  const safe = s.querySelector('.cc-safe'); if (!safe) return null; const r = safe.getBoundingClientRect(); const cs = getComputedStyle(safe);
+  const top = r.top + parseFloat(cs.paddingTop), bottom = r.bottom - parseFloat(cs.paddingBottom);
+  const kids = [...safe.children].filter(k => !k.matches('.cc-folio, .cc-device') && getComputedStyle(k).position !== 'absolute' && k.getBoundingClientRect().height);
+  // Where the content would end with nothing pushed to the foot (the closing field and references lose margin-top: auto
+  // while measuring). A part that bleeds past the margin on purpose (the closing field) counts only down to the margin.
+  const used = kids.length ? Math.max(...kids.map(k => k.getBoundingClientRect().bottom - Math.max(0, -parseFloat(getComputedStyle(k).marginBottom)))) - top : 0;
+  const mm = px => Math.round(px / 3.7795 * 10) / 10;
+  return { fill: Math.round(used / (bottom - top) * 100) / 100, available_mm: mm(bottom - top), used_mm: mm(used),
+    blocks: [...safe.querySelectorAll(':scope > .cc-block')].map(b => ({ type: [...b.classList].find(c => /^cc-block--(?!headed|divided|wide)/.test(c))?.slice(10) || null, heading: (b.querySelector(':scope > .cc-block__head .cc-h2')?.innerText || '').replace(/^\d+\s*/, '').trim() || null, height_mm: mm(b.getBoundingClientRect().height) })) };
+}).filter(Boolean); st.remove(); return out; });
+// Reflow (a format with "reflow", such as large print): a page that overflows hands its last block to the next page,
+// a new one if needed, until every page fits. A single block taller than a page stays, and the layout check reports it.
+if (fmt.reflow && Array.isArray(data.pages)) for (let pass = 0; pass < 40; pass++) {
+  const fills = await measure(); const over = fills.findIndex((f, k) => f.fill > 1 && (data.pages[k]?.blocks || []).length > 1);
+  if (over < 0) break;
+  const moved = data.pages[over].blocks.pop(); if (!data.pages[over + 1]) data.pages.push({ blocks: [], hasBlocks: true });
+  data.pages[over + 1].blocks.unshift(moved);
+  data.pages.forEach((pg, k) => { pg.first = k === 0; pg.last = k === data.pages.length - 1; pg.number = k + 1; pg.pageCount = data.pages.length; });
+  html = makeHtml(); await page.setContent(html, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready);
+}
+fs.writeFileSync(base + '.html', html);
+const pageFill = await measure();
+const overfull = pageFill.map((f, k) => [k + 1, f.fill]).filter(([, f]) => f > 1.05);
 // The DL cover title is set as large as its panel allows (each line on one line, at most 72 pt).
 await page.evaluate(() => { for (const h of document.querySelectorAll('.dl-panel--cover .cc-cover-title')) { let pt = 72;
   const fits = () => [h, ...h.querySelectorAll('em')].every(e => e.scrollWidth <= e.clientWidth + .5);
@@ -309,11 +385,13 @@ const problems = await page.evaluate((sparse) => {
     // Numbered blocks and feature lists: every item has the same number of heading lines and of text lines.
     const lh = el => { const cs = getComputedStyle(el); let v = parseFloat(cs.lineHeight); if (isNaN(v)) v = parseFloat(cs.fontSize) * 1.4; else if (v < 4) v *= parseFloat(cs.fontSize); return v; };
     const lines = el => el ? Math.round(el.getBoundingClientRect().height / lh(el)) : 0;
-    for (const set of s.querySelectorAll('.cc-steps, .cc-features')) { const items = [...set.querySelectorAll(':scope > li, :scope > .cc-feature')]; if (items.length < 2) continue;
+    // Compared within each row only: items stacked in one column (large print) need not match.
+    for (const set0 of s.querySelectorAll('.cc-steps, .cc-features')) { const rows = {}; for (const it of set0.querySelectorAll(':scope > li, :scope > .cc-feature')) (rows[Math.round(it.getBoundingClientRect().top / 4)] ||= []).push(it);
+      for (const items of Object.values(rows)) { if (items.length < 2) continue; const set = set0;
       const h = new Set(items.map(it => lines(it.querySelector('.cc-h3')))), b = new Set(items.map(it => lines(it.querySelector('p'))));
       const name = (set.querySelector('.cc-h3')?.innerText || '').trim().slice(0, 30);
       if (h.size > 1) out.push(`page ${i + 1}: headings in "${name}..." run to different numbers of lines (${[...h].join(', ')}); make them match`);
-      if (b.size > 1) out.push(`page ${i + 1}: text under "${name}..." runs to different numbers of lines (${[...b].join(', ')}); make every item the same length`); }
+      if (b.size > 1) out.push(`page ${i + 1}: text under "${name}..." runs to different numbers of lines (${[...b].join(', ')}); make every item the same length`); } }
     for (const set of s.querySelectorAll('.cc-facts')) { const items = [...set.querySelectorAll('.cc-fact')]; if (items.length < 2) continue;
       const v = new Set(items.map(it => lines(it.querySelector('.cc-fact__value')))), n = new Set(items.map(it => lines(it.querySelector('.cc-fact__note'))));
       if (v.size > 1 || n.size > 1) out.push(`page ${i + 1}: the facts row "${(items[0].innerText || '').trim().slice(0, 25)}..." has values or notes of different lengths; make them match`); }
@@ -417,7 +495,10 @@ if (audience === 'patient') { const text = (await page.evaluate(() => { const c 
     [/\b(very low|low|moderate|high) certainty\b/i, 'a GRADE certainty'], [/doi\.org|\bdoi:/i, 'a DOI'], [/\bPMID\b|PubMed/i, 'a PubMed id'], [/\bet al\b/i, '"et al."'],
     [/\bRCTs?\b|randomi[sz]ed controlled/i, 'a study design'], [/meta-analys[ie]s|systematic review/i, 'a study design']];
   for (const [re, what] of JARGON) { const m = text.match(re); if (m) problems.push(`patient material names ${what} ("${m[0]}"). Patients are never told how strong the research is: reference the claim with a {ref:<source id>} marker instead, or set "audience": "clinician" (docs/writing-guide.md)`); } }
-await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true });
+for (const [pg, f] of overfull) problems.push(`page ${pg} is ${Math.round(f * 100)}% full, so its parts are squeezed; leave out an optional block or move one to another page (the report lists each block's height)`);
+// Tagged PDF with an outline (idea 44), so screen readers get headings, lists and reading order from the same render.
+await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true, tagged: true, outline: true });
+if (!/\/StructTreeRoot/.test(fs.readFileSync(base + '.pdf', 'latin1'))) problems.push('the PDF has no tags (StructTreeRoot), so a screen reader cannot read it in order');
 // Clinician references must stay clickable in the PDF: count the link annotations against the references.
 const refCount = await page.locator('.cc-refs a[href]').count();
 if (refCount) { const pdf = fs.readFileSync(base + '.pdf', 'latin1'); const links = (pdf.match(/\/URI\s*\(https:\/\/(doi\.org|pubmed\.ncbi\.nlm\.nih\.gov)/g) || []).length;
@@ -425,6 +506,9 @@ if (refCount) { const pdf = fs.readFileSync(base + '.pdf', 'latin1'); const link
 let n = 0; for (const s of await page.locator('.cc-sheet').all()) { const b = await s.boundingBox(); const y = Math.ceil(b.y);
   await page.screenshot({ path: `${base}-p${++n}.png`, clip: { x: Math.round(b.x), y, width: Math.floor(b.width), height: Math.floor(b.y + b.height) - y }, fullPage: true }); }
 await browser.close();
+// The render report (idea 28): page fill, block heights and the problems, as JSON beside the PDF for the builder.
+fs.writeFileSync(base + '.report.json', JSON.stringify({ slug: doc.slug, template: doc.template, format: fmtKey, audience, pages: pageFill.map((f, k) => ({ page: k + 1, ...f })), plan: planLines.map(l => l.text), problems }, null, 2) + '\n');
 console.log(`${doc.slug}: ${n} page(s), ${fmt.label} -> ${base}.pdf`);
+if (pageFill.length) console.log(`page fill: ${pageFill.map((x, k) => `p${k + 1} ${Math.round(x.fill * 100)}%`).join(', ')}`);
 if (problems.length) { console.error('CHECK FAILED:\n - ' + problems.join('\n - ')); process.exit(1); }
 console.log('checks passed');

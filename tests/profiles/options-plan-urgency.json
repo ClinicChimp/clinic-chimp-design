@@ -1,0 +1,123 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-options-plan-urgency",
+  "_note": "Test: the Your plan box (idea 43), the options grid (idea 29), the fixed reading order (idea 42) and the three get-help urgency levels (idea 45). Entries are given out of order on purpose; the renderer sets them in reading order. Test wording, not clinical advice. Not a sample.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Test *handout*",
+    "subtitle": "Plan, options, reading order and urgency",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "advice": [
+              {
+                "kind": "get-help",
+                "urgency": "this-week",
+                "paragraphs": [
+                  "Test sign for this week."
+                ]
+              },
+              {
+                "kind": "avoid",
+                "items": [
+                  "Test thing to avoid one",
+                  "Test thing to avoid two"
+                ]
+              },
+              {
+                "kind": "self-care",
+                "heading": "What to do",
+                "key": "Test key step one, each day",
+                "items": [
+                  {
+                    "title": "Test step one",
+                    "text": "Test text for step one."
+                  },
+                  {
+                    "title": "Test step two",
+                    "text": "Test text for step two."
+                  }
+                ]
+              },
+              {
+                "kind": "get-help",
+                "urgency": "emergency",
+                "paragraphs": [
+                  "Test sign for an emergency."
+                ]
+              },
+              {
+                "kind": "do",
+                "key": "Test key step two",
+                "items": [
+                  "Test thing to do one",
+                  "Test thing to do two"
+                ]
+              },
+              {
+                "kind": "about",
+                "heading": "What it is",
+                "paragraphs": [
+                  "Test explanation of the condition in plain words."
+                ]
+              },
+              {
+                "kind": "get-help",
+                "urgency": "today",
+                "paragraphs": [
+                  "Test sign for today."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "options",
+            "heading": "Your options",
+            "rows": [
+              "What it is",
+              "Visits",
+              "Downsides"
+            ],
+            "items": [
+              {
+                "title": "Test option A",
+                "cells": [
+                  "Test description A.",
+                  "Test visits A.",
+                  "Test downside A."
+                ]
+              },
+              {
+                "title": "Test option B",
+                "cells": [
+                  "Test description B, a little longer so its row grows.",
+                  "Test visits B.",
+                  "Test downside B."
+                ]
+              },
+              {
+                "title": "Test option C",
+                "cells": [
+                  "Test description C.",
+                  "Test visits C.",
+                  "Test downside C."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,5 +1,10 @@
 {
   "_note": "Advice block kinds (Konrad, 2026-12-07). Each kind of patient advice always takes the same fixed part, so the same advice always looks the same. A content file lists advice by kind in an advice group, {\"advice\": [{\"kind\": \"self-care\", \"heading\": \"...\", \"items\": [...]}]}, and scripts/render.mjs places each entry in its part. The kinds match the evidence repository's planned patient_blocks kinds. An entry may carry the fields listed for its kind plus the section fields; anything else, or an unknown kind, fails the render.",
+  "order": ["about", "self-care", "treatment", "what-to-expect", "do", "avoid", "get-help"],
+  "_order": "Fixed reading order (idea 42, approved 2026-12-07): inside an advice group the renderer sets the entries in this order of kind, whatever order they were picked in, so every handout reads the same way: what it is, what to do, the treatment, what to expect, do and do not, then when to get help. Entries of one kind keep their given order.",
+  "urgency": {"emergency": "Call 000 now if", "today": "See a GP or go to urgent care today if", "this-week": "Contact us this week if"},
+  "_urgency": "A get-help entry may carry one urgency (idea 45, matching the evidence repository's patient_blocks urgency). Its heading is fixed, never typed, so it takes no label, and get-help entries are set most urgent first.",
+  "_key": "Any advice entry may carry \"key\": one short line for the Your plan box at the top of page 1 (idea 43). At most three in a document, A4 only.",
   "section": ["heading", "kicker", "eyebrow", "label", "divided", "wide"],
   "kinds": {
     "do": {
@@ -19,7 +24,7 @@
       "callout": "alert",
       "joins": "actions",
       "defaultLabel": "Call us if",
-      "fields": ["paragraphs"],
+      "fields": ["paragraphs", "urgency"],
       "about": "When to call or what rules treatment out, always in the alert tint. In a group with do or avoid it joins that actions part's alert row; on its own it is an alert callout (a bled alert field on a DL panel). label defaults to \"Call us if\"."
     },
     "self-care": {

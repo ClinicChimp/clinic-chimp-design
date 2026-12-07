@@ -1,0 +1,36 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-factbox-tinea",
+  "_note": "Test: the fact box (idea 30) with the tinea pedis figure exactly as the evidence repository's recommendation tinea-pedis-single-dose-terbinafine states it (about 6 in 10 treated effectively at 6 weeks), citing the trial behind it. Patient material shows the treatment's figure alone, with no dummy comparison (Konrad, 2026-12-07). The renderer never works numbers out. Not a sample.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Athlete's *foot*",
+    "subtitle": "A fact box on a patient handout",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "factbox",
+            "heading": "One application",
+            "outcome": "Cleared at 6 weeks after one application of terbinafine film{ref:pmid-17062050}",
+            "groups": [
+              {
+                "label": "With terbinafine",
+                "n": 6,
+                "of": 10,
+                "note": "About 6 in every 10 people"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

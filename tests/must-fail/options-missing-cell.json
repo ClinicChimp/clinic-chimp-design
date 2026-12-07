@@ -1,0 +1,44 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-options-gap",
+  "_note": "Test: every option answers every row of an options grid.",
+  "_expect": "one cell for each",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Test",
+    "cta": {
+      "text": "Test."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "options",
+            "rows": [
+              "What it is",
+              "Downsides"
+            ],
+            "items": [
+              {
+                "title": "A",
+                "cells": [
+                  "Test A."
+                ]
+              },
+              {
+                "title": "B",
+                "cells": [
+                  "Test B.",
+                  "Test B."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

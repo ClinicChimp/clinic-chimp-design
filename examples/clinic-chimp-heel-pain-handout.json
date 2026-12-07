@@ -20,7 +20,7 @@
               {
                 "kind": "about",
                 "paragraphs": [
-                  "Plantar heel pain usually settles, but it settles slowly: most people improve over three to six months. The plan below is what shortens that."
+                  "Plantar heel pain usually settles, though often slowly, and how long it takes varies from person to person. The plan below helps it along."
                 ],
                 "lead": true
               },
@@ -76,7 +76,7 @@
               "type": "callout",
               "label": "If it lingers",
               "paragraphs": [
-                "No better after six to eight weeks? Orthoses, taping or shockwave come next."
+                "Not settling as expected? Orthoses, taping or shockwave come next."
               ]
             },
             "right": {

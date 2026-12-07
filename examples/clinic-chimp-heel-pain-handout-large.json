@@ -1,0 +1,99 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "clinic-chimp-plantar-heel-pain-handout-large",
+  "_note": "Large print (16 pt body) of the default heel pain sample, from the same blocks. The renderer reflows it onto more pages and tags the PDF for screen readers.",
+  "data": {
+    "eyebrow": "Heel pain",
+    "title": "Plantar *heel pain*",
+    "subtitle": "Why your heel hurts first thing, and what settles it",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "advice": [
+              {
+                "kind": "about",
+                "paragraphs": [
+                  "Plantar heel pain usually settles, though often slowly, and how long it takes varies from person to person. The plan below helps it along."
+                ],
+                "lead": true
+              },
+              {
+                "kind": "about",
+                "heading": "Why it hurts",
+                "paragraphs": [
+                  "The plantar fascia is a thick band of tissue from your heel to your toes that holds up your arch. Given more load than it can recover from, the heel end gets sore and thickened, and hurts most with the first steps after rest."
+                ]
+              }
+            ]
+          },
+          {
+            "type": "chips",
+            "heading": "What adds to it",
+            "items": [
+              "Long hours on hard floors",
+              "A jump in walking or running",
+              "Tight calves",
+              "Worn-out shoes"
+            ]
+          },
+          {
+            "advice": [
+              {
+                "kind": "self-care",
+                "heading": "What helps",
+                "items": [
+                  {
+                    "title": "Supportive shoes, all day",
+                    "text": "Even at home. Bare feet on hard floors often keep it sore."
+                  },
+                  {
+                    "title": "Calf and arch stretches",
+                    "text": "Before your first steps each morning and after sitting."
+                  },
+                  {
+                    "title": "Strengthening, as shown",
+                    "text": "Slow heel raises build capacity. Your {profession} sets the dose."
+                  },
+                  {
+                    "title": "Change the load, not stop",
+                    "text": "Swap some walking or running for cycling or swimming."
+                  }
+                ],
+                "cols": 2
+              }
+            ]
+          },
+          {
+            "type": "pair",
+            "left": {
+              "type": "callout",
+              "label": "If it lingers",
+              "paragraphs": [
+                "Not settling as expected? Orthoses, taping or shockwave come next."
+              ]
+            },
+            "right": {
+              "advice": [
+                {
+                  "kind": "get-help",
+                  "label": "See us sooner",
+                  "paragraphs": [
+                    "If it began with an injury, wakes you at night, or brings swelling or numbness."
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "format": "a4-large"
+}

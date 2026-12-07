@@ -7,6 +7,6 @@
 {{#hasAlerts}}<div class="cc-actions{{#stack}} cc-actions--stack{{/stack}}" style="--n:{{alertCount}}">
 {{#call}}<div class="cc-action cc-action--call"><p class="cc-eyebrow">Call us if</p><p>{{text}}</p></div>{{/call}}
 {{#safety}}<div class="cc-action cc-action--call"><p class="cc-eyebrow">{{#label}}{{label}}{{/label}}{{^label}}Safety{{/label}}</p>{{#paragraphs}}<p>{{.}}</p>{{/paragraphs}}</div>{{/safety}}
-{{#alerts}}<div class="cc-action cc-action--call"><p class="cc-eyebrow">{{label}}</p>{{#paragraphs}}<p>{{.}}</p>{{/paragraphs}}</div>{{/alerts}}
+{{#alerts}}<div class="cc-action cc-action--call{{#emergency}} cc-action--emergency{{/emergency}}"><p class="cc-eyebrow">{{label}}</p>{{#paragraphs}}<p>{{.}}</p>{{/paragraphs}}</div>{{/alerts}}
 </div>{{/hasAlerts}}
 </div>

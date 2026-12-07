@@ -1,0 +1,34 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-urgency-label",
+  "_note": "Test: an urgency heading is fixed, so a typed label is refused.",
+  "_expect": "leave out \"label\"",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Test",
+    "cta": {
+      "text": "Test."
+    },
+    "showLocations": false,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "advice": [
+              {
+                "kind": "get-help",
+                "urgency": "today",
+                "label": "Call us",
+                "paragraphs": [
+                  "Test."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

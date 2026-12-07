@@ -56,6 +56,12 @@ for (const f of jsonIn(path.join('tests', 'must-fail'))) {
   console.log(`${ok ? 'pass' : 'FAIL'}  citations cite only the strongest source a marker lists`);
   if (!ok) failed.push('citations: strongest source');
 }
+// The render report (idea 28): every A4 example writes <slug>.report.json beside its PDF with a fill for each page. Up to 105% is a tight page whose parts give a little; past that a page is squeezed.
+for (const f of jsonIn('examples')) { const d = JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')); if (d.template !== 'a4') continue;
+  let r = null; try { r = JSON.parse(fs.readFileSync(path.join(outDir, d.slug + '.report.json'), 'utf8')); } catch {}
+  const ok = !!r && r.pages.length > 0 && r.pages.every(pg => typeof pg.fill === 'number' && pg.fill > 0 && pg.fill <= 1.05 && Array.isArray(pg.blocks));
+  console.log(`${ok ? 'pass' : 'FAIL'}  ${f} (page fill reported, no page over 105%)`);
+  if (!ok) failed.push(f + ' (report)'); }
 console.log('');
 if (failed.length) {
   console.log(`${failed.length} of ${files.length} documents FAILED:`);

@@ -70,6 +70,9 @@ Any block may take `heading` (one line) and `kicker` (a short line under it, on 
 | `statement` | Two to four short lines set large, the last in the brand colour (`lines`) | |
 | `swatches`, `specimen` | Colour chips and type samples, for style guides | |
 | `evidence` | Clinician documents only: each statement with its NHMRC level, grade, certainty and reference numbers as a quiet meta line (`items[{statement, level, grade, certainty, refs}]`, or `items[{from: "<recommendation id>"}]` to build each item from the evidence repository; see Evidence records) | Clinical reference "First-line care" |
+| `plan` | Your plan: up to three one-line key actions in a box at the top of page 1. Made by the renderer from advice entries marked `key`, never written by hand | |
+| `options` | An options grid for a real choice: two or three options as columns (`items[{title, cells[]}]`), the same questions as rows (`rows[]`, such as What it is, Visits, Downsides). One grid, so each row is as tall as its tallest cell. Every option answers every row | |
+| `factbox` | One outcome as "n in N" with a row of N marks (`outcome`, `groups[{label, n, of, note}]`). Whole numbers typed as the finding states them, never worked out. Patient material shows the treatment's figure alone and must cite its source; clinician material may add a comparison group | |
 | `references` | Clinician documents only: numbered references, each linked to its DOI or PubMed record in the PDF (`items[{authors, year, title, journal, doi or pmid}]`, or `"from": "evidence"` to list every source behind the record-built evidence items, numbered in order of first use) | Clinical reference "References" |
 
 Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
@@ -82,7 +85,7 @@ Patient advice is written by kind, not by layout, so the same advice always look
 |---|---|---|
 | `do` | `actions` (the Do card) | `items` |
 | `avoid` | `actions` (the Do not card) | `items`, `note` (the reason) |
-| `get-help` | the alert: a `callout` with `kind: alert`, or the alert row of an `actions` part | `paragraphs`, `label` (default "Call us if") |
+| `get-help` | the alert: a `callout` with `kind: alert`, or the alert row of an `actions` part | `paragraphs`, and either `urgency` (`emergency`, `today` or `this-week`, with a fixed heading) or `label` (default "Call us if") |
 | `self-care` | `steps` | `items[{title, text}]`, `cols`, `ruled` |
 | `treatment` | `features` (equal-height cards) | `items[{title, text, icon}]`, `cols` |
 | `what-to-expect` | `timeline` | `items[{value, note}]`, `vertical` |
@@ -101,7 +104,10 @@ A content file lists advice in an advice group, which may stand anywhere a block
 
 - `do` and `avoid` next to each other in a group share one actions row, so the two cards are always the same height.
 - `get-help` in a group with `do` or `avoid` joins that actions part's alert row, after them. On its own (its own group, or a group without do or avoid) it is an alert callout, which on a DL panel is the bled alert field.
-- Every other kind makes its own block, in the order listed. Each entry also takes the section fields (`heading`, `kicker`, `eyebrow`, `label`, `divided`, `wide`); for a do and avoid pair the first entry's apply.
+- **Fixed reading order.** Inside a group the renderer sets entries by kind in this order, whatever order they were picked in: about, self-care, treatment, what-to-expect, do, avoid, get-help. Entries of one kind keep their order. A builder puts a handout's picked blocks in one group, so every handout reads the same way.
+- **Urgency.** A `get-help` entry may carry `urgency`, which gives it a fixed heading: "Call 000 now if" (`emergency`, in a deeper alert tint), "See a GP or go to urgent care today if" (`today`) or "Contact us this week if" (`this-week`). Urgent entries are set most urgent first. An entry with an urgency takes no `label`.
+- **Your plan.** Any entry may carry `key`: one short line (70 characters at most) for the Your plan box the renderer puts at the top of page 1. At most three in a document, A4 only.
+- Every other kind makes its own block, in the order above. Each entry also takes the section fields (`heading`, `kicker`, `eyebrow`, `label`, `divided`, `wide`); for a do and avoid pair the first entry's apply.
 - An unknown kind, or a field a kind does not take, fails the render and names the entry and the kinds allowed. `tests/must-fail/advice-unknown-kind.json` checks it.
 - Anything that is not advice (facts, chips, a split, an info note, the steps of a session) stays a plain block.
 
@@ -176,12 +182,17 @@ Add a clinic by copying a pack folder and changing its values.
 | Key | Size | Notes |
 |---|---|---|
 | `a4` | 210 x 297 mm | office printing, no bleed (how the current flyers are printed) |
+| `a4-large` | 210 x 297 mm | large print: body text at 16 pt and every other size scaled with it, headings above their text, one column. Set `"format": "a4-large"` on any A4 handout; the renderer moves blocks onto new pages until each fits |
 | `a4-press` | 210 x 297 mm | print shop, 3 mm bleed, use `--crop` |
 | `dl` | A4 landscape | double-sided, folded in three; outside reads flap, back, cover |
 | `business-card` | 90 x 55 mm | 3 mm bleed |
 | `a3-poster` | 297 x 420 mm | 3 mm bleed |
 
-PDFs are RGB. A CMYK conversion step can be added if a print shop insists.
+PDFs are RGB. A CMYK conversion step can be added if a print shop insists. Every PDF is tagged, with an outline, so a screen reader reads its headings, lists and text in order; the render fails a PDF without tags.
+
+### The render report
+
+Beside each PDF the renderer writes `<slug>.report.json`: for each page its `fill` (space used over space available), the space in mm, and every block's type, heading and height; the Your plan lines; and the problems found. Type is never shrunk and margins never squeezed, so when a page is too full the builder shows this and the clinician chooses which optional block to leave out. A page over 105% full fails the render.
 
 ## Checks on every pull request
 

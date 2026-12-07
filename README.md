@@ -133,6 +133,7 @@ Patient material references each claim with a small superscript number and ends 
 ```
 
 - The id is a source in the evidence repository (`data/sources/<id>.yaml`, read with `--evidence <path>` or `EVIDENCE_REPO`) or in the content file's own `"sources"` map (`{"<id>": {authors[], year, title, journal, volume, issue, pages}}`). The evidence repository does not record volume and pages yet, so those print only from a content file's own sources.
+- One reference per claim (Konrad, 2026-12-07): a claim carries one marker, and two markers side by side fail the render. When several sources support the claim, list them in that marker, `{ref:<id>|<id>}`; the renderer cites only the one with the highest NHMRC level (`nhmrc_level`: I, II, III-1, III-2, III-3, IV, EO), then the newest, then the first listed. Only the cited source goes in the list.
 - Sources are numbered in order of first use; citing one again reuses its number. A4 prints the list at the foot of the last page, just above the closing field; a DL prints it on the back panel. Business documents take no citations.
 - The render fails when a marker has no reference, a listed source is never cited, a cited source is retracted, or a number on the page and the list disagree. `tests/profiles/handout-citations.json` and `dl-citations.json` show both placements.
 - Clinician documents use the `evidence` and `references` blocks instead.

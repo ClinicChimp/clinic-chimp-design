@@ -6,6 +6,7 @@
 //   node scripts/test.mjs
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { root, jsonIn, brandStyleGuides, render, renderCapture } from './lib/render-each.mjs';
+import { resolveCitations } from './lib/citations.mjs';
 
 const outDir = path.join(os.tmpdir(), 'cc-test-out');
 // Documents built from evidence records read the snapshot in tests/evidence/repo, so the tests never need the
@@ -42,6 +43,18 @@ for (const f of jsonIn(path.join('tests', 'must-fail'))) {
     fs.readFileSync(path.join(a, 'clinic-chimp-clinical-reference-records.html'), 'utf8') === fs.readFileSync(path.join(b, 'clinic-chimp-clinical-reference-records.html'), 'utf8');
   console.log(`${same ? 'pass' : 'FAIL'}  ${twin} (records render the same as typed values)`);
   if (!same) failed.push(twin);
+}
+// One reference per claim, the strongest (Konrad, 2026-12-07): a marker listing several sources cites only the one
+// with the highest NHMRC level, then the newest. Made-up sources, so no clinical claim is made.
+{
+  const src = (level, year, title) => ({ authors: ['Test A'], year, title, journal: 'Test', nhmrc_level: level });
+  const local = { low: src('IV', 2026, 'Case series'), rct: src('II', 2020, 'Trial'), old: src('I', 2001, 'Old review'), sr: src('I', 2024, 'New review') };
+  const data = { a: 'Claim one.{ref:low|rct|old|sr}', b: 'Claim two.{ref:low}', c: 'Claim three.{ref:rct|low}' };
+  const r = resolveCitations(data, { local, audience: 'patient', template: 'a4' });
+  const texts = r.items.map(i => i.text);
+  const ok = texts.length === 3 && texts[0].includes('New review') && texts[1].includes('Case series') && texts[2].includes('Trial');
+  console.log(`${ok ? 'pass' : 'FAIL'}  citations cite only the strongest source a marker lists`);
+  if (!ok) failed.push('citations: strongest source');
 }
 console.log('');
 if (failed.length) {

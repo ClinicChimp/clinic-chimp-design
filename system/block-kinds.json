@@ -1,0 +1,46 @@
+{
+  "_note": "Advice block kinds (Konrad, 2026-12-07). Each kind of patient advice always takes the same fixed part, so the same advice always looks the same. A content file lists advice by kind in an advice group, {\"advice\": [{\"kind\": \"self-care\", \"heading\": \"...\", \"items\": [...]}]}, and scripts/render.mjs places each entry in its part. The kinds match the evidence repository's planned patient_blocks kinds. An entry may carry the fields listed for its kind plus the section fields; anything else, or an unknown kind, fails the render.",
+  "section": ["heading", "kicker", "eyebrow", "label", "divided", "wide"],
+  "kinds": {
+    "do": {
+      "part": "actions",
+      "slot": "do",
+      "fields": ["items"],
+      "about": "Things to do. Pairs with an avoid entry beside it in the same group into one actions row (Do / Do not), always the same height."
+    },
+    "avoid": {
+      "part": "actions",
+      "slot": "dont",
+      "fields": ["items", "note"],
+      "about": "Things not to do, with an optional note giving the reason. Pairs with a do entry beside it in the same group."
+    },
+    "get-help": {
+      "part": "callout",
+      "callout": "alert",
+      "joins": "actions",
+      "defaultLabel": "Call us if",
+      "fields": ["paragraphs"],
+      "about": "When to call or what rules treatment out, always in the alert tint. In a group with do or avoid it joins that actions part's alert row; on its own it is an alert callout (a bled alert field on a DL panel). label defaults to \"Call us if\"."
+    },
+    "self-care": {
+      "part": "steps",
+      "fields": ["items", "cols", "ruled"],
+      "about": "What the patient does, as numbered steps (items[{title, text}])."
+    },
+    "treatment": {
+      "part": "features",
+      "fields": ["items", "cols"],
+      "about": "What a treatment does, as equal-height cards (items[{title, text, icon}])."
+    },
+    "what-to-expect": {
+      "part": "timeline",
+      "fields": ["items", "vertical"],
+      "about": "A course or recovery over time (items[{value, note}])."
+    },
+    "about": {
+      "part": "prose",
+      "fields": ["paragraphs", "lead", "columns"],
+      "about": "Plain explanation: what it is, why it happens."
+    }
+  }
+}

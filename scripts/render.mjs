@@ -31,7 +31,7 @@ for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i ==
 // Keys a block partial may read. Missing ones are set to null so Mustache never borrows a value from the page or document.
 const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
-  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alertCount', 'hasAlerts',
+  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alerts', 'alertCount', 'hasAlerts',
   'statement', 'level', 'grade', 'certainty', 'refs', 'authors', 'year', 'journal', 'doi', 'pmid', 'link', 'linkText', 'n'];
 const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen', 'evidence', 'references'];
 const prep = (o, inBlock) => {
@@ -41,7 +41,7 @@ const prep = (o, inBlock) => {
     if (!TYPES.includes(o.type)) throw new Error(`Unknown block type "${o.type}". Use one of: ${TYPES.join(', ')}`);
     for (const t of TYPES) o['is_' + t] = o.type === t;
     o.count ??= o.type === 'actions' ? ['do', 'dont'].filter(k => o[k]).length : (o.items || []).length;
-    if (o.type === 'actions') { o.alertCount = ['call', 'safety'].filter(k => o[k]).length; o.hasAlerts = o.alertCount > 0; }
+    if (o.type === 'actions') { o.alertCount = ['call', 'safety'].filter(k => o[k]).length + (o.alerts || []).length; o.hasAlerts = o.alertCount > 0; }
     o.cols ??= 2; inBlock = true;
   }
   if ((Array.isArray(o.blocks) || Array.isArray(o.bottom)) && !('first' in o)) inBlock = true; // DL panels (not A4 pages, which read the document's title)
@@ -53,6 +53,44 @@ const prep = (o, inBlock) => {
   if (inBlock) for (const k of KEYS) if (!(k in o)) o[k] = null;
 };
 const data = structuredClone(doc.data);
+// Advice block kinds (system/block-kinds.json): an advice group, {"advice": [{"kind": "do", ...}, ...]}, in any list of
+// blocks (or as one side of a pair) becomes the fixed part for each kind, so the same advice always looks the same.
+// do and avoid next to each other share one actions row; get-help in a group with them joins that row's alerts.
+const blockKinds = JSON.parse(fs.readFileSync(path.join(root, 'system/block-kinds.json'), 'utf8'));
+const adviceBlocks = (group, where) => {
+  if (!Array.isArray(group.advice) || !group.advice.length) throw new Error(`${where}: "advice" must be a list of entries, each with a "kind"`);
+  const extra = Object.keys(group).filter(k => k !== 'advice' && k[0] !== '_'); if (extra.length) throw new Error(`${where}: an advice group takes only "advice"; put ${extra.join(', ')} on an entry`);
+  const out = []; let actions = null; const kinds = Object.keys(blockKinds.kinds);
+  const hasActions = group.advice.some(e => e && ['do', 'avoid'].includes(e.kind));
+  group.advice.forEach((e, i) => {
+    const at = `${where}, advice entry ${i + 1}`; const def = blockKinds.kinds[e && e.kind];
+    if (!def) throw new Error(`${at}: unknown advice kind "${e && e.kind}". Use one of: ${kinds.join(', ')} (system/block-kinds.json)`);
+    const allowed = ['kind', ...blockKinds.section, ...def.fields];
+    const bad = Object.keys(e).filter(k => !allowed.includes(k) && k[0] !== '_'); if (bad.length) throw new Error(`${at}: a ${e.kind} entry does not take ${bad.join(', ')}. It takes ${[...def.fields, ...blockKinds.section].join(', ')}`);
+    const section = Object.fromEntries(blockKinds.section.filter(k => k in e && !(e.kind === 'get-help' && k === 'label')).map(k => [k, e[k]]));
+    if (def.part === 'actions') {
+      if (!actions || actions[def.slot] || actions.alerts) { actions = { type: 'actions' }; out.push(actions); }
+      for (const [k, v] of Object.entries(section)) actions[k] ??= v;
+      actions[def.slot] = Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]]));
+    } else if (e.kind === 'get-help') {
+      const alert = { label: e.label || def.defaultLabel, paragraphs: e.paragraphs || [] };
+      if (!alert.paragraphs.length) throw new Error(`${at}: a get-help entry needs "paragraphs" saying exactly what to look for`);
+      if (hasActions && actions) (actions.alerts ||= []).push(alert);
+      else if (hasActions) throw new Error(`${at}: list get-help after the do and avoid entries it belongs with`);
+      else { actions = null; out.push({ type: def.part, kind: def.callout, ...section, label: alert.label, paragraphs: alert.paragraphs }); }
+    } else { actions = null; out.push({ type: def.part, ...section, ...Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]])) }); }
+  });
+  return out;
+};
+const expandAdvice = (o, where) => {
+  if (Array.isArray(o)) { for (let i = o.length - 1; i >= 0; i--) { const x = o[i]; if (x && typeof x === 'object' && !Array.isArray(x) && 'advice' in x && !x.type) o.splice(i, 1, ...adviceBlocks(x, `${where}[${i}]`)); else expandAdvice(x, `${where}[${i}]`); } return; }
+  if (!o || typeof o !== 'object') return;
+  for (const [k, v] of Object.entries(o)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && 'advice' in v && !v.type) { const b = adviceBlocks(v, `${where}.${k}`); if (b.length !== 1) throw new Error(`${where}.${k}: an advice group here must make exactly one block, not ${b.length}`); o[k] = b[0]; }
+    else expandAdvice(v, `${where}.${k}`);
+  }
+};
+expandAdvice(data, 'data');
 // Who reads it (Konrad, 2026-12-06). Patient material says evidence plainly; clinician material names each claim's
 // NHMRC level and grade and links its source. Handouts and DLs are for patients unless they say otherwise.
 const AUDIENCES = ['patient', 'clinician'];

@@ -16,10 +16,14 @@
       {
         "blocks": [
           {
-            "type": "prose",
-            "lead": true,
-            "paragraphs": [
-              "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, and it works alongside your exercises, footwear and load management rather than instead of them."
+            "advice": [
+              {
+                "kind": "about",
+                "paragraphs": [
+                  "Shockwave restarts a healing process that has stalled. It builds over 8 to 12 weeks, and it works alongside your exercises, footwear and load management rather than instead of them."
+                ],
+                "lead": true
+              }
             ]
           },
           {
@@ -30,12 +34,16 @@
             "tone": "brand"
           },
           {
-            "type": "prose",
-            "heading": "What it is",
-            "columns": true,
-            "paragraphs": [
-              "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your {profession} adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
-              "When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave works by creating a small, controlled inflammatory process, and the body responds the way it responds to a fresh injury. That is the point: it starts the repair process again."
+            "advice": [
+              {
+                "kind": "about",
+                "heading": "What it is",
+                "paragraphs": [
+                  "Shockwave therapy uses strong sound waves, called pressure waves, delivered through a small handheld applicator resting on your skin. Despite the name there is no electricity involved. Your {profession} adjusts the applicator head, the pressure and the speed to suit the tissue and what you can tolerate.",
+                  "When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave works by creating a small, controlled inflammatory process, and the body responds the way it responds to a fresh injury. That is the point: it starts the repair process again."
+                ],
+                "columns": true
+              }
             ]
           }
         ]
@@ -86,28 +94,32 @@
             "heading": "Conditions"
           },
           {
-            "type": "features",
-            "heading": "How it works",
-            "items": [
+            "advice": [
               {
-                "icon": "microscope.png",
-                "title": "Rebuilds the tissue",
-                "text": "Prompts the cells that build tendon to lay down new collagen."
-              },
-              {
-                "icon": "blood-vessel.png",
-                "title": "Improves blood flow",
-                "text": "Draws new blood vessels into tissue the body stopped supplying."
-              },
-              {
-                "icon": "alarm.png",
-                "title": "Signals for help",
-                "text": "Starts a controlled inflammation, so the body treats it as new."
-              },
-              {
-                "icon": "pain-off.png",
-                "title": "Turns down the pain",
-                "text": "Releases endorphins and quietens over-sensitive nerves."
+                "kind": "treatment",
+                "heading": "How it works",
+                "items": [
+                  {
+                    "icon": "microscope.png",
+                    "title": "Rebuilds the tissue",
+                    "text": "Prompts the cells that build tendon to lay down new collagen."
+                  },
+                  {
+                    "icon": "blood-vessel.png",
+                    "title": "Improves blood flow",
+                    "text": "Draws new blood vessels into tissue the body stopped supplying."
+                  },
+                  {
+                    "icon": "alarm.png",
+                    "title": "Signals for help",
+                    "text": "Starts a controlled inflammation, so the body treats it as new."
+                  },
+                  {
+                    "icon": "pain-off.png",
+                    "title": "Turns down the pain",
+                    "text": "Releases endorphins and quietens over-sensitive nerves."
+                  }
+                ]
               }
             ]
           },
@@ -139,40 +151,51 @@
       {
         "blocks": [
           {
-            "type": "prose",
-            "heading": "Aftercare",
-            "paragraphs": [
-              "Many people feel better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal.",
-              "For the next 48 to 72 hours, follow the advice below."
+            "advice": [
+              {
+                "kind": "about",
+                "heading": "Aftercare",
+                "paragraphs": [
+                  "Many people feel better straight away. That early relief is the pain signalling settling rather than the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal.",
+                  "For the next 48 to 72 hours, follow the advice below."
+                ]
+              }
             ]
           },
           {
-            "type": "actions",
-            "do": {
-              "items": [
-                "Keep moving, guided by pain",
-                "Paracetamol if you need it",
-                "Carry on with your exercises"
-              ]
-            },
-            "dont": {
-              "items": [
-                "Ice on the area",
-                "Nurofen, Voltaren or ibuprofen",
-                "Running, jumping, heavy lifting"
-              ],
-              "note": "Both calm inflammation, and shockwave works by starting it."
-            },
-            "call": {
-              "text": "Pain much worse than described, heavy bruising or swelling, or numbness in the foot. Spreading redness, heat or fever needs same-day advice."
-            },
-            "heading": "Do and do not",
-            "safety": {
-              "label": "Safety",
-              "paragraphs": [
-                "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
-              ]
-            }
+            "advice": [
+              {
+                "kind": "do",
+                "heading": "Do and do not",
+                "items": [
+                  "Keep moving, guided by pain",
+                  "Paracetamol if you need it",
+                  "Carry on with your exercises"
+                ]
+              },
+              {
+                "kind": "avoid",
+                "items": [
+                  "Ice on the area",
+                  "Nurofen, Voltaren or ibuprofen",
+                  "Running, jumping, heavy lifting"
+                ],
+                "note": "Both calm inflammation, and shockwave works by starting it."
+              },
+              {
+                "kind": "get-help",
+                "paragraphs": [
+                  "Pain much worse than described, heavy bruising or swelling, or numbness in the foot. Spreading redness, heat or fever needs same-day advice."
+                ]
+              },
+              {
+                "kind": "get-help",
+                "label": "Safety",
+                "paragraphs": [
+                  "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
+                ]
+              }
+            ]
           }
         ]
       }

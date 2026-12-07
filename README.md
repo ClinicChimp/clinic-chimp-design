@@ -74,6 +74,37 @@ Any block may take `heading` (one line) and `kicker` (a short line under it, on 
 
 Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
 
+### Advice kinds
+
+Patient advice is written by kind, not by layout, so the same advice always looks the same in every document. `system/block-kinds.json` maps each kind to one fixed part. The kinds match the evidence repository's planned `patient_blocks` kinds.
+
+| Kind | Part | Fields |
+|---|---|---|
+| `do` | `actions` (the Do card) | `items` |
+| `avoid` | `actions` (the Do not card) | `items`, `note` (the reason) |
+| `get-help` | the alert: a `callout` with `kind: alert`, or the alert row of an `actions` part | `paragraphs`, `label` (default "Call us if") |
+| `self-care` | `steps` | `items[{title, text}]`, `cols`, `ruled` |
+| `treatment` | `features` (equal-height cards) | `items[{title, text, icon}]`, `cols` |
+| `what-to-expect` | `timeline` | `items[{value, note}]`, `vertical` |
+| `about` | `prose` | `paragraphs`, `lead`, `columns` |
+
+A content file lists advice in an advice group, which may stand anywhere a block can (in a page's or DL panel's `blocks` or `bottom`, or as one side of a `pair`):
+
+```json
+{ "advice": [
+  { "kind": "do", "heading": "Do and do not", "items": ["Keep moving, guided by pain"] },
+  { "kind": "avoid", "items": ["Ice on the area"], "note": "Both calm inflammation, and shockwave works by starting it." },
+  { "kind": "get-help", "paragraphs": ["Pain much worse than described, or numbness in the foot."] },
+  { "kind": "get-help", "label": "Safety", "paragraphs": ["We cannot treat you if you are pregnant."] }
+] }
+```
+
+- `do` and `avoid` next to each other in a group share one actions row, so the two cards are always the same height.
+- `get-help` in a group with `do` or `avoid` joins that actions part's alert row, after them. On its own (its own group, or a group without do or avoid) it is an alert callout, which on a DL panel is the bled alert field.
+- Every other kind makes its own block, in the order listed. Each entry also takes the section fields (`heading`, `kicker`, `eyebrow`, `label`, `divided`, `wide`); for a do and avoid pair the first entry's apply.
+- An unknown kind, or a field a kind does not take, fails the render and names the entry and the kinds allowed. `tests/must-fail/advice-unknown-kind.json` checks it.
+- Anything that is not advice (facts, chips, a split, an info note, the steps of a session) stays a plain block.
+
 Images and icons are looked up next to the content file, then in `brands/<brand>/images/`, then in the shared library `images/` (icons in `icons/`).
 
 ## Templates

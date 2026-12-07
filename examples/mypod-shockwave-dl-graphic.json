@@ -17,16 +17,20 @@
       "heading": "Right for you?",
       "blocks": [
         {
-          "type": "prose",
-          "lead": true,
-          "paragraphs": [
-            "Shockwave suits problems that have been there longer than two to three months."
-          ]
-        },
-        {
-          "type": "prose",
-          "paragraphs": [
-            "In the first few weeks of an injury, other treatments work better. Your Podiatrist assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
+          "advice": [
+            {
+              "kind": "about",
+              "paragraphs": [
+                "Shockwave suits problems that have been there longer than two to three months."
+              ],
+              "lead": true
+            },
+            {
+              "kind": "about",
+              "paragraphs": [
+                "In the first few weeks of an injury, other treatments work better. Your Podiatrist assesses you first, because nerve pain, bursitis and stress fractures can feel very similar while needing completely different treatment."
+              ]
+            }
           ]
         },
         {
@@ -42,11 +46,14 @@
       ],
       "bottom": [
         {
-          "type": "callout",
-          "kind": "alert",
-          "label": "Safety",
-          "paragraphs": [
-            "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
+          "advice": [
+            {
+              "kind": "get-help",
+              "label": "Safety",
+              "paragraphs": [
+                "We cannot treat you if you are pregnant, have an infection in the area, have certain systemic conditions, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners are assessed individually."
+              ]
+            }
           ]
         }
       ]
@@ -56,38 +63,47 @@
       "heading": "Aftercare",
       "blocks": [
         {
-          "type": "prose",
-          "paragraphs": [
-            "Many people feel better straight away. That early relief is the pain settling, not the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal.",
-            "Use paracetamol if you need pain relief. Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
+          "advice": [
+            {
+              "kind": "about",
+              "paragraphs": [
+                "Many people feel better straight away. That early relief is the pain settling, not the injury healing, so it can wear off over a day or two. A mild ache, warmth or redness for 24 to 48 hours is normal.",
+                "Use paracetamol if you need pain relief. Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
+              ]
+            }
           ]
         },
         {
-          "type": "actions",
-          "label": "For the next 48 to 72 hours",
-          "do": {
-            "items": [
-              "Keep moving",
-              "Paracetamol",
-              "Your exercises"
-            ]
-          },
-          "dont": {
-            "items": [
-              "Ice on the area",
-              "Anti-inflammatories",
-              "Running or jumping"
-            ]
-          }
+          "advice": [
+            {
+              "kind": "do",
+              "label": "For the next 48 to 72 hours",
+              "items": [
+                "Keep moving",
+                "Paracetamol",
+                "Your exercises"
+              ]
+            },
+            {
+              "kind": "avoid",
+              "items": [
+                "Ice on the area",
+                "Anti-inflammatories",
+                "Running or jumping"
+              ]
+            }
+          ]
         }
       ],
       "bottom": [
         {
-          "type": "callout",
-          "kind": "alert",
-          "label": "Call us if",
-          "paragraphs": [
-            "Pain is much worse than expected or still climbing after two days, heavy bruising or a growing swelling, or a numb or weak foot. Spreading redness, heat or a fever needs same-day advice."
+          "advice": [
+            {
+              "kind": "get-help",
+              "paragraphs": [
+                "Pain is much worse than expected or still climbing after two days, heavy bruising or a growing swelling, or a numb or weak foot. Spreading redness, heat or a fever needs same-day advice."
+              ]
+            }
           ]
         }
       ],
@@ -99,16 +115,20 @@
         "heading": "What it is",
         "blocks": [
           {
-            "type": "prose",
-            "lead": true,
-            "paragraphs": [
-              "Strong sound waves, called pressure waves, from a small handheld applicator resting on your skin."
-            ]
-          },
-          {
-            "type": "prose",
-            "paragraphs": [
-              "Despite the name there is no electricity involved. When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave makes the body respond the way it does to a fresh injury."
+            "advice": [
+              {
+                "kind": "about",
+                "paragraphs": [
+                  "Strong sound waves, called pressure waves, from a small handheld applicator resting on your skin."
+                ],
+                "lead": true
+              },
+              {
+                "kind": "about",
+                "paragraphs": [
+                  "Despite the name there is no electricity involved. When an injury has been there a long time, the body can stop treating it as something that needs repairing. Shockwave makes the body respond the way it does to a fresh injury."
+                ]
+              }
             ]
           },
           {
@@ -141,23 +161,27 @@
         "heading": "Four effects",
         "blocks": [
           {
-            "type": "features",
-            "items": [
+            "advice": [
               {
-                "title": "Rebuilds the tissue",
-                "text": "Prompts the cells that build tendon and fascia to lay down fresh collagen."
-              },
-              {
-                "title": "Improves blood flow",
-                "text": "Draws new blood vessels into tissue the body had stopped supplying."
-              },
-              {
-                "title": "Signals for help",
-                "text": "Starts a controlled inflammation, so the body treats the injury as fresh."
-              },
-              {
-                "title": "Turns down the pain",
-                "text": "Releases endorphins and quietens over-sensitive nerve endings."
+                "kind": "treatment",
+                "items": [
+                  {
+                    "title": "Rebuilds the tissue",
+                    "text": "Prompts the cells that build tendon and fascia to lay down fresh collagen."
+                  },
+                  {
+                    "title": "Improves blood flow",
+                    "text": "Draws new blood vessels into tissue the body had stopped supplying."
+                  },
+                  {
+                    "title": "Signals for help",
+                    "text": "Starts a controlled inflammation, so the body treats the injury as fresh."
+                  },
+                  {
+                    "title": "Turns down the pain",
+                    "text": "Releases endorphins and quietens over-sensitive nerve endings."
+                  }
+                ]
               }
             ]
           }

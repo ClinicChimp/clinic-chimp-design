@@ -8,6 +8,8 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 import Mustache from 'mustache';
 import { resolveEvidence } from './lib/evidence.mjs';
 import { resolveCitations, supHtml, OPEN } from './lib/citations.mjs';
+import { checkOrigins } from './lib/origins.mjs';
+import { checkPromotion, PURPOSES } from './lib/promotion.mjs';
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = createRequire('/opt/node-tools/')('playwright')); }
@@ -35,7 +37,7 @@ const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
   'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alerts', 'alertCount', 'hasAlerts',
   'statement', 'level', 'grade', 'certainty', 'refs', 'authors', 'year', 'journal', 'doi', 'pmid', 'link', 'linkText', 'n',
-  'grid', 'outcome', 'of', 'dots', 'emergency', 'head', 'cell', 'on'];
+  'grid', 'outcome', 'of', 'dots', 'emergency', 'head', 'cell', 'on', 'originKind', 'originMark', 'disclaimer'];
 const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen', 'evidence', 'references', 'plan', 'options', 'factbox'];
 const prep = (o, inBlock) => {
   if (Array.isArray(o)) return o.forEach(x => prep(x, inBlock));
@@ -56,11 +58,15 @@ const prep = (o, inBlock) => {
   if (inBlock) for (const k of KEYS) if (!(k in o)) o[k] = null;
 };
 const data = structuredClone(doc.data);
+// Where each block's words came from (proposal 18, scripts/lib/origins.mjs): reviewed text prints exactly, and a
+// clinician's edit or the clinic's own words are named in the render report and marked in --proof.
+const origins = checkOrigins(data);
 // Advice block kinds (system/block-kinds.json): an advice group, {"advice": [{"kind": "do", ...}, ...]}, in any list of
 // blocks (or as one side of a pair) becomes the fixed part for each kind, so the same advice always looks the same.
 // do and avoid next to each other share one actions row; get-help in a group with them joins that row's alerts.
 const blockKinds = JSON.parse(fs.readFileSync(path.join(root, 'system/block-kinds.json'), 'utf8'));
 const planLines = [];
+const marks = e => e.originKind ? { originKind: e.originKind, originMark: e.originMark } : {};
 const adviceBlocks = (group, where) => {
   if (!Array.isArray(group.advice) || !group.advice.length) throw new Error(`${where}: "advice" must be a list of entries, each with a "kind"`);
   const extra = Object.keys(group).filter(k => k !== 'advice' && k[0] !== '_'); if (extra.length) throw new Error(`${where}: an advice group takes only "advice"; put ${extra.join(', ')} on an entry`);
@@ -77,20 +83,21 @@ const adviceBlocks = (group, where) => {
     if ('key' in e) { if (typeof e.key !== 'string' || !e.key.trim()) throw new Error(`${at}: "key" is the short line for the Your plan box, a non-empty string`); planLines.push({ text: e.key.trim(), at }); }
     if ('urgency' in e && !levels.includes(e.urgency)) throw new Error(`${at}: unknown urgency "${e.urgency}". Use one of: ${levels.join(', ')}`);
     if (e.urgency && 'label' in e) throw new Error(`${at}: an entry with an urgency takes its fixed heading ("${blockKinds.urgency[e.urgency]}"), so leave out "label"`);
-    const allowed = ['kind', 'key', ...blockKinds.section, ...def.fields];
+    const allowed = ['kind', 'key', 'originKind', 'originMark', ...blockKinds.section, ...def.fields];
     const bad = Object.keys(e).filter(k => !allowed.includes(k) && k[0] !== '_'); if (bad.length) throw new Error(`${at}: a ${e.kind} entry does not take ${bad.join(', ')}. It takes ${[...def.fields, ...blockKinds.section].join(', ')}`);
     const section = Object.fromEntries(blockKinds.section.filter(k => k in e && !(e.kind === 'get-help' && k === 'label')).map(k => [k, e[k]]));
     if (def.part === 'actions') {
       if (!actions || actions[def.slot] || actions.alerts) { actions = { type: 'actions' }; out.push(actions); }
       for (const [k, v] of Object.entries(section)) actions[k] ??= v;
+      if (e.originKind && e.originKind !== 'reviewed') { actions.originKind = e.originKind; actions.originMark = e.originMark; }
       actions[def.slot] = Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]]));
     } else if (e.kind === 'get-help') {
       const alert = { label: e.urgency ? blockKinds.urgency[e.urgency] : e.label || def.defaultLabel, paragraphs: e.paragraphs || [], level: e.urgency || null, emergency: e.urgency === 'emergency' };
       if (!alert.paragraphs.length) throw new Error(`${at}: a get-help entry needs "paragraphs" saying exactly what to look for`);
       if (hasActions && actions) (actions.alerts ||= []).push(alert);
       else if (hasActions) throw new Error(`${at}: list get-help after the do and avoid entries it belongs with`);
-      else { actions = null; out.push({ type: def.part, kind: alert.emergency ? 'emergency' : def.callout, ...section, label: alert.label, paragraphs: alert.paragraphs }); }
-    } else { actions = null; out.push({ type: def.part, ...section, ...Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]])) }); }
+      else { actions = null; out.push({ type: def.part, kind: alert.emergency ? 'emergency' : def.callout, ...section, label: alert.label, paragraphs: alert.paragraphs, ...marks(e) }); }
+    } else { actions = null; out.push({ type: def.part, ...section, ...Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]])), ...marks(e) }); }
   });
   return out;
 };
@@ -116,6 +123,12 @@ const AUDIENCES = ['patient', 'clinician'];
 const audience = doc.audience || (['a4', 'dl', 'dl-trifold'].includes(doc.template) ? 'patient' : null);
 if (doc.audience && !AUDIENCES.includes(doc.audience)) throw new Error(`Unknown audience "${doc.audience}". Use one of: ${AUDIENCES.join(', ')}`);
 data.audience = audience; data.forClinicians = audience === 'clinician';
+// What it is for (proposal 40, scripts/lib/promotion.mjs): information, the default, or promotion of a service.
+const purpose = doc.purpose || 'information';
+if (!PURPOSES.includes(purpose)) throw new Error(`Unknown purpose "${doc.purpose}". Use one of: ${PURPOSES.join(', ')}`);
+// The standard disclaimer (proposal 46, system/disclaimer.json) closes every patient document, placed by the template.
+const disclaimer = JSON.parse(fs.readFileSync(path.join(root, 'system/disclaimer.json'), 'utf8'));
+if ('disclaimer' in doc.data) throw new Error('The standard disclaimer is placed by the template (system/disclaimer.json): a document can\'t change it or leave it out, so remove "disclaimer"');
 // References: numbered in order, each linked to its DOI, or else PubMed, so a clinician can open the paper from the PDF.
 const refLink = r => r.doi ? 'https://doi.org/' + r.doi : r.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/' : (typeof r.link === 'string' && /^https:\/\//.test(r.link) ? r.link : null);
 const eachBlock = (o, fn) => { if (Array.isArray(o)) return o.forEach(x => eachBlock(x, fn)); if (o && typeof o === 'object') { if (typeof o.type === 'string') fn(o); for (const v of Object.values(o)) eachBlock(v, fn); } };
@@ -126,6 +139,8 @@ if (audience === 'clinician') resolveEvidence(data.pages || [], { repo: evidence
 // template, A4 at the foot of the last page and a DL on its back panel (scripts/lib/citations.mjs).
 data.citations = resolveCitations(data, { local: doc.sources, repo: evidenceRepo, audience, template: doc.template });
 if (data.citations && doc.template === 'dl') { if (!data.back) throw new Error('A DL with citations needs a back panel for its references'); data.back.cites = data.citations; }
+const promotionProblems = purpose === 'promotion' ? checkPromotion(data) : [];
+if (audience === 'patient') { if (doc.template === 'dl') { if (!data.back) throw new Error('A patient DL needs a back panel, where the standard disclaimer goes'); data.back.disclaimer = disclaimer.text; for (const p of [data.flap, ...(data.inside || [])]) if (p) p.disclaimer = null; } else data.disclaimer = disclaimer.text; }
 eachBlock(data.pages || [], b => {
   // Options grid (idea 29): two or three options as columns, the same questions as rows, so the trade-offs sit side by
   // side (IPDAS: options described in a balanced way). One CSS grid, so a row is as tall as its tallest cell in every column.
@@ -297,7 +312,7 @@ const measure = () => page.evaluate(() => { const st = document.createElement('s
   const used = kids.length ? Math.max(...kids.map(k => k.getBoundingClientRect().bottom - Math.max(0, -parseFloat(getComputedStyle(k).marginBottom)))) - top : 0;
   const mm = px => Math.round(px / 3.7795 * 10) / 10;
   return { fill: Math.round(used / (bottom - top) * 100) / 100, available_mm: mm(bottom - top), used_mm: mm(used),
-    blocks: [...safe.querySelectorAll(':scope > .cc-block')].map(b => ({ type: [...b.classList].find(c => /^cc-block--(?!headed|divided|wide)/.test(c))?.slice(10) || null, heading: (b.querySelector(':scope > .cc-block__head .cc-h2')?.innerText || '').replace(/^\d+\s*/, '').trim() || null, height_mm: mm(b.getBoundingClientRect().height) })) };
+    blocks: [...safe.querySelectorAll(':scope > .cc-block')].map(b => ({ type: [...b.classList].find(c => /^cc-block--(?!headed|divided|wide)/.test(c))?.slice(10) || null, heading: (b.querySelector(':scope > .cc-block__head .cc-h2')?.innerText || '').replace(/^\d+\s*/, '').trim() || null, origin: b.dataset.origin || null, height_mm: mm(b.getBoundingClientRect().height) })) };
 }).filter(Boolean); st.remove(); return out; });
 // Reflow (a format with "reflow", such as large print): a page that overflows hands its last block to the next page,
 // a new one if needed, until every page fits. A single block taller than a page stays, and the layout check reports it.
@@ -324,7 +339,7 @@ const problems = await page.evaluate((sparse) => {
   document.querySelectorAll('.cc-sheet').forEach((s, i) => {
     for (const box of s.querySelectorAll('.cc-safe, .cc-panel-col')) {
       const r = box.getBoundingClientRect(); const pad = parseFloat(getComputedStyle(box).paddingBottom);
-      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead, .cc-device, .cc-letter__foot') || el.matches('.cc-sheet--last .cc-end')) continue; const e = el.getBoundingClientRect();
+      for (const el of box.querySelectorAll('*')) { if (el.closest('.cc-folio, .cc-masthead, .cc-device, .cc-letter__foot') || el.matches('.cc-sheet--last .cc-end, .cc-sheet--last .cc-end .cc-disclaimer')) continue; const e = el.getBoundingClientRect();
         if (e.width && e.height && (e.bottom > r.bottom - pad + 1 || (e.right > r.right + 1 && !el.closest('.cc-hero-fig')))) { out.push(`page ${i + 1}: content runs ${Math.max(0, Math.round((e.bottom - r.bottom + pad) / 3.78))} mm past the bottom or edge (${(el.innerText || el.tagName).trim().slice(0, 60)}...)`); break; } }
     }
     const isCol = c => c && c !== 'transparent' && !/rgba\(.*, 0\)$/.test(c);
@@ -495,6 +510,13 @@ if (audience === 'patient') { const text = (await page.evaluate(() => { const c 
     [/\b(very low|low|moderate|high) certainty\b/i, 'a GRADE certainty'], [/doi\.org|\bdoi:/i, 'a DOI'], [/\bPMID\b|PubMed/i, 'a PubMed id'], [/\bet al\b/i, '"et al."'],
     [/\bRCTs?\b|randomi[sz]ed controlled/i, 'a study design'], [/meta-analys[ie]s|systematic review/i, 'a study design']];
   for (const [re, what] of JARGON) { const m = text.match(re); if (m) problems.push(`patient material names ${what} ("${m[0]}"). Patients are never told how strong the research is: reference the claim with a {ref:<source id>} marker instead, or set "audience": "clinician" (docs/writing-guide.md)`); } }
+problems.push(...promotionProblems);
+// The standard disclaimer (proposal 46): exactly once, word for word, on every patient document.
+// In the closing field it sits in the field's own padding, so it is checked against the trim instead: at least 4 mm inside it.
+problems.push(...await page.evaluate(bleed => [...document.querySelectorAll('.cc-sheet--last .cc-end .cc-disclaimer')].flatMap(d => { const s = d.closest('.cc-sheet').getBoundingClientRect(); const gap = (s.bottom - d.getBoundingClientRect().bottom) / 3.7795 - bleed;
+  return gap < 4 ? [`the disclaimer is ${Math.max(0, gap).toFixed(1)} mm from the trim; text stays 4 mm inside it`] : []; }), fmt.bleed));
+if (audience === 'patient') { const want = fill(disclaimer.text); const got = await page.evaluate(() => [...document.querySelectorAll('.cc-disclaimer')].filter(e => e.getBoundingClientRect().height).map(e => e.innerText.replace(/\s+/g, ' ').trim()));
+  if (got.length !== 1 || got[0] !== want) problems.push(`patient material must close with the standard disclaimer, once and word for word (system/disclaimer.json); found ${got.length ? got.map(t => `"${t.slice(0, 40)}..."`).join(', ') : 'none'}`); }
 for (const [pg, f] of overfull) problems.push(`page ${pg} is ${Math.round(f * 100)}% full, so its parts are squeezed; leave out an optional block or move one to another page (the report lists each block's height)`);
 // Tagged PDF with an outline (idea 44), so screen readers get headings, lists and reading order from the same render.
 await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true, tagged: true, outline: true });
@@ -507,8 +529,9 @@ let n = 0; for (const s of await page.locator('.cc-sheet').all()) { const b = aw
   await page.screenshot({ path: `${base}-p${++n}.png`, clip: { x: Math.round(b.x), y, width: Math.floor(b.width), height: Math.floor(b.y + b.height) - y }, fullPage: true }); }
 await browser.close();
 // The render report (idea 28): page fill, block heights and the problems, as JSON beside the PDF for the builder.
-fs.writeFileSync(base + '.report.json', JSON.stringify({ slug: doc.slug, template: doc.template, format: fmtKey, audience, pages: pageFill.map((f, k) => ({ page: k + 1, ...f })), plan: planLines.map(l => l.text), problems }, null, 2) + '\n');
+fs.writeFileSync(base + '.report.json', JSON.stringify({ slug: doc.slug, template: doc.template, format: fmtKey, audience, purpose, pages: pageFill.map((f, k) => ({ page: k + 1, ...f })), plan: planLines.map(l => l.text), origins, disclaimer: audience === 'patient' ? { id: disclaimer.id, version: disclaimer.version, status: disclaimer.status } : null, problems }, null, 2) + '\n');
 console.log(`${doc.slug}: ${n} page(s), ${fmt.label} -> ${base}.pdf`);
+const own = origins.filter(o => o.kind !== 'reviewed'); if (own.length) console.log(`not reviewed: ${own.map(o => `${o.heading} (${o.kind === 'clinic' ? 'clinic' : o.changed ? 'edited' : 'marked edited, same words'})`).join(', ')}`);
 if (pageFill.length) console.log(`page fill: ${pageFill.map((x, k) => `p${k + 1} ${Math.round(x.fill * 100)}%`).join(', ')}`);
 if (problems.length) { console.error('CHECK FAILED:\n - ' + problems.join('\n - ')); process.exit(1); }
 console.log('checks passed');

@@ -67,6 +67,8 @@ A geometric chimp face: a round head, two ears, a face window cut from two brow 
 
 Every document is for patients or for clinicians, and the two look like the same studio made them: the same grid, type and colour. Patient documents never say how strong the research is and never show a level, a grade or a DOI; each claim carries a small superscript number instead, and a quiet numbered Harvard reference list sits at the foot of the last A4 page (above the closing field) or on a DL's back panel, in the smallest type style (docs/writing-guide.md, idea 03, 2026-12-07). Clinician references may be denser: each statement is followed by its level, grade, certainty and reference numbers as a quiet meta line in the brand's deep colour, never a coloured badge, and the document ends with numbered references whose DOI or PubMed links stay live in the PDF. The renderer enforces both.
 
+The standard disclaimer (proposal 46) closes every patient document in the smallest type style: inside the closing field of an A4, at least 4 mm from the trim, and under the clinic's details on a DL's back panel. It is part of the template, never typed into content. Blocks a clinician edited, or the clinic wrote, look exactly like reviewed ones in print; only `--proof` frames and labels them (proposal 18).
+
 ## Colour
 
 Clinic Chimp teal is the default swatch set. A clinic can choose another set (`system/swatches/`) or have one made from its logo with `scripts/new-brand.mjs`. Swatches only set colours.

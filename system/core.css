@@ -333,3 +333,9 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-options__head:first-child{grid-column:2}
 .cc-options>p{margin:0!important}
 .cc-factbox__groups:has(> :only-child){grid-template-columns:1fr}
+/* The standard disclaimer (proposal 46): placed by the template at the close of every patient document, small and quiet */
+.cc-disclaimer{margin:0;font-size:var(--t-meta);line-height:1.4;max-width:150mm;color:inherit;opacity:.8}
+/* Where a block's words came from (proposal 18): only --proof shows the mark, in the block's top corner, so the layout never moves */
+.cc-origin{display:none}
+.cc-proof .cc-block--own{position:relative;outline:1pt dashed var(--brand);outline-offset:1.5mm}
+.cc-proof .cc-origin{display:block;position:absolute;top:-4.6mm;right:0;margin:0;padding:.4mm 1.6mm;background:var(--brand);color:#fff;font-size:6.5pt;font-weight:500;letter-spacing:.02em;z-index:3}

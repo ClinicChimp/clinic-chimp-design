@@ -1,0 +1,71 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-reviewed-changed",
+  "_note": "Test: a block marked as reviewed whose words were changed (one word) is refused; it must be marked edited.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Where the *words* came from",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "heading": "What it is",
+            "paragraphs": [
+              "A brief block of reviewed text, printed exactly as it was approved."
+            ],
+            "origin": {
+              "kind": "reviewed",
+              "id": "test-block-what-it-is",
+              "version": 2,
+              "hash": "sha256-7be3f7ba3892fda2"
+            }
+          },
+          {
+            "advice": [
+              {
+                "kind": "do",
+                "heading": "Day to day",
+                "items": [
+                  "Wear your supportive shoes",
+                  "Keep up your stretches"
+                ],
+                "origin": {
+                  "kind": "edited",
+                  "id": "test-block-day-to-day",
+                  "version": 1,
+                  "hash": "sha256-0000000000000000"
+                }
+              },
+              {
+                "kind": "avoid",
+                "items": [
+                  "Going barefoot on hard floors",
+                  "Sudden jumps in walking"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "heading": "From the clinic",
+            "paragraphs": [
+              "The clinic's own note, written by its staff and never reviewed by Clinic Chimp."
+            ],
+            "origin": {
+              "kind": "clinic"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "_expect": "differ from the reviewed version"
+}

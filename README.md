@@ -69,10 +69,74 @@ Any block may take `heading` (one line) and `kicker` (a short line under it, on 
 | `cta` | The call to action band | Every flyer |
 | `statement` | Two to four short lines set large, the last in the brand colour (`lines`) | |
 | `swatches`, `specimen` | Colour chips and type samples, for style guides | |
-| `evidence` | Clinician documents only: each statement with its NHMRC level, grade, certainty and reference numbers as a quiet meta line (`items[{statement, level, grade, certainty, refs}]`) | Clinical reference "First-line care" |
-| `references` | Clinician documents only: numbered references, each linked to its DOI or PubMed record in the PDF (`items[{authors, year, title, journal, doi or pmid}]`) | Clinical reference "References" |
+| `evidence` | Clinician documents only: each statement with its NHMRC level, grade, certainty and reference numbers as a quiet meta line (`items[{statement, level, grade, certainty, refs}]`, or `items[{from: "<recommendation id>"}]` to build each item from the evidence repository; see Evidence records) | Clinical reference "First-line care" |
+| `references` | Clinician documents only: numbered references, each linked to its DOI or PubMed record in the PDF (`items[{authors, year, title, journal, doi or pmid}]`, or `"from": "evidence"` to list every source behind the record-built evidence items, numbered in order of first use) | Clinical reference "References" |
 
 Any block can take `heading` (a section heading), `eyebrow`, and `divided: true` (a hairline above it). The A4 template ends the last page with the call to action and, when `showLocations` is true, the clinic strip and a `badge` (private or concession).
+
+### Advice kinds
+
+Patient advice is written by kind, not by layout, so the same advice always looks the same in every document. `system/block-kinds.json` maps each kind to one fixed part. The kinds match the evidence repository's planned `patient_blocks` kinds.
+
+| Kind | Part | Fields |
+|---|---|---|
+| `do` | `actions` (the Do card) | `items` |
+| `avoid` | `actions` (the Do not card) | `items`, `note` (the reason) |
+| `get-help` | the alert: a `callout` with `kind: alert`, or the alert row of an `actions` part | `paragraphs`, `label` (default "Call us if") |
+| `self-care` | `steps` | `items[{title, text}]`, `cols`, `ruled` |
+| `treatment` | `features` (equal-height cards) | `items[{title, text, icon}]`, `cols` |
+| `what-to-expect` | `timeline` | `items[{value, note}]`, `vertical` |
+| `about` | `prose` | `paragraphs`, `lead`, `columns` |
+
+A content file lists advice in an advice group, which may stand anywhere a block can (in a page's or DL panel's `blocks` or `bottom`, or as one side of a `pair`):
+
+```json
+{ "advice": [
+  { "kind": "do", "heading": "Do and do not", "items": ["Keep moving, guided by pain"] },
+  { "kind": "avoid", "items": ["Ice on the area"], "note": "Both calm inflammation, and shockwave works by starting it." },
+  { "kind": "get-help", "paragraphs": ["Pain much worse than described, or numbness in the foot."] },
+  { "kind": "get-help", "label": "Safety", "paragraphs": ["We cannot treat you if you are pregnant."] }
+] }
+```
+
+- `do` and `avoid` next to each other in a group share one actions row, so the two cards are always the same height.
+- `get-help` in a group with `do` or `avoid` joins that actions part's alert row, after them. On its own (its own group, or a group without do or avoid) it is an alert callout, which on a DL panel is the bled alert field.
+- Every other kind makes its own block, in the order listed. Each entry also takes the section fields (`heading`, `kicker`, `eyebrow`, `label`, `divided`, `wide`); for a do and avoid pair the first entry's apply.
+- An unknown kind, or a field a kind does not take, fails the render and names the entry and the kinds allowed. `tests/must-fail/advice-unknown-kind.json` checks it.
+- Anything that is not advice (facts, chips, a split, an info note, the steps of a session) stays a plain block.
+
+### Evidence records
+
+Clinician `evidence` and `references` blocks can be built from the evidence repository (konradevjob/clinic-chimp-evidence) instead of typed by hand:
+
+```json
+{ "type": "evidence", "heading": "Orthoses", "items": [ { "from": "hallux-rigidus-foot-orthoses" } ] },
+{ "type": "references", "heading": "References", "from": "evidence" }
+```
+
+Each item takes the recommendation's statement, its NHMRC levels (from the sources behind it), its NHMRC grade and its GRADE certainty. The references block lists every source behind those findings (authors, year, title, journal and a DOI or PubMed link), numbered in order of first use, and each item's `refs` point at those numbers. Give the repository with `--evidence <path>` or `EVIDENCE_REPO` (a local checkout):
+
+```
+node scripts/render.mjs examples/clinic-chimp-clinical-reference-records.json --evidence ../clinic-chimp-evidence
+```
+
+- The render fails when a record is missing, superseded (its approval says so, or another recommendation `supersedes` it), or rests on a source whose `status` is `retracted`. A final render also refuses a recommendation that is not approved yet.
+- A document uses records for every evidence item or types them all, never a mix, so reference numbers cannot clash. Hand-typed documents work as before.
+- `npm test` reads the snapshot in `tests/evidence/repo` (real records copied from the evidence repository, plus made-up `test-*` records for the must-fail tests), and checks that `examples/clinic-chimp-clinical-reference-records.json` renders exactly as `tests/evidence/typed-twin.json`, the same document typed by hand.
+
+### Citations on patient documents
+
+Patient material references each claim with a small superscript number and ends with a numbered reference list in Harvard style (authors, year, title, journal, volume, pages), never with a DOI, PubMed id, level or grade (idea 03; docs/writing-guide.md). Write the marker straight after the claim:
+
+```json
+"paragraphs": ["Arch contouring on its own was no better than a flat insole in one trial.{ref:pmid-35272050}"]
+```
+
+- The id is a source in the evidence repository (`data/sources/<id>.yaml`, read with `--evidence <path>` or `EVIDENCE_REPO`) or in the content file's own `"sources"` map (`{"<id>": {authors[], year, title, journal, volume, issue, pages}}`). The evidence repository does not record volume and pages yet, so those print only from a content file's own sources.
+- One reference per claim (Konrad, 2026-12-07): a claim carries one marker, and two markers side by side fail the render. When several sources support the claim, list them in that marker, `{ref:<id>|<id>}`; the renderer cites only the one with the highest NHMRC level (`nhmrc_level`: I, II, III-1, III-2, III-3, IV, EO), then the newest, then the first listed. Only the cited source goes in the list.
+- Sources are numbered in order of first use; citing one again reuses its number. A4 prints the list at the foot of the last page, just above the closing field; a DL prints it on the back panel. Business documents take no citations.
+- The render fails when a marker has no reference, a listed source is never cited, a cited source is retracted, or a number on the page and the list disagree. `tests/profiles/handout-citations.json` and `dl-citations.json` show both placements.
+- Clinician documents use the `evidence` and `references` blocks instead.
 
 Images and icons are looked up next to the content file, then in `brands/<brand>/images/`, then in the shared library `images/` (icons in `icons/`).
 
@@ -133,7 +197,7 @@ Each pull request carries a `risk: low`, `risk: clinical` or `risk: structural` 
 
 - Never add styles to a template or to content. If a layout needs something new, add a block to `system/core.css` and `templates/blocks/` in its own PR so every document can use it.
 - Every document is written to `docs/writing-guide.md` and gets its editing pass.
-- Every handout, flyer and DL says who reads it: `"audience": "patient"` (the default for `a4` and `dl`) or `"clinician"`. Patient material never shows how evidence was graded; the renderer fails one that names NHMRC, GRADE, a level or grade, a certainty, a DOI or PubMed id, "et al." or a study design. `tests/must-fail/` holds documents that must be refused.
+- Every handout, flyer and DL says who reads it: `"audience": "patient"` (the default for `a4` and `dl`) or `"clinician"`. Patient material never says how strong the evidence is; it cites each claim with a numbered reference instead (see Citations on patient documents). Outside its reference list the renderer fails one that names NHMRC, GRADE, a level or grade, a certainty, a DOI or PubMed id, "et al." or a study design. `tests/must-fail/` holds documents that must be refused.
 - Every document meets the layout rules in `docs/design-brief.md` (no line under a coloured panel, no double lines, even box spacing, matching item and column lengths). The renderer checks them.
 - No patient details in this repository, ever. Photos of a patient need their consent and are kept out of the repository.
 - "myPod Podiatry" appears on clinic documents. "Clinic Chimp" is the platform.

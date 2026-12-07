@@ -1,0 +1,32 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "audience": "clinician",
+  "slug": "must-fail-evidence-superseded-record",
+  "_note": "Must fail: the recommendation is superseded, so the render must refuse it. npm test renders it with --evidence tests/evidence/repo.",
+  "_expect": "superseded",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Evidence *records*",
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "evidence",
+            "heading": "First-line care",
+            "items": [
+              {
+                "from": "test-superseded"
+              }
+            ]
+          },
+          {
+            "type": "references",
+            "heading": "References",
+            "from": "evidence"
+          }
+        ]
+      }
+    ]
+  }
+}

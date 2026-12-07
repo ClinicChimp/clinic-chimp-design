@@ -1,0 +1,23 @@
+id: pmid-42574728
+pmid: '42574728'
+doi: 10.7326/ANNALS-26-00710
+title: 'Surgery Versus Watchful Waiting for First Metatarsophalangeal Joint Osteoarthritis : A Randomized Controlled Trial.'
+authors:
+- Miettinen M
+- Sirola T
+- Lähdeoja T
+- Sandelin H
+- Nummela M
+journal: Annals of internal medicine
+year: 2026
+design: randomised controlled trial
+question_type: intervention
+nhmrc_level: II
+risk_of_bias: low
+risk_of_bias_tool: RoB 2
+population: Adults 40 and over with painful hallux rigidus, Finland
+sample_size: 90
+status: current
+status_checked_on: '2026-12-04'
+date_added: '2026-12-04'
+summary: First MTPJ fusion reduced walking pain far more than watchful waiting at 12 months (1.3 v 5.7 of 10; adjusted difference -5.0, 95% CI -6.1 to -3.9), beyond the minimal important difference.

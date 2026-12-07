@@ -1,0 +1,97 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "audience": "clinician",
+  "slug": "clinic-chimp-clinical-reference-records",
+  "_note": "The same document as examples/clinic-chimp-clinical-reference-records.json with every value typed by hand, copied from the records in tests/evidence/repo. npm test renders both and fails unless the pages match.",
+  "data": {
+    "eyebrow": "Clinical reference",
+    "title": "Hallux *rigidus*",
+    "subtitle": "Built from draft records in the evidence repository, not yet approved by a {profession}. It is not clinical advice.",
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "lead": true,
+            "paragraphs": [
+              "Each recommendation is followed by its NHMRC level of evidence, its NHMRC grade, its GRADE certainty and the references behind it. Every reference links to the paper, so the source is one click away from the PDF."
+            ]
+          },
+          {
+            "type": "evidence",
+            "heading": "Orthoses",
+            "items": [
+              {
+                "statement": "Foot orthoses can relieve big toe joint pain caused by excessive plantar pressure. Arch contouring on its own was no better than a flat insole in one trial, so build in features that limit big toe joint dorsiflexion, such as a Morton's (rigid) extension, and consider a stiff-plated or forefoot rocker shoe alongside them.",
+                "level": "I, II",
+                "grade": "B",
+                "certainty": "Moderate",
+                "refs": "1, 2, 3"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "heading": "When to refer",
+            "items": [
+              {
+                "statement": "When big toe joint pain persists despite footwear and non-surgical care, refer for a surgical opinion: joint fusion clearly reduced walking pain at 12 months compared with waiting.",
+                "level": "II",
+                "grade": "B",
+                "certainty": "Moderate",
+                "refs": "4, 5"
+              }
+            ]
+          },
+          {
+            "type": "references",
+            "heading": "References",
+            "items": [
+              {
+                "authors": "Paterson KL, Hinman RS, Metcalf BR, McManus F, Jones SE",
+                "year": "2022",
+                "title": "Effect of foot orthoses vs sham insoles on first metatarsophalangeal joint osteoarthritis symptoms: a randomized controlled trial.",
+                "journal": "Osteoarthritis and cartilage",
+                "doi": "10.1016/j.joca.2022.01.014",
+                "pmid": "35272050"
+              },
+              {
+                "authors": "Munteanu SE, Buldt A, Lithgow MJ, Cotchett M, Landorf KB",
+                "year": "2024",
+                "title": "Non-surgical interventions for treating osteoarthritis of the big toe joint.",
+                "journal": "The Cochrane database of systematic reviews",
+                "doi": "10.1002/14651858.CD007809.pub3",
+                "pmid": "38884172"
+              },
+              {
+                "authors": "Khaliliyan H, Ansari M, Bahramizadeh M, Ghaffari F, Sharafatvaziri A",
+                "year": "2026",
+                "title": "The role of orthotic devices in managing hallux rigidus: A systematic review and meta-analysis of clinical and biomechanical outcomes.",
+                "journal": "Foot (Edinburgh, Scotland)",
+                "doi": "10.1016/j.foot.2026.102264",
+                "pmid": "42202645"
+              },
+              {
+                "authors": "Miettinen M, Sirola T, Lähdeoja T, Sandelin H, Nummela M",
+                "year": "2026",
+                "title": "Surgery Versus Watchful Waiting for First Metatarsophalangeal Joint Osteoarthritis : A Randomized Controlled Trial.",
+                "journal": "Annals of internal medicine",
+                "doi": "10.7326/ANNALS-26-00710",
+                "pmid": "42574728"
+              },
+              {
+                "authors": "Gibson JN, Thomson CE",
+                "year": "2005",
+                "title": "Arthrodesis or total replacement arthroplasty for hallux rigidus: a randomized controlled trial.",
+                "journal": "Foot & ankle international",
+                "doi": "10.1177/107110070502600904",
+                "pmid": "16174497"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

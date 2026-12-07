@@ -14,11 +14,15 @@ Every word on a Clinic Chimp document is written to this guide. Documents are ma
 
 Decide the audience before writing a word, and write it into the content file as `"audience": "patient"` or `"audience": "clinician"`. Handouts, flyers and DLs are for patients unless they say otherwise.
 
-**Patients** need to know the advice is backed by research, not how it was graded. "Level III-2, grade C" means nothing to them.
+**Patients** (idea 03, Konrad, 2026-12-07) are never told how strong the research is, neither as a grade ("Level III-2, grade C") nor in plain words ("Good research supports this"). Instead each claim points to its source.
 
-- Say it plainly, at most once per claim: "Good research supports this", "Some research supports this", "Research is limited, so this is based on expert advice". Use the wording the evidence repository gives for that recommendation (its plain evidence line) when it has one.
-- Never print NHMRC, GRADE, a level (Level II) or a grade (grade B), a certainty (moderate certainty), a DOI or PubMed id, a journal or study name, "et al.", or study designs (RCT, meta-analysis, systematic review). The renderer fails patient material that does.
-- A short closing line may say where the advice comes from: "This advice follows current research, reviewed by your {profession}."
+- Every claim is referenced: a small superscript number beside it, and a numbered reference list on the document in Harvard style (authors, year, title, journal, volume, pages). Patients never see a DOI or PubMed id. The references come from the claim's citations in the evidence repository.
+- Write the marker `{ref:<source id>}` straight after the claim, using the source's id from the evidence repository (or from the content file's own `"sources"`). The renderer numbers sources in order of first use and prints the list at the foot of the last A4 page, or on a DL's back panel. A marker with no reference, or a reference no marker cites, fails the render. See the README, "Citations on patient documents".
+- A referenced claim reads: "Arch contouring on its own was no better than a flat insole in one trial.{ref:pmid-35272050}", printed as "...in one trial.¹".
+- One reference per claim, at most, and it is the strongest source that supports the claim (Konrad, 2026-12-07): the one with the highest NHMRC level of evidence. Where several sources support a claim, list them all in one marker, `{ref:<id>|<id>}`, and the renderer cites only the strongest (ties go to the newest, then the first listed). Two markers on one claim fail the render.
+- Options are listed plainly, with no evidence words: "Things to try first: supportive shoes, all day; calf and arch stretches; strengthening, as shown; change the load, not stop."
+- Outside the reference list, never print NHMRC, GRADE, a level (Level II) or a grade (grade B), a certainty (moderate certainty), a DOI or PubMed id, a journal or study name, "et al.", or study designs (RCT, meta-analysis, systematic review). The renderer fails patient material that does.
+- No closing line about research. The references carry it; a line such as "This advice follows current research" says nothing the numbers do not.
 
 **Clinicians** (protocols, quick references, evidence summaries) can have the science in full.
 

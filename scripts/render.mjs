@@ -6,6 +6,8 @@
 // Exit code 1 when a layout check fails: fix the content (shorter text, another page), never the styles.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 import Mustache from 'mustache';
+import { resolveEvidence } from './lib/evidence.mjs';
+import { resolveCitations, supHtml } from './lib/citations.mjs';
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = createRequire('/opt/node-tools/')('playwright')); }
@@ -31,7 +33,7 @@ for (const r of brand.regions || []) r.clinics.forEach((c, i) => { c.last = i ==
 // Keys a block partial may read. Missing ones are set to null so Mustache never borrows a value from the page or document.
 const KEYS = ['num', 'heading', 'eyebrow', 'label', 'title', 'subtitle', 'text', 'note', 'value', 'caption', 'image', 'icon', 'alt', 'height', 'items', 'paragraphs',
   'columns', 'lead', 'kind', 'sub', 'total', 'rows', 'groups', 'tag', 'code', 'name', 'price', 'source', 'vertical', 'ruled', 'stack', 'do', 'dont', 'call',
-  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alertCount', 'hasAlerts',
+  'left', 'right', 'divided', 'blocks', 'bottom', 'hasBottom', 'cols', 'count', 'kicker', 'unit', 'tone', 'wide', 'slot', 'safety', 'alerts', 'alertCount', 'hasAlerts',
   'statement', 'level', 'grade', 'certainty', 'refs', 'authors', 'year', 'journal', 'doi', 'pmid', 'link', 'linkText', 'n'];
 const TYPES = ['statement', 'prose', 'hero', 'facts', 'chips', 'split', 'callout', 'features', 'steps', 'timeline', 'actions', 'stat', 'list', 'defs', 'pricing', 'medicare', 'pair', 'clinics', 'cta', 'swatches', 'specimen', 'evidence', 'references'];
 const prep = (o, inBlock) => {
@@ -41,7 +43,7 @@ const prep = (o, inBlock) => {
     if (!TYPES.includes(o.type)) throw new Error(`Unknown block type "${o.type}". Use one of: ${TYPES.join(', ')}`);
     for (const t of TYPES) o['is_' + t] = o.type === t;
     o.count ??= o.type === 'actions' ? ['do', 'dont'].filter(k => o[k]).length : (o.items || []).length;
-    if (o.type === 'actions') { o.alertCount = ['call', 'safety'].filter(k => o[k]).length; o.hasAlerts = o.alertCount > 0; }
+    if (o.type === 'actions') { o.alertCount = ['call', 'safety'].filter(k => o[k]).length + (o.alerts || []).length; o.hasAlerts = o.alertCount > 0; }
     o.cols ??= 2; inBlock = true;
   }
   if ((Array.isArray(o.blocks) || Array.isArray(o.bottom)) && !('first' in o)) inBlock = true; // DL panels (not A4 pages, which read the document's title)
@@ -53,6 +55,44 @@ const prep = (o, inBlock) => {
   if (inBlock) for (const k of KEYS) if (!(k in o)) o[k] = null;
 };
 const data = structuredClone(doc.data);
+// Advice block kinds (system/block-kinds.json): an advice group, {"advice": [{"kind": "do", ...}, ...]}, in any list of
+// blocks (or as one side of a pair) becomes the fixed part for each kind, so the same advice always looks the same.
+// do and avoid next to each other share one actions row; get-help in a group with them joins that row's alerts.
+const blockKinds = JSON.parse(fs.readFileSync(path.join(root, 'system/block-kinds.json'), 'utf8'));
+const adviceBlocks = (group, where) => {
+  if (!Array.isArray(group.advice) || !group.advice.length) throw new Error(`${where}: "advice" must be a list of entries, each with a "kind"`);
+  const extra = Object.keys(group).filter(k => k !== 'advice' && k[0] !== '_'); if (extra.length) throw new Error(`${where}: an advice group takes only "advice"; put ${extra.join(', ')} on an entry`);
+  const out = []; let actions = null; const kinds = Object.keys(blockKinds.kinds);
+  const hasActions = group.advice.some(e => e && ['do', 'avoid'].includes(e.kind));
+  group.advice.forEach((e, i) => {
+    const at = `${where}, advice entry ${i + 1}`; const def = blockKinds.kinds[e && e.kind];
+    if (!def) throw new Error(`${at}: unknown advice kind "${e && e.kind}". Use one of: ${kinds.join(', ')} (system/block-kinds.json)`);
+    const allowed = ['kind', ...blockKinds.section, ...def.fields];
+    const bad = Object.keys(e).filter(k => !allowed.includes(k) && k[0] !== '_'); if (bad.length) throw new Error(`${at}: a ${e.kind} entry does not take ${bad.join(', ')}. It takes ${[...def.fields, ...blockKinds.section].join(', ')}`);
+    const section = Object.fromEntries(blockKinds.section.filter(k => k in e && !(e.kind === 'get-help' && k === 'label')).map(k => [k, e[k]]));
+    if (def.part === 'actions') {
+      if (!actions || actions[def.slot] || actions.alerts) { actions = { type: 'actions' }; out.push(actions); }
+      for (const [k, v] of Object.entries(section)) actions[k] ??= v;
+      actions[def.slot] = Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]]));
+    } else if (e.kind === 'get-help') {
+      const alert = { label: e.label || def.defaultLabel, paragraphs: e.paragraphs || [] };
+      if (!alert.paragraphs.length) throw new Error(`${at}: a get-help entry needs "paragraphs" saying exactly what to look for`);
+      if (hasActions && actions) (actions.alerts ||= []).push(alert);
+      else if (hasActions) throw new Error(`${at}: list get-help after the do and avoid entries it belongs with`);
+      else { actions = null; out.push({ type: def.part, kind: def.callout, ...section, label: alert.label, paragraphs: alert.paragraphs }); }
+    } else { actions = null; out.push({ type: def.part, ...section, ...Object.fromEntries(def.fields.filter(k => k in e).map(k => [k, e[k]])) }); }
+  });
+  return out;
+};
+const expandAdvice = (o, where) => {
+  if (Array.isArray(o)) { for (let i = o.length - 1; i >= 0; i--) { const x = o[i]; if (x && typeof x === 'object' && !Array.isArray(x) && 'advice' in x && !x.type) o.splice(i, 1, ...adviceBlocks(x, `${where}[${i}]`)); else expandAdvice(x, `${where}[${i}]`); } return; }
+  if (!o || typeof o !== 'object') return;
+  for (const [k, v] of Object.entries(o)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && 'advice' in v && !v.type) { const b = adviceBlocks(v, `${where}.${k}`); if (b.length !== 1) throw new Error(`${where}.${k}: an advice group here must make exactly one block, not ${b.length}`); o[k] = b[0]; }
+    else expandAdvice(v, `${where}.${k}`);
+  }
+};
+expandAdvice(data, 'data');
 // Who reads it (Konrad, 2026-12-06). Patient material says evidence plainly; clinician material names each claim's
 // NHMRC level and grade and links its source. Handouts and DLs are for patients unless they say otherwise.
 const AUDIENCES = ['patient', 'clinician'];
@@ -62,6 +102,13 @@ data.audience = audience; data.forClinicians = audience === 'clinician';
 // References: numbered in order, each linked to its DOI, or else PubMed, so a clinician can open the paper from the PDF.
 const refLink = r => r.doi ? 'https://doi.org/' + r.doi : r.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + r.pmid + '/' : (typeof r.link === 'string' && /^https:\/\//.test(r.link) ? r.link : null);
 const eachBlock = (o, fn) => { if (Array.isArray(o)) return o.forEach(x => eachBlock(x, fn)); if (o && typeof o === 'object') { if (typeof o.type === 'string') fn(o); for (const v of Object.values(o)) eachBlock(v, fn); } };
+// Evidence records: {"from": "<recommendation id>"} items, read from --evidence <path> or EVIDENCE_REPO (scripts/lib/evidence.mjs).
+const evidenceRepo = args.includes('--evidence') ? args[args.indexOf('--evidence') + 1] : process.env.EVIDENCE_REPO;
+if (audience === 'clinician') resolveEvidence(data.pages || [], { repo: evidenceRepo, final: args.includes('--final') || path.relative(root, path.resolve(file)).split(path.sep)[0] === 'content' });
+// Numbered citations (patient documents): {ref:<source id>} markers in any text, with the reference list placed by the
+// template, A4 at the foot of the last page and a DL on its back panel (scripts/lib/citations.mjs).
+data.citations = resolveCitations(data, { local: doc.sources, repo: evidenceRepo, audience, template: doc.template });
+if (data.citations && doc.template === 'dl') { if (!data.back) throw new Error('A DL with citations needs a back panel for its references'); data.back.cites = data.citations; }
 eachBlock(data.pages || [], b => {
   if ((b.type === 'evidence' || b.type === 'references') && audience !== 'clinician') throw new Error(`The ${b.type} block is for clinician documents. Set "audience": "clinician", or say the evidence plainly for patients (docs/writing-guide.md).`);
   if (b.type === 'references') (b.items || []).forEach((r, i) => { r.n = i + 1; r.link = refLink(r); r.linkText = r.doi ? 'doi.org/' + r.doi : r.pmid ? 'PubMed ' + r.pmid : r.link; if (!r.link) throw new Error(`Reference ${i + 1} has no doi, pmid or https link`); });
@@ -160,7 +207,7 @@ brand.fontFamily = brand.font.family; brand.displayFamily = (brand.displayFont |
 brand.weightList = (brand.font.weights || [400, 700]).map(w => ({ weight: w, name: WEIGHT_NAMES[w] || String(w) }));
 const partials = {}; const bdir = path.join(root, 'templates/blocks');
 for (const f of fs.readdirSync(bdir)) partials[path.basename(f, '.html')] = fs.readFileSync(path.join(bdir, f), 'utf8');
-const body = Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand, clinic, user }, partials);
+const body = supHtml(Mustache.render(tpl.replace(/<!--[\s\S]*?-->/, ''), { ...data, brand, clinic, user }, partials));
 
 const faces = [brand.font, ...(brand.displayFont ? [brand.displayFont] : [])];
 // A font is either a @fontsource package, or the clinic's own files in brands/<brand>/fonts ({ "files": { "400": "Name-Regular.woff2", "400italic": ... } }).
@@ -358,11 +405,18 @@ if (finalRender) { const text = (await page.evaluate(() => document.body.innerTe
     problems.push(`${field} is still the made-up default ("${value.trim()}"); add it to the clinic's profile or leave it out`); }
 // Patient material never shows how the evidence was graded (Konrad, 2026-12-06): it may say research supports
 // the advice, in plain words, but a level, a grade or a DOI means nothing to a patient. docs/writing-guide.md.
-if (audience === 'patient') { const text = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+// Citations: every superscript number has a reference in the list, and every reference is cited at least once.
+{ const { cited, listed } = await page.evaluate(() => ({ cited: [...document.querySelectorAll('.cc-cite')].map(e => e.textContent.trim()), listed: [...document.querySelectorAll('.cc-cites > li')].map(e => e.dataset.n) }));
+  const noRef = [...new Set(cited)].filter(n => !listed.includes(n)); const noMark = listed.filter(n => !cited.includes(n));
+  if (noRef.length) problems.push(`citation ${noRef.join(', ')} has no reference in the list on the page`);
+  if (noMark.length) problems.push(`reference ${noMark.join(', ')} is listed but no claim on the page cites it`);
+  if (/\{ref:/.test(await page.evaluate(() => document.body.innerText))) problems.push('a citation marker {ref:...} was left unresolved on the page'); }
+// The patient reference list is the one place a journal and a paper's own title may appear; the rest is checked.
+if (audience === 'patient') { const text = (await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('.cc-cites').forEach(e => e.remove()); document.documentElement.appendChild(c); const t = c.innerText; c.remove(); return t; })).replace(/\s+/g, ' ');
   const JARGON = [[/\bNHMRC\b/, 'NHMRC'], [/\bGRADE\b/, 'GRADE'], [/\bLevel (I{1,3}|IV)(-[123])?\b/i, 'an evidence level'], [/\bgrade [A-D]\b/i, 'an evidence grade'],
     [/\b(very low|low|moderate|high) certainty\b/i, 'a GRADE certainty'], [/doi\.org|\bdoi:/i, 'a DOI'], [/\bPMID\b|PubMed/i, 'a PubMed id'], [/\bet al\b/i, '"et al."'],
     [/\bRCTs?\b|randomi[sz]ed controlled/i, 'a study design'], [/meta-analys[ie]s|systematic review/i, 'a study design']];
-  for (const [re, what] of JARGON) { const m = text.match(re); if (m) problems.push(`patient material names ${what} ("${m[0]}"). Say it plainly, for example "Good research supports this", or set "audience": "clinician" (docs/writing-guide.md)`); } }
+  for (const [re, what] of JARGON) { const m = text.match(re); if (m) problems.push(`patient material names ${what} ("${m[0]}"). Patients are never told how strong the research is: reference the claim with a {ref:<source id>} marker instead, or set "audience": "clinician" (docs/writing-guide.md)`); } }
 await page.pdf({ path: base + '.pdf', width: W + 'mm', height: H + 'mm', printBackground: true, preferCSSPageSize: true });
 // Clinician references must stay clickable in the PDF: count the link annotations against the references.
 const refCount = await page.locator('.cc-refs a[href]').count();

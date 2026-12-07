@@ -1,0 +1,22 @@
+id: pmid-42202645
+pmid: '42202645'
+doi: 10.1016/j.foot.2026.102264
+title: 'The role of orthotic devices in managing hallux rigidus: A systematic review and meta-analysis of clinical and biomechanical outcomes.'
+authors:
+- Khaliliyan H
+- Ansari M
+- Bahramizadeh M
+- Ghaffari F
+- Sharafatvaziri A
+journal: Foot (Edinburgh, Scotland)
+year: 2026
+design: systematic review with meta-analysis
+question_type: intervention
+nhmrc_level: I
+risk_of_bias: some concerns
+risk_of_bias_tool: AMSTAR 2
+population: Eleven RCTs of orthoses and footwear in hallux rigidus, clinical and biomechanical outcomes
+status: current
+status_checked_on: '2026-12-04'
+date_added: '2026-12-04'
+summary: Orthoses change foot mechanics and pain fell in several trials, but pooled Foot Function Index showed no change (I squared 97%). Mostly biomechanical outcomes; designs differ widely.

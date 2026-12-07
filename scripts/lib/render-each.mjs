@@ -28,3 +28,10 @@ export const render = (file, args, quiet = false) => {
     { cwd: root, stdio: ['ignore', 'ignore', quiet ? 'ignore' : 'inherit'] });
   return r.status === 0;
 };
+
+// Render one document and keep what the renderer printed on stderr, to check why a render was refused.
+export const renderCapture = (file, args) => {
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'render.mjs'), file, ...args],
+    { cwd: root, stdio: ['ignore', 'ignore', 'pipe'], encoding: 'utf8' });
+  return { ok: r.status === 0, stderr: r.stderr || '' };
+};

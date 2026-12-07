@@ -1,0 +1,16 @@
+# Made up for tests/must-fail/evidence-retracted-source.json. Not evidence.
+id: test-retracted-source
+condition: test.made-up
+statement: A made-up recommendation resting on a retracted source.
+strength: conditional
+certainty: low
+nhmrc_grade: C
+evidence_levels:
+  highest: II
+  sources: 1
+  counts:
+    II: 1
+findings:
+- test-retracted-finding
+approval:
+  status: draft

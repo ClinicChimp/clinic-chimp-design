@@ -1,0 +1,32 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "must-fail-advice-unknown-kind",
+  "_note": "Must fail: \"tips\" is not an advice kind in system/block-kinds.json, so the render must refuse it rather than guess a layout.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Unknown advice kind",
+    "pages": [
+      {
+        "blocks": [
+          {
+            "advice": [
+              {
+                "kind": "tips",
+                "heading": "What helps",
+                "items": [
+                  {
+                    "title": "Rest",
+                    "text": "Rest the foot."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "_expect": "unknown advice kind \"tips\""
+}

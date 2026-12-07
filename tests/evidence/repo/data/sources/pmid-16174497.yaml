@@ -1,0 +1,20 @@
+id: pmid-16174497
+pmid: '16174497'
+doi: 10.1177/107110070502600904
+title: 'Arthrodesis or total replacement arthroplasty for hallux rigidus: a randomized controlled trial.'
+authors:
+- Gibson JN
+- Thomson CE
+journal: Foot & ankle international
+year: 2005
+design: randomised controlled trial
+question_type: intervention
+nhmrc_level: II
+risk_of_bias: some concerns
+risk_of_bias_tool: RoB 2
+population: Adults with hallux rigidus
+sample_size: 77
+status: current
+status_checked_on: '2026-12-04'
+date_added: '2026-12-04'
+summary: Fusion improved pain more than total joint replacement at 24 months; 6 of 39 replacements were removed for loosening, and most patients preferred fusion.

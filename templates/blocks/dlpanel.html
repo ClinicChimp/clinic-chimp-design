@@ -1,5 +1,5 @@
 <div class="dl-panel dl-panel--{{#tone}}{{tone}}{{/tone}}{{^tone}}paper{{/tone}}">
   <div class="dl-panel__head">{{#eyebrow}}<p class="cc-eyebrow">{{eyebrow}}</p>{{/eyebrow}}<h2 class="dl-h">{{heading}}</h2></div>
-  <div class="dl-flow">{{#sections}}<div class="dl-sec">{{#group}}{{> block}}{{/group}}</div>{{/sections}}{{#contact}}<div class="dl-contact">{{> logo}}{{> contact}}</div>{{/contact}}</div>
+  <div class="dl-flow">{{#sections}}<div class="dl-sec">{{#group}}{{> block}}{{/group}}</div>{{/sections}}{{#cites}}<div class="dl-sec dl-sec--cites">{{> cites}}</div>{{/cites}}{{#contact}}<div class="dl-contact">{{> logo}}{{> contact}}</div>{{/contact}}</div>
   {{#image}}<figure class="dl-photo" style="--photo-min:{{imageHeight}}"><img src="{{image}}" alt="{{alt}}"></figure>{{/image}}
 </div>

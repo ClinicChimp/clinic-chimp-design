@@ -152,6 +152,12 @@ strong,b{font-weight:600;color:var(--ink)}
 .cc-refs__n{font-weight:600;font-variant-numeric:tabular-nums;color:var(--brand-deep)}
 .cc-refs__journal{font-style:normal;color:var(--ink-body)}
 .cc-refs a{color:var(--brand-deep);text-decoration:none;font-weight:600;white-space:nowrap}
+/* patient citations (idea 03): a small superscript number beside a claim, and a quiet numbered reference list at the foot of the last page (A4) or on the back panel (DL) */
+.cc-cite{font-size:.62em;line-height:0;vertical-align:.55em;font-weight:600;font-variant-numeric:tabular-nums;color:var(--brand-deep);margin-left:.12em}
+.cc-cites{list-style:none;padding:0;margin:0;font-size:var(--t-meta);line-height:1.45;color:var(--text);max-width:150mm}
+.cc-cites li{display:grid;grid-template-columns:3.4mm 1fr;break-inside:avoid} .cc-cites li+li{margin-top:.8mm}
+.cc-cites__n{font-weight:600;font-variant-numeric:tabular-nums;color:var(--brand-deep)}
+.cc-safe>.cc-cites{margin-top:auto} .cc-sheet--last .cc-cites+.cc-end{margin-top:var(--gap-lg)}
 
 /* label and text rows in a panel (schedules, details) */
 .cc-defs{background:var(--tint);border-radius:var(--radius-sm);padding:3.4mm 4mm}

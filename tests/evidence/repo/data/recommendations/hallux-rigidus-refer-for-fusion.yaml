@@ -1,0 +1,34 @@
+id: hallux-rigidus-refer-for-fusion
+condition: toes.hallux.hallux-limitus-rigidus
+statement: 'When big toe joint pain persists despite footwear and non-surgical care, refer for a surgical opinion: joint fusion clearly reduced walking pain at 12 months compared with waiting.'
+strength: conditional
+certainty: moderate
+nhmrc_grade: B
+evidence_levels:
+  highest: II
+  sources: 2
+  counts:
+    II: 2
+  by_direction:
+    favours intervention:
+      II: 1
+    favours comparator:
+      II: 1
+  question_types:
+  - intervention
+grade_domains:
+  starting_certainty: high
+  risk_of_bias: not serious
+  inconsistency: not serious
+  indirectness: not serious
+  imprecision: serious
+  publication_bias: undetected
+  upgraded_for: []
+grade_rationale: 'A 2026 low-risk-of-bias RCT (90 people) found a large, clinically important benefit of fusion over watchful waiting; an older RCT found fusion better than total joint replacement. Moderate: single trials for each comparison, short follow-up.'
+findings:
+- pmid-42574728-fusion
+- pmid-16174497-replacement
+approval:
+  status: draft
+last_reviewed: '2026-12-04'
+next_review_due: '2027-12-04'

@@ -1,0 +1,7 @@
+# Made up for the must-fail tests. Not evidence.
+id: test-retracted-finding
+source: test-retracted
+condition: test.made-up
+intervention: Made-up intervention
+outcome: Made-up outcome
+direction: favours intervention

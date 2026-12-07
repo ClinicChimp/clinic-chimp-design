@@ -17,16 +17,20 @@
       "heading": "Right for you?",
       "blocks": [
         {
-          "type": "prose",
-          "lead": true,
-          "paragraphs": [
-            "Shockwave suits pain that has lasted longer than two to three months."
-          ]
-        },
-        {
-          "type": "prose",
-          "paragraphs": [
-            "In the first weeks of an injury other treatments work better. Your {profession} assesses you first, because nerve pain, bursitis and stress fractures can feel alike and need very different care."
+          "advice": [
+            {
+              "kind": "about",
+              "paragraphs": [
+                "Shockwave suits pain that has lasted longer than two to three months."
+              ],
+              "lead": true
+            },
+            {
+              "kind": "about",
+              "paragraphs": [
+                "In the first weeks of an injury other treatments work better. Your {profession} assesses you first, because nerve pain, bursitis and stress fractures can feel alike and need very different care."
+              ]
+            }
           ]
         },
         {
@@ -56,37 +60,46 @@
       "heading": "Aftercare",
       "blocks": [
         {
-          "type": "prose",
-          "paragraphs": [
-            "Many people feel better straight away. That early relief is the pain settling, not the injury healing, so it can wear off over a day or two. A mild ache or redness for a day or two is normal.",
-            "Use paracetamol if you need pain relief. Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
+          "advice": [
+            {
+              "kind": "about",
+              "paragraphs": [
+                "Many people feel better straight away. That early relief is the pain settling, not the injury healing, so it can wear off over a day or two. A mild ache or redness for a day or two is normal.",
+                "Use paracetamol if you need pain relief. Ice and anti-inflammatories settle inflammation down, and shockwave works by starting it."
+              ]
+            }
           ]
         },
         {
-          "type": "actions",
-          "do": {
-            "items": [
-              "Keep moving",
-              "Paracetamol",
-              "Your exercises"
-            ]
-          },
-          "dont": {
-            "items": [
-              "Ice on the area",
-              "Anti-inflammatories",
-              "Running or jumping"
-            ]
-          }
+          "advice": [
+            {
+              "kind": "do",
+              "items": [
+                "Keep moving",
+                "Paracetamol",
+                "Your exercises"
+              ]
+            },
+            {
+              "kind": "avoid",
+              "items": [
+                "Ice on the area",
+                "Anti-inflammatories",
+                "Running or jumping"
+              ]
+            }
+          ]
         }
       ],
       "bottom": [
         {
-          "type": "callout",
-          "kind": "alert",
-          "label": "Call us if",
-          "paragraphs": [
-            "Pain is much worse than expected, you see heavy bruising or swelling, or the foot goes numb."
+          "advice": [
+            {
+              "kind": "get-help",
+              "paragraphs": [
+                "Pain is much worse than expected, you see heavy bruising or swelling, or the foot goes numb."
+              ]
+            }
           ]
         }
       ],
@@ -98,16 +111,20 @@
         "heading": "What it is",
         "blocks": [
           {
-            "type": "prose",
-            "lead": true,
-            "paragraphs": [
-              "Strong sound waves that restart a healing process the body has stopped."
-            ]
-          },
-          {
-            "type": "prose",
-            "paragraphs": [
-              "A small handheld applicator rests on your skin; there is no electricity. Your {profession} sets the pressure and speed to suit the tissue and what you can tolerate."
+            "advice": [
+              {
+                "kind": "about",
+                "paragraphs": [
+                  "Strong sound waves that restart a healing process the body has stopped."
+                ],
+                "lead": true
+              },
+              {
+                "kind": "about",
+                "paragraphs": [
+                  "A small handheld applicator rests on your skin; there is no electricity. Your {profession} sets the pressure and speed to suit the tissue and what you can tolerate."
+                ]
+              }
             ]
           },
           {
@@ -125,11 +142,14 @@
         ],
         "bottom": [
           {
-            "type": "callout",
-            "kind": "alert",
-            "label": "Safety",
-            "paragraphs": [
-              "We cannot treat you if you are pregnant, have an infection in the area, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners and some conditions are assessed individually."
+            "advice": [
+              {
+                "kind": "get-help",
+                "label": "Safety",
+                "paragraphs": [
+                  "We cannot treat you if you are pregnant, have an infection in the area, have had a cortisone injection there in the last six weeks, or are under 18. Blood thinners and some conditions are assessed individually."
+                ]
+              }
             ]
           }
         ]
@@ -140,23 +160,27 @@
         "heading": "Four effects",
         "blocks": [
           {
-            "type": "features",
-            "items": [
+            "advice": [
               {
-                "title": "Rebuilds the tissue",
-                "text": "Prompts the cells that build tendon to lay down fresh collagen."
-              },
-              {
-                "title": "Improves blood flow",
-                "text": "Draws new vessels into tissue the body had stopped supplying."
-              },
-              {
-                "title": "Signals for help",
-                "text": "A controlled inflammation, so the body treats the injury as new."
-              },
-              {
-                "title": "Turns down the pain",
-                "text": "Releases endorphins and quietens over-sensitive nerves."
+                "kind": "treatment",
+                "items": [
+                  {
+                    "title": "Rebuilds the tissue",
+                    "text": "Prompts the cells that build tendon to lay down fresh collagen."
+                  },
+                  {
+                    "title": "Improves blood flow",
+                    "text": "Draws new vessels into tissue the body had stopped supplying."
+                  },
+                  {
+                    "title": "Signals for help",
+                    "text": "A controlled inflammation, so the body treats the injury as new."
+                  },
+                  {
+                    "title": "Turns down the pain",
+                    "text": "Releases endorphins and quietens over-sensitive nerves."
+                  }
+                ]
               }
             ]
           }

@@ -16,17 +16,21 @@
       {
         "blocks": [
           {
-            "type": "prose",
-            "lead": true,
-            "paragraphs": [
-              "Plantar heel pain usually settles, but it settles slowly: most people improve over three to six months. The plan below is what shortens that."
-            ]
-          },
-          {
-            "type": "prose",
-            "heading": "Why it hurts",
-            "paragraphs": [
-              "The plantar fascia is a thick band of tissue from your heel to your toes that holds up your arch. Given more load than it can recover from, the heel end gets sore and thickened, and hurts most with the first steps after rest."
+            "advice": [
+              {
+                "kind": "about",
+                "paragraphs": [
+                  "Plantar heel pain usually settles, but it settles slowly: most people improve over three to six months. The plan below is what shortens that."
+                ],
+                "lead": true
+              },
+              {
+                "kind": "about",
+                "heading": "Why it hurts",
+                "paragraphs": [
+                  "The plantar fascia is a thick band of tissue from your heel to your toes that holds up your arch. Given more load than it can recover from, the heel end gets sore and thickened, and hurts most with the first steps after rest."
+                ]
+              }
             ]
           },
           {
@@ -40,27 +44,31 @@
             ]
           },
           {
-            "type": "steps",
-            "heading": "What helps",
-            "items": [
+            "advice": [
               {
-                "title": "Supportive shoes, all day",
-                "text": "Even at home. Bare feet on hard floors often keep it sore."
-              },
-              {
-                "title": "Calf and arch stretches",
-                "text": "Before your first steps each morning and after sitting."
-              },
-              {
-                "title": "Strengthening, as shown",
-                "text": "Slow heel raises build capacity. Your {profession} sets the dose."
-              },
-              {
-                "title": "Change the load, not stop",
-                "text": "Swap some walking or running for cycling or swimming."
+                "kind": "self-care",
+                "heading": "What helps",
+                "items": [
+                  {
+                    "title": "Supportive shoes, all day",
+                    "text": "Even at home. Bare feet on hard floors often keep it sore."
+                  },
+                  {
+                    "title": "Calf and arch stretches",
+                    "text": "Before your first steps each morning and after sitting."
+                  },
+                  {
+                    "title": "Strengthening, as shown",
+                    "text": "Slow heel raises build capacity. Your {profession} sets the dose."
+                  },
+                  {
+                    "title": "Change the load, not stop",
+                    "text": "Swap some walking or running for cycling or swimming."
+                  }
+                ],
+                "cols": 2
               }
-            ],
-            "cols": 2
+            ]
           },
           {
             "type": "pair",
@@ -72,11 +80,14 @@
               ]
             },
             "right": {
-              "type": "callout",
-              "kind": "alert",
-              "label": "See us sooner",
-              "paragraphs": [
-                "If it began with an injury, wakes you at night, or brings swelling or numbness."
+              "advice": [
+                {
+                  "kind": "get-help",
+                  "label": "See us sooner",
+                  "paragraphs": [
+                    "If it began with an injury, wakes you at night, or brings swelling or numbness."
+                  ]
+                }
               ]
             }
           }

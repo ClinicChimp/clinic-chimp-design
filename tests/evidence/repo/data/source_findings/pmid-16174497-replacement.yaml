@@ -1,0 +1,9 @@
+id: pmid-16174497-replacement
+source: pmid-16174497
+condition: toes.hallux.hallux-limitus-rigidus
+intervention: Total joint replacement
+comparator: Fusion
+outcome: Pain
+direction: favours comparator
+effect_size: Greater improvement with fusion (P = 0.01); 6 of 39 implants removed
+follow_up: 24 months

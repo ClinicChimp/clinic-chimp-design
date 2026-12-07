@@ -1,0 +1,32 @@
+{
+  "template": "a4",
+  "brand": "clinic-chimp",
+  "audience": "clinician",
+  "slug": "must-fail-evidence-missing-record",
+  "_note": "Must fail: no recommendation has this id, so the render must refuse it. npm test renders it with --evidence tests/evidence/repo.",
+  "_expect": "is missing from the evidence repository",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Evidence *records*",
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "evidence",
+            "heading": "First-line care",
+            "items": [
+              {
+                "from": "test-no-such-record"
+              }
+            ]
+          },
+          {
+            "type": "references",
+            "heading": "References",
+            "from": "evidence"
+          }
+        ]
+      }
+    ]
+  }
+}

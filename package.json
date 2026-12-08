@@ -6,8 +6,9 @@
   "scripts": {
     "render": "node scripts/render.mjs",
     "samples": "node scripts/samples.mjs",
-    "test": "node scripts/test.mjs",
-    "diff": "node scripts/visual-diff.mjs"
+    "test": "node scripts/web-tokens.mjs --check && node scripts/test.mjs",
+    "diff": "node scripts/visual-diff.mjs",
+    "web-tokens": "node scripts/web-tokens.mjs"
   },
   "dependencies": {
     "@fontsource/instrument-sans": "^5.2.8",

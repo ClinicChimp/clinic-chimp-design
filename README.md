@@ -10,6 +10,10 @@ Documents look the same because they are all built the same way:
 4. **Content** (a JSON file per document): the words, written to [`docs/writing-guide.md`](docs/writing-guide.md).
 5. **One renderer** (`scripts/render.mjs`): builds the PDF and a preview image per page, and fails if anything runs outside the safe area, a placeholder is left behind, or an em dash is used.
 
+## Screens (apps and websites)
+
+`web/tokens.css` carries the same design system to screens: colours from the swatch sets, Instrument Sans, the 4px spacing grid, square corners, hairlines and calm motion. Every Clinic Chimp app copies it in and maps its own variables onto it, so the apps and the printed documents look like one product. Rules: [`docs/web-guidelines.md`](docs/web-guidelines.md). Rebuild it with `npm run web-tokens` after changing a swatch; `npm test` fails if it is out of date or a swatch set fails WCAG AA.
+
 ## Style and defaults
 
 **Clinic Chimp in the graphic style is the default for everything** (Konrad, 2026-12-03). A content file with no `brand` uses `clinic-chimp`, and a brand with no `style` uses `graphic`.

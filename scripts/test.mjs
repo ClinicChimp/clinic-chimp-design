@@ -62,6 +62,13 @@ for (const f of jsonIn('examples')) { const d = JSON.parse(fs.readFileSync(path.
   const ok = !!r && r.pages.length > 0 && r.pages.every(pg => typeof pg.fill === 'number' && pg.fill > 0 && pg.fill <= 1.05 && Array.isArray(pg.blocks));
   console.log(`${ok ? 'pass' : 'FAIL'}  ${f} (page fill reported, no page over 105%)`);
   if (!ok) failed.push(f + ' (report)'); }
+// Where the words came from (proposal 18): the report lists each block's origin, the reviewed one unchanged and the
+// clinician's edit and the clinic's own words named. Every patient document reports the standard disclaimer (proposal 46).
+{ let r = null; try { r = JSON.parse(fs.readFileSync(path.join(outDir, 'test-origins.report.json'), 'utf8')); } catch {}
+  const kinds = r ? r.origins.map(o => `${o.kind}:${o.changed}`).join(',') : '';
+  const ok = kinds === 'reviewed:false,edited:true,clinic:null' && r.disclaimer?.id === 'standard-disclaimer' && r.pages[0].blocks.filter(b => b.origin && b.origin !== 'reviewed').length === 2;
+  console.log(`${ok ? 'pass' : 'FAIL'}  tests/profiles/origins.json (report names each block's origin and the disclaimer)`);
+  if (!ok) failed.push('origins report'); }
 console.log('');
 if (failed.length) {
   console.log(`${failed.length} of ${files.length} documents FAILED:`);

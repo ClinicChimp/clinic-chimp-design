@@ -1,0 +1,37 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-promotion-referenced",
+  "_note": "Test: a promotion whose one benefit claim carries its reference passes (proposal 40). The figure is the tinea pedis finding as the evidence repository states it. Not a sample.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Athlete's *foot*",
+    "subtitle": "A promotion with every claim referenced",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "factbox",
+            "heading": "One application",
+            "outcome": "Cleared at 6 weeks after one application of terbinafine film{ref:pmid-17062050}",
+            "groups": [
+              {
+                "label": "With terbinafine",
+                "n": 6,
+                "of": 10,
+                "note": "About 6 in every 10 people"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "purpose": "promotion"
+}

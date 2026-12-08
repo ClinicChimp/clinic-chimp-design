@@ -1,0 +1,7 @@
+{
+  "_note": "The standard disclaimer (proposal handouts 46, Konrad 2026-12-07). The template places it at the close of every patient document: an A4 in its closing field, a DL on its back panel. Content can't change it or leave it out, and the render fails a patient document without it. The wording is held in the evidence repository as a record with its own approval and review date; this copy must match the approved version there. {profession} is filled from the clinic's profile.",
+  "id": "standard-disclaimer",
+  "version": 1,
+  "status": "draft",
+  "text": "This supports the advice your {profession} gave you and does not replace their assessment. If your symptoms get worse or new ones appear, stop and contact us. In an emergency, see a doctor or call 000."
+}

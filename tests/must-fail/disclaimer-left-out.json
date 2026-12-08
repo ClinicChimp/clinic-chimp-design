@@ -1,0 +1,30 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-disclaimer-left-out",
+  "_note": "Test: the standard disclaimer is placed by the template, so a document may not leave it out or change it.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Where the *words* came from",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "Test."
+            ]
+          }
+        ]
+      }
+    ],
+    "disclaimer": false
+  },
+  "_expect": "placed by the template"
+}

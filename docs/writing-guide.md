@@ -30,6 +30,20 @@ Decide the audience before writing a word, and write it into the content file as
 - End with a `references` block. Every reference has a DOI (or a PubMed id), which becomes a live link in the PDF.
 - The same evidence repository records feed both versions, so a patient handout and its clinician reference never disagree.
 
+## Reviewed text, edits and the clinic's own words (proposal 18, Konrad, 2026-12-07)
+
+- Reviewed blocks are printed exactly as Clinic Chimp's Podiatrists approved them. Never tidy, shorten or reword a block marked `"origin": {"kind": "reviewed"}`: the render compares its words with the reviewed version and fails on any change.
+- A clinician may edit a block for one patient. Mark it `"kind": "edited"`, keeping the id, version and hash of the block it came from, so the report shows what was changed and from where.
+- The clinic's own advice is `"kind": "clinic"`. It is the clinician's responsibility and is never presented as reviewed.
+
+## Promotions (proposal 40)
+
+A document that advertises a service says so with `"purpose": "promotion"`. It never quotes patients, never promises a result, and references every claim of benefit. Say what the treatment aims to do and who it may help, not what it will do. See the README.
+
+## The standard disclaimer (proposal 46)
+
+Every patient document closes with the standard disclaimer, placed by the template. Don't write your own version or a second one in the text.
+
 ## The voice
 
 A clinician explaining something to one patient across the desk: calm, specific, honest about limits, never selling.

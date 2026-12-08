@@ -144,6 +144,30 @@ Patient material references each claim with a small superscript number and ends 
 - The render fails when a marker has no reference, a listed source is never cited, a cited source is retracted, or a number on the page and the list disagree. `tests/profiles/handout-citations.json` and `dl-citations.json` show both placements.
 - Clinician documents use the `evidence` and `references` blocks instead.
 
+### Where the words came from, what it is for, and the disclaimer
+
+**Origins (proposal 18).** Clinic Chimp's own Podiatrists review the template blocks. Any block or advice entry may say where its words came from with `"origin"`:
+
+```json
+"origin": {"kind": "reviewed", "id": "heel-pain-what-it-is", "version": 2, "hash": "sha256-3f1c0a9e5b7d2e64"}
+```
+
+- `reviewed`: the reviewed words, printed exactly. The hash is taken over every field of the block except `origin` and `_` notes, so if even one character changes the render fails, unless the origin is marked `edited`.
+- `edited`: a clinician's edit of the reviewed block named by `id`, `version` and `hash`.
+- `clinic`: the clinic's own words, never reviewed by Clinic Chimp.
+- `node scripts/block-hash.mjs <content.json>` prints the hash of every block, for stamping a block when it is approved.
+- The render report lists every origin (`origins`, with `changed` for an edit) and each measured block's `origin`. Edited and clinic blocks are marked with a dashed frame and a label in `--proof` only, so the printed page never changes. `tests/profiles/origins.json` shows all three.
+
+**Purpose (proposal 40).** `"purpose": "information"` (the default) or `"promotion"`. A promotion follows the rules for advertising a regulated health service (National Law section 133 and Ahpra's advertising guidelines), so the render refuses:
+
+- a testimonial or review (quoted praise, star ratings, "what our patients say");
+- an outcome promise (guaranteed, cure, permanent, pain-free, 100%, "will fix");
+- a sentence that claims a benefit (relieves, reduces, improves, heals, effective, proven, faster...) without a `{ref:<source id>}` marker or an https link to its source.
+
+The word lists catch the common shapes, not every one, so a Clinic Chimp Podiatrist still reviews every promotion. `tests/must-fail/promotion-shockwave-unreferenced.json` is the shockwave A4 sent as a promotion, which fails.
+
+**The standard disclaimer (proposal 46).** Every patient document closes with the same short disclaimer from `system/disclaimer.json`. The template places it: in the closing field of an A4, under the clinic's details on a DL's back panel. A content file can't change it or leave it out, and the render fails a patient document that doesn't show it once, word for word. Its wording is held in the evidence repository with its own approval and review date, and this copy must match the approved version there.
+
 Images and icons are looked up next to the content file, then in `brands/<brand>/images/`, then in the shared library `images/` (icons in `icons/`).
 
 ## Templates

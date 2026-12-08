@@ -1,0 +1,31 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-promotion-testimonial",
+  "_note": "Test: a promotion may not carry a testimonial (Ahpra advertising rules).",
+  "purpose": "promotion",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Where the *words* came from",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "heading": "Our patients",
+            "paragraphs": [
+              "\u201cBest thing I ever did for my feet\u201d - a happy patient"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "_expect": "testimonial"
+}

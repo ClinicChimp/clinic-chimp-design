@@ -1,0 +1,31 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-promotion-promise",
+  "_note": "Test: a promotion may not promise an outcome.",
+  "purpose": "promotion",
+  "data": {
+    "eyebrow": "Test",
+    "title": "Where the *words* came from",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "heading": "Book in",
+            "paragraphs": [
+              "Walk out pain-free after your first visit."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "_expect": "promise an outcome"
+}

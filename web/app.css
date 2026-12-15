@@ -1,0 +1,96 @@
+/* Import after web/tokens.css and put data-cc-app on the app root.
+   App chrome follows Tasks and Analytics. Marketing and print keep their own themes. */
+[data-cc-app] {
+  --cc-font: "Geist Variable", "Geist", system-ui, sans-serif;
+  --cc-font-mono: "Geist Mono", ui-monospace, monospace;
+  --cc-text-title: 1.5rem;
+  --cc-text-section: 1.0625rem;
+  --cc-text-sub: .9375rem;
+  --cc-text-body: .875rem;
+  --cc-radius: 10px;
+  --cc-canvas: #f7f8fa;
+  --cc-surface: #fff;
+  --cc-surface-sunk: #f2f2f2;
+  --cc-ink: #0a0a0a;
+  --cc-ink-body: #262626;
+  --cc-text: #60676a;
+  --cc-border: #e5e5e5;
+  --cc-brand: #2c7a7b;
+  --cc-brand-deep: #225e5f;
+  --cc-action: #171717;
+  --cc-action-hover: #303030;
+  --cc-on-action: #fff;
+  --cc-selected: #deebeb;
+  --cc-rail: #fafafa;
+  --cc-on-rail: #0a0a0a;
+  --cc-on-rail-muted: #686868;
+  --cc-rail-hover: #f2f2f2;
+  --cc-rail-current: rgb(44 122 123 / 15%);
+  --cc-rail-line: #e5e5e5;
+  --cc-highlight: var(--cc-brand);
+  --cc-rail-ring: rgb(10 10 10 / 10%);
+  --cc-rail-width: 240px;
+  --cc-rail-inset: 12px;
+  --cc-rail-radius: 14px;
+  --cc-rail-header: 64px;
+  --cc-rail-mark: 34px;
+  --cc-rail-name: 1rem;
+  --cc-rail-label: .875rem;
+  --cc-rail-meta: .75rem;
+  color: var(--cc-ink);
+  font-family: var(--cc-font);
+  font-size: var(--cc-text-body);
+  background: var(--cc-canvas);
+}
+[data-cc-app][data-theme="dark"] {
+  color-scheme: dark;
+  --cc-canvas: #1c2222;
+  --cc-surface: #222a2a;
+  --cc-surface-sunk: #1a2020;
+  --cc-ink: #eef3f3;
+  --cc-ink-body: #eef3f3;
+  --cc-text: #c0caca;
+  --cc-border: #414d4d;
+  --cc-action: #eef3f3;
+  --cc-action-hover: #c0caca;
+  --cc-on-action: #1c2222;
+  --cc-brand: #5fbcbd;
+  --cc-brand-deep: #9ddcdd;
+  --cc-selected: #2d4646;
+  --cc-rail: #222a2a;
+  --cc-on-rail: #eef3f3;
+  --cc-on-rail-muted: #a9b5b5;
+  --cc-rail-hover: #2e3838;
+  --cc-rail-line: #414d4d;
+  --cc-rail-current: rgb(95 188 189 / 20%);
+  --cc-rail-ring: rgb(255 255 255 / 10%);
+}
+.cc-sidebar, .cc-sidebar * { box-sizing: border-box; }
+.cc-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--cc-rail-width);
+  margin: var(--cc-rail-inset);
+  height: calc(100dvh - 2 * var(--cc-rail-inset));
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--cc-rail-radius);
+  box-shadow: 0 0 0 1px var(--cc-rail-ring);
+  color: var(--cc-on-rail);
+  background: var(--cc-rail);
+}
+.cc-sidebar__head { display:flex; align-items:center; height:var(--cc-rail-header); flex:none; padding:0 20px; border-bottom:1px solid var(--cc-rail-line); }
+.cc-sidebar__nav { display:flex; flex-direction:column; gap:4px; padding:12px; min-height:0; flex:1; overflow-y:auto; }
+.cc-sidebar__label { margin:12px 12px 4px; color:var(--cc-on-rail-muted); text-transform:uppercase; letter-spacing:.06em; font-size:10px; font-weight:600; }
+.cc-sidebar__item { min-height:36px; padding:8px 12px; display:flex; align-items:center; gap:12px; color:var(--cc-on-rail-muted); border-radius:8px; font-size:var(--cc-rail-label); text-decoration:none; }
+.cc-sidebar__item img { width:20px; height:20px; object-fit:contain; }
+.cc-sidebar__item:hover { background:var(--cc-rail-hover); color:var(--cc-on-rail); }
+.cc-sidebar__item[aria-current="page"] { background:var(--cc-rail-current); color:var(--cc-brand-deep); font-weight:500; }
+.cc-sidebar :focus-visible { outline:2px solid var(--cc-brand); outline-offset:2px; }
+.cc-sidebar__foot { padding:12px; border-top:1px solid var(--cc-rail-line); flex:none; }
+.cc-sidebar__user { display:flex; gap:8px; padding:10px 8px 0; border-top:1px solid var(--cc-rail-line); font-size:var(--cc-rail-meta); color:var(--cc-on-rail-muted); }
+.cc-sidebar__user span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (pointer:coarse) { .cc-sidebar__item { min-height:44px; } }
+@media (max-width:767px) {
+  .cc-sidebar { width:min(288px,85vw); height:100dvh; margin:0; border-radius:0; }
+}

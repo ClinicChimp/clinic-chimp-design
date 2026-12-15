@@ -2,6 +2,12 @@
 
 [Open the Tasks and Analytics sidebars](../web/sidebar.html) in a browser after checkout. Change the clinic name, switch themes, select a page and open the twelve-app example. The examples use fictional data. Each product keeps its own navigation, permissions and routes.
 
+## Clinic identity
+
+<img src="../web/emoji/png/chimp.png" width="34" alt="Clinic Chimp"> &nbsp; **Riverbank Podiatry**
+
+Use the [current closed-eye chimp with the gold smile](../web/emoji/webp/chimp.webp) across the suite. Keep its proportions inside a 34 px square. Put the signed-in clinic name alongside it in 16 px semibold Geist. The example name above is fictional.
+
 ## Navigation hierarchy
 
 The desktop reference is rendered from the Tasks Sidebar and Analytics SidebarShell with sample data. Keep the real 16 px line icons for app navigation. In Tasks, keep the My tasks badge, list groups, right-aligned counts and 20 px list artwork. In Analytics, keep the manager or practitioner routes, tool icons, freshness status and sync action. Keep each product’s supporting controls above the footer. The preview simulates navigation locally. It cannot sign anyone out or change clinic data.

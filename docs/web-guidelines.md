@@ -1,6 +1,8 @@
 # Web guidelines
 
-How every Clinic Chimp screen should look: the apps (Clinical Support, Scribe, Patient Comms and the main platform) and any website. Print has its own rules in [design-brief.md](design-brief.md). These follow the same brief, so a page on screen and a printed handout look like the same studio made them.
+For **signed-in apps** follow the [app standard](app-sidebar.md). It overrides the website rail, typography, radii and canvas with the Tasks and Analytics look. Load web/app.css after web/tokens.css.
+
+The following rules describe websites and base tokens. Print has its own rules in [design-brief.md](design-brief.md). These follow the same brief, so a page on screen and a printed handout look like the same studio made them.
 
 ## The contract
 

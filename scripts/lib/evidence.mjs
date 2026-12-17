@@ -1,5 +1,5 @@
 // Evidence records (issue 19): build clinician `evidence` and `references` blocks from a local checkout of the
-// evidence repository (konradevjob/clinic-chimp-evidence) instead of typing levels, grades and DOIs by hand.
+// evidence repository (ClinicChimp/clinic-chimp-evidence) instead of typing levels, grades and DOIs by hand.
 //   evidence item   {"from": "<recommendation id>"}  -> statement, NHMRC levels, NHMRC grade, GRADE certainty, refs
 //   references      {"type": "references", "from": "evidence"} -> every source behind those items, numbered in order of first use
 // The repository is given by --evidence <path> or the EVIDENCE_REPO environment variable. A missing or superseded
@@ -29,7 +29,7 @@ export function resolveEvidence(pages, { repo, final }) {
   if (fromItems.length && fromRefs.length !== 1) throw new Error(`Evidence items built from records need exactly one references block with "from": "evidence" to number their sources (found ${fromRefs.length})`);
   if (!fromItems.length) throw new Error('A references block "from": "evidence" needs evidence items built from records ({"from": "<recommendation id>"})');
 
-  if (!repo) throw new Error('Evidence items use {"from": ...} records: give the evidence repository with --evidence <path> or EVIDENCE_REPO (a local checkout of konradevjob/clinic-chimp-evidence)');
+  if (!repo) throw new Error('Evidence items use {"from": ...} records: give the evidence repository with --evidence <path> or EVIDENCE_REPO (a local checkout of ClinicChimp/clinic-chimp-evidence)');
   const dir = path.resolve(repo, 'data');
   if (!fs.existsSync(path.join(dir, 'recommendations'))) throw new Error(`No evidence repository at ${path.resolve(repo)} (data/recommendations is missing)`);
   let YAML; try { YAML = require('yaml'); } catch { throw new Error('Reading evidence records needs the yaml package: run npm install'); }

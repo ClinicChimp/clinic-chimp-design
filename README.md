@@ -117,7 +117,7 @@ A content file lists advice in an advice group, which may stand anywhere a block
 
 ### Evidence records
 
-Clinician `evidence` and `references` blocks can be built from the evidence repository (konradevjob/clinic-chimp-evidence) instead of typed by hand:
+Clinician `evidence` and `references` blocks can be built from the evidence repository (ClinicChimp/clinic-chimp-evidence) instead of typed by hand:
 
 ```json
 { "type": "evidence", "heading": "Orthoses", "items": [ { "from": "hallux-rigidus-foot-orthoses" } ] },

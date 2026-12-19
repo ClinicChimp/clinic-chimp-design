@@ -6,7 +6,7 @@
 // Exit code 1 when a layout check fails: fix the content (shorter text, another page), never the styles.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 import Mustache from 'mustache';
-import { resolveEvidence } from './lib/evidence.mjs';
+import { resolveEvidence, compareDisclaimer } from './lib/evidence.mjs';
 import { resolveCitations, supHtml, OPEN } from './lib/citations.mjs';
 import { checkOrigins } from './lib/origins.mjs';
 import { checkPromotion, PURPOSES } from './lib/promotion.mjs';
@@ -182,6 +182,13 @@ const user = { ...placeholders.user, ...(doc.user || {}) };
 // not print a made-up default. These are the details a clinic or user enters on sign-up; generic
 // labels (profession, role, discipline) and the brand's own name are not checked.
 const finalRender = args.includes('--final') || path.relative(root, path.resolve(file)).split(path.sep)[0] === 'content';
+// A final patient document prints only an approved disclaimer that matches its record in the evidence repository (issue 27).
+// Proofs and samples still render a draft one; the report shows its status and whether the record was checked.
+const disclaimerDiff = audience === 'patient' ? compareDisclaimer(disclaimer, evidenceRepo) : null;
+if (finalRender && audience === 'patient') {
+  const why = [...(disclaimer.status === 'approved' ? [] : [`it is ${disclaimer.status || 'not approved'} in system/disclaimer.json`]), ...(disclaimerDiff || [])];
+  if (why.length) throw new Error(`A final patient render needs the approved standard disclaimer "${disclaimer.id}", but ${why.join('; ')}. Konrad approves the wording in the evidence repository and the same copy goes in system/disclaimer.json; the renderer never writes it.`);
+}
 const given = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
 const defaulted = [];
 for (const k of ['address', 'address2', 'phone', 'fax', 'email', 'website', 'abn', 'tagline'])
@@ -529,7 +536,7 @@ let n = 0; for (const s of await page.locator('.cc-sheet').all()) { const b = aw
   await page.screenshot({ path: `${base}-p${++n}.png`, clip: { x: Math.round(b.x), y, width: Math.floor(b.width), height: Math.floor(b.y + b.height) - y }, fullPage: true }); }
 await browser.close();
 // The render report (idea 28): page fill, block heights and the problems, as JSON beside the PDF for the builder.
-fs.writeFileSync(base + '.report.json', JSON.stringify({ slug: doc.slug, template: doc.template, format: fmtKey, audience, purpose, pages: pageFill.map((f, k) => ({ page: k + 1, ...f })), plan: planLines.map(l => l.text), origins, disclaimer: audience === 'patient' ? { id: disclaimer.id, version: disclaimer.version, status: disclaimer.status } : null, problems }, null, 2) + '\n');
+fs.writeFileSync(base + '.report.json', JSON.stringify({ slug: doc.slug, template: doc.template, format: fmtKey, audience, purpose, pages: pageFill.map((f, k) => ({ page: k + 1, ...f })), plan: planLines.map(l => l.text), origins, disclaimer: audience === 'patient' ? { id: disclaimer.id, version: disclaimer.version, status: disclaimer.status, evidenceRecord: disclaimerDiff === null ? 'not checked' : disclaimerDiff.length ? disclaimerDiff : 'matches' } : null, problems }, null, 2) + '\n');
 console.log(`${doc.slug}: ${n} page(s), ${fmt.label} -> ${base}.pdf`);
 const own = origins.filter(o => o.kind !== 'reviewed'); if (own.length) console.log(`not reviewed: ${own.map(o => `${o.heading} (${o.kind === 'clinic' ? 'clinic' : o.changed ? 'edited' : 'marked edited, same words'})`).join(', ')}`);
 if (pageFill.length) console.log(`page fill: ${pageFill.map((x, k) => `p${k + 1} ${Math.round(x.fill * 100)}%`).join(', ')}`);

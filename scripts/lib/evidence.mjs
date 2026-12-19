@@ -69,3 +69,17 @@ export function resolveEvidence(pages, { repo, final }) {
   refBlock.items = order.map(sid => { const s = sources[sid]; const title = String(s.title || '').trim();
     return { authors: authorLine(s.authors), year: s.year ? String(s.year) : null, title: /[.?!]$/.test(title) ? title : title + '.', journal: s.journal || null, doi: s.doi || null, pmid: s.pmid ? String(s.pmid) : null }; });
 }
+
+// The standard disclaimer (issue 27): system/disclaimer.json must match its record in the evidence repository,
+// data/disclaimers/<id>.yaml. Returns what differs (an empty list when they match), or null without a repository.
+export function compareDisclaimer(disclaimer, repo) {
+  if (!repo) return null;
+  const p = path.resolve(repo, 'data', 'disclaimers', disclaimer.id + '.yaml');
+  if (!/^[a-z0-9][a-z0-9.-]*$/i.test(disclaimer.id) || !fs.existsSync(p)) return [`its record is missing from the evidence repository (${p})`];
+  let YAML; try { YAML = require('yaml'); } catch { throw new Error('Reading evidence records needs the yaml package: run npm install'); }
+  const rec = YAML.parse(fs.readFileSync(p, 'utf8')) || {};
+  const diff = ['id', 'version', 'text'].filter(k => String(rec[k]) !== String(disclaimer[k])).map(k => `its ${k} differs from the record in the evidence repository`);
+  const status = rec.approval && rec.approval.status;
+  if (status !== 'approved') diff.push(`its record in the evidence repository is ${status || 'not approved'}`);
+  return diff;
+}

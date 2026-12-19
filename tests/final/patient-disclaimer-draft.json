@@ -1,0 +1,29 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-final-disclaimer-draft",
+  "_note": "Test (issue 27): a final patient render must refuse the standard disclaimer while system/disclaimer.json says it is not approved. Update this test when Konrad approves the wording.",
+  "data": {
+    "eyebrow": "Test",
+    "title": "A final *handout*",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "Test."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "_expect": "in system/disclaimer.json"
+}

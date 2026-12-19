@@ -1,0 +1,7 @@
+# Made up for the tests (issue 27): the standard disclaimer's record with its text changed, so a final render must
+# refuse the design copy because the two differ. Not disclaimer wording.
+id: standard-disclaimer
+version: 1
+text: "Test: this text differs from system/disclaimer.json."
+approval:
+  status: approved

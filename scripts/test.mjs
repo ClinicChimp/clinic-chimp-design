@@ -2,7 +2,7 @@
 // npm test: render every sparse test profile, example and brand style guide, and fail if any
 // document fails to render or fails a layout check. Each file in tests/must-fail must be refused
 // by a normal render. Each file in tests/final must instead be
-// refused by a --final render, because it would print a made-up default. Output goes to the system temp folder.
+// refused by a --final render, because it would print a made-up default or an unapproved disclaimer. Output goes to the system temp folder.
 //   node scripts/test.mjs
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { root, jsonIn, brandStyleGuides, render, renderCapture } from './lib/render-each.mjs';
@@ -19,11 +19,14 @@ for (const f of files) {
   console.log(`${ok ? 'pass' : 'FAIL'}  ${f}`);
   if (!ok) failed.push(f);
 }
-// Final renders must refuse a made-up default: each of these is expected to FAIL with --final.
+// Final renders must refuse a made-up default or an unapproved disclaimer: each of these is expected to FAIL with --final.
+// "_evidence" names the evidence repository to render with, and "_expect" text the refusal must contain.
 for (const f of jsonIn(path.join('tests', 'final'))) {
-  const refused = !render(f, ['--out', outDir, '--final'], true);
-  console.log(`${refused ? 'pass' : 'FAIL'}  ${f} (final render refuses made-up defaults)`);
-  if (!refused) failed.push(f);
+  const d = JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+  const r = renderCapture(f, ['--out', outDir, '--final', ...(d._evidence ? ['--evidence', path.join(...d._evidence.split('/'))] : [])]);
+  const refused = !r.ok && (!d._expect || r.stderr.includes(d._expect));
+  console.log(`${refused ? 'pass' : 'FAIL'}  ${f} (final render refuses it${d._expect ? `: ${d._expect}` : ''})`);
+  if (!refused) { if (!r.ok) console.log(r.stderr.trim().split('\n').filter(l => l.startsWith('Error')).join('\n')); failed.push(f); }
 }
 // Must-fail documents (tests/must-fail): each breaks a rule the renderer enforces, such as evidence
 // jargon on patient material, and must be refused by a normal render.

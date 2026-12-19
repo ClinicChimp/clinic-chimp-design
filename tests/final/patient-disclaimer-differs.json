@@ -1,0 +1,30 @@
+{
+  "template": "a4",
+  "audience": "patient",
+  "brand": "clinic-chimp",
+  "slug": "test-final-disclaimer-differs",
+  "_note": "Test (issue 27): a final patient render must refuse a disclaimer whose text differs from its record in the evidence repository (a made-up record in tests/evidence/disclaimer-differs).",
+  "_evidence": "tests/evidence/disclaimer-differs",
+  "data": {
+    "eyebrow": "Test",
+    "title": "A final *handout*",
+    "cta": {
+      "text": "Ask your {profession} which parts suit you."
+    },
+    "showLocations": false,
+    "compact": true,
+    "pages": [
+      {
+        "blocks": [
+          {
+            "type": "prose",
+            "paragraphs": [
+              "Test."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "_expect": "its text differs from the record in the evidence repository"
+}

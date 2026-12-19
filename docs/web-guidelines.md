@@ -1,48 +1,63 @@
 # Web guidelines
 
-How every Clinic Chimp screen should look: the apps (Clinical Support, Scribe, Patient Comms and the main platform) and any website. Print has its own rules in [design-brief.md](design-brief.md). These follow the same brief, so a page on screen and a printed handout look like the same studio made them.
+How every Clinic Chimp screen should look: the main platform (clinic-analytics), Tasks, Clinical Support, Scribe, Patient Comms, Prepay and any app still to come. The standard is the look the analytics and tasks apps already ship, written down here so each app matches it and so new ones start from it. Print has its own rules in [design-brief.md](design-brief.md): handouts and flyers keep Instrument Sans, square corners and the swatch sets.
 
 ## The contract
 
-- **`web/tokens.css` is the one source** for colour, type, space, shape, depth and motion on screen. It is built from `system/swatches/` by `node scripts/web-tokens.mjs`, so paper and screen share every colour. Never edit it by hand. `npm test` fails if it is out of date or if any swatch set fails WCAG AA.
-- **An app copies the file in** and maps its own variables onto the `--cc-*` roles. It never writes a colour, font, radius or shadow of its own in a component. If a component needs something the tokens don't have, add it here first, then copy it across.
-- **Apps use the role names** (`--cc-canvas`, `--cc-surface`, `--cc-action`, `--cc-rail`, `--cc-selected` and so on), not the raw swatch names, so a change of role is made once, here.
-- **Clinics change colours only.** `data-swatch="<name>"` on `<html>` picks one of the sets in `system/swatches/`. Type, spacing and shape never change per clinic.
-- The grain for colour fields is `system/grain.png`. Copy it next to `tokens.css`.
+- **`web/tokens.css` is the one source** for colour, type, space, shape, depth and motion on screen. It is built by `node scripts/web-tokens.mjs` (`npm run web-tokens`), where the values live. Never edit the CSS by hand. `npm test` fails if it is out of date or if any text pair fails WCAG AA, in light or dark.
+- **An app copies the file in** and maps its own variables onto the `--cc-*` names. A shadcn app maps `--primary` to `--cc-brand`, `--muted` to `--cc-surface-sunk`, `--muted-foreground` to `--cc-muted`, `--border` to `--cc-border`, `--sidebar` to `--cc-rail`, `--radius` to `--cc-radius` and so on. A component never writes a colour, font, radius or shadow of its own. If it needs something the tokens don't have, add it here first, then copy it across.
+- **Every app looks the same.** There is no per-clinic colour on screen. The one exception is a product that has its own colour on purpose (Prepay is money green); it overrides `--cc-brand` and `--cc-brand-strong` only, and must still pass the contrast check.
 
 ## The look
 
-1. **Light and warm.** The canvas is the warm paper tint. Cards, panels, menus and dialogs are white on top of it. The brand colour is used sparingly: the main button, the current item, links and small markers.
-2. **A deep brand rail.** The side navigation is the brand's deep colour with a fine grain (`--cc-rail`, grain at about 30% opacity in overlay). Its text is white, and muted text is white at 72%. The current page is a lighter band with a short lime marker (`--cc-highlight`) at its leading edge, never a coloured stripe down a card.
-3. **One typeface.** Instrument Sans for everything, bundled with the app (never fetched from a font service). Page titles and headlines are large and **regular weight**, with slightly tight tracking. Labels and buttons use medium. Bold is for short emphasis only. **No italics** anywhere: emphasis is colour or size.
-4. **Square corners.** Buttons, fields, cards, panels, menus, dialogs, tabs and images are square. Only dots, chips, avatars and switches are round.
-5. **Hairlines, not shadows.** Things at rest sit on a 1px border. Only things that float above the page (menus, dialogs, toasts) take `--cc-shadow-float`.
-6. **No glow, no gradient behind content.** No radial colour glows, no gradient panels, no coloured side stripes. A colour field (the rail, a call to action) is flat colour with grain.
-7. **Hovers darken.** A hover makes a fill one step deeper (`--cc-action-hover`, `--cc-surface-sunk`). It never adds a glow or lifts a card.
-8. **Focus is always visible:** `--cc-focus`, a white gap and a brand ring.
+1. **Light and neutral.** The canvas is a pale cool grey (`--cc-canvas`). Cards, panels, menus and dialogs are white on top of it (`--cc-surface`). Clinic Chimp teal (`--cc-brand`) is used sparingly: the main button, links, the current item, chart series and small markers.
+2. **A light floating sidebar.** The side navigation is a near-white panel (`--cc-rail`) set `--cc-rail-inset` (12px) in from the window edge, `--cc-rail-width` (240px) wide, with `--cc-radius-lg` corners and a 1px edge (`--cc-edge`), not a shadow. At the top, a `--cc-bar-height` (64px) brand bar over a hairline. Nav items are `--cc-text-body`, muted until hovered (`--cc-rail-hover`). The current page is a teal tint (`--cc-rail-current`) with teal-strong medium text (`--cc-on-rail-current`), never a coloured stripe. Group labels are `--cc-text-meta` capitals, tracked `--cc-tracking-meta`. The signed-in person and sign out sit in a footer over a hairline. On phones the sidebar becomes a `--cc-bar-height-mobile` top bar with a menu button that opens it as a drawer. The suite's app switcher (an "Apps" list) sits in the sidebar of every app.
+3. **One typeface.** Geist for everything, Geist Mono for codes and figures that must line up. Bundle it with the app (`next/font` self-hosts it at build), never fetch it from a font service at run time. Body text is `--cc-text-body` (14px). The page title is `--cc-text-title` (24px), weight strong, tracking `--cc-tracking-title`. Card titles, labels, buttons and the current nav item use medium. No italics for emphasis: use weight or colour.
+4. **Rounded corners, from one scale.** `--cc-radius-md` (8px) for buttons, fields, nav and menu items; `--cc-radius` (10px) for small cards such as a task on a board; `--cc-radius-lg` (14px) for page cards, panels, dialogs and the sidebar; `--cc-radius-round` for chips, badges, avatars and switches.
+5. **Edges, not shadows, at rest.** A card sits on a 1px edge (`--cc-edge`, or `--cc-hairline` as a border) with at most `--cc-shadow-rest`. Only things that float above the page (menus, popovers, dialogs, toasts, a card being dragged) take `--cc-shadow-float`. A dialog sits over `--cc-overlay`.
+6. **No glow, no gradient behind content.** No radial colour glows, gradient panels or coloured side stripes on cards.
+7. **Hovers fill, they don't lift.** A hover gives a quiet fill (`--cc-hover`), and the main button darkens to `--cc-brand-strong`. Nothing glows or rises.
+8. **Focus is always visible:** `--cc-focus`, a gap and a teal ring (or a 2px teal outline 2px out).
+9. **Dark theme.** Every app offers one. It follows the device unless the person picks Light or Dark in Settings, which sets `data-theme` on `<html>`. The tokens switch on their own; an app never writes dark colours of its own.
+
+## Buttons and fields
+
+- **Main button:** teal fill, `--cc-on-brand` text, medium weight, `--cc-control-height` (32px) tall, `--cc-radius-md`. One per screen or dialog.
+- **Secondary:** white with a hairline border, ink text. **Ghost:** no border or fill, muted text, the hover fill on hover. **Destructive:** alert text on the alert tint.
+- **Fields:** white, hairline border, `--cc-radius-md`, `--cc-control-height` tall.
+- On touch screens, targets are at least 40px tall and field text is 16px so phones don't zoom.
 
 ## Layout
 
-- **Rows line up.** Cards side by side in a row are the same height, their headings run to the same number of lines and their descriptions do too. Rewrite the words to fit. Never leave a one-word last line.
+- **Rows line up.** Cards side by side in a row are the same height, and their headings and descriptions run to the same number of lines. Rewrite the words to fit.
 - **Even spacing** on the 4px grid (`--cc-space-*`). A label sits closer to its own text than to the box edge.
-- **One page title** per screen (`--cc-text-title`), with an optional meta line above it in small tracked capitals (`--cc-text-meta`, `--cc-tracking-meta`, `--cc-text` colour).
-- **Text stays readable:** body text at `--cc-text-body` or larger, and lines no longer than about 75 characters.
+- **One page title** per screen, at the top of the content, with any page actions on the same line at the right.
+- **Text stays readable:** body text at `--cc-text-body` or larger, and lines no longer than about 75 characters. Muted text (`--cc-muted`) goes on white surfaces; on the canvas or a sunk fill use ink.
 
 ## States
 
-- **Alert** (`--cc-alert`, `--cc-alert-tint`, `--cc-alert-line`): something is wrong or unsafe. Safety advice always sits in an alert.
-- **Watch** (`--cc-watch` and its tint): something to check.
-- **OK** (`--cc-ok` and its tint): done or healthy.
-- A state is never shown by colour alone. Pair it with a word or an icon.
+- **Alert** (`--cc-alert`, `--cc-alert-soft`): something is wrong or unsafe, or a count of overdue items.
+- **Watch** (`--cc-watch` and its soft tint): something to check.
+- **OK** (`--cc-ok` and its soft tint): done or healthy.
+- **Info** (`--cc-info` and its soft tint): a neutral note.
+- State text sits on its own soft tint. A state is never shown by colour alone: pair it with a word or an icon.
+
+## Charts
+
+Series take `--cc-chart-1` (teal) first, then 2 to 5 in order, for locations, people or any other set. Grid lines are `--cc-chart-grid`. Label values in ink or muted text, never in a series colour.
 
 ## Motion
 
-Short and calm (`--cc-duration-fast` for hovers, `--cc-duration` for panels opening). The tokens turn motion off when a person asks for reduced motion. Nothing a person needs is hidden behind an animation. On websites, GSAP, shaders or Three.js may be used where they add meaning (see design-brief.md, "Websites and motion"). Apps stay quiet.
+Short and calm: `--cc-duration-fast` for hovers and colour, `--cc-duration` for menus, drawers and dialogs opening, both on `--cc-ease`. Motion is off when a person asks for reduced motion. Nothing a person needs is hidden behind an animation. Marketing websites may use more (see design-brief.md, "Websites and motion"); apps stay quiet.
 
 ## Words
 
-The writing guide applies on screen too ([writing-guide.md](writing-guide.md)): plain English, no em dashes, and "Podiatrist" and "Podiatry" capitalised. Buttons say what they do ("Print handout", not "Submit").
+The writing guide applies on screen too ([writing-guide.md](writing-guide.md)): plain English, no em dashes, and "Podiatrist" and "Podiatry" capitalised. Buttons say what they do ("Add task", not "Submit").
 
 ## Accessibility
 
-Every swatch set is checked for WCAG AA (4.5:1) on the pairs apps use: white on the main button and on the rail, brand text on white, the current item, and body and muted text on the canvas. Targets are at least 40px tall on touch screens, and fields are 16px text on touch so phones don't zoom.
+`npm test` checks every pair apps set text in for WCAG AA (4.5:1), in both themes: ink on the canvas, surfaces and sunk fills, muted text on surfaces, the main button's text, links, each state's text on its tint, and the sidebar's text and current item.
+
+## Seeing it
+
+[`web/preview.html`](../web/preview.html) shows the tokens as an app screen: the sidebar, a page title, buttons, cards, states and chart colours, with a light and dark switch. Open it in a browser after changing a token.

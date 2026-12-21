@@ -1,6 +1,8 @@
 # Clinic Chimp design
 
-The single source for every printed or PDF document made for Clinic Chimp and the clinics that use it: patient handouts, flyers, DL brochures, business cards, price lists and posters.
+The shared design source for Clinic Chimp apps and documents. Start with the [app standard](docs/app-sidebar.md), [sidebar review](web/sidebar.html) and [240 Ink & Accent emojis](web/emoji/all-240.png).
+
+The document system covers patient handouts, flyers, DL brochures, business cards, price lists and posters.
 
 Documents look the same because they are all built the same way:
 
@@ -10,7 +12,11 @@ Documents look the same because they are all built the same way:
 4. **Content** (a JSON file per document): the words, written to [`docs/writing-guide.md`](docs/writing-guide.md).
 5. **One renderer** (`scripts/render.mjs`): builds the PDF and a preview image per page, and fails if anything runs outside the safe area, a placeholder is left behind, or an em dash is used.
 
-## Screens (apps and websites)
+## Signed-in apps
+
+Follow [Tasks and Analytics](docs/app-sidebar.md) for app appearance. Load the scoped app layer after the base tokens. Review the [sidebar](web/sidebar.html) in a browser. The shared components and artwork live under web/.
+
+## Websites and base tokens
 
 `web/tokens.css` carries the same design system to screens: colours from the swatch sets, Instrument Sans, the 4px spacing grid, square corners, hairlines and calm motion. Every Clinic Chimp app copies it in and maps its own variables onto it, so the apps and the printed documents look like one product. Rules: [`docs/web-guidelines.md`](docs/web-guidelines.md). Rebuild it with `npm run web-tokens` after changing a swatch; `npm test` fails if it is out of date or a swatch set fails WCAG AA.
 

@@ -12,7 +12,7 @@ Documents look the same because they are all built the same way:
 
 ## Screens (apps and websites)
 
-`web/tokens.css` carries the same design system to screens: colours from the swatch sets, Instrument Sans, the 4px spacing grid, square corners, hairlines and calm motion. Every Clinic Chimp app copies it in and maps its own variables onto it, so the apps and the printed documents look like one product. Rules: [`docs/web-guidelines.md`](docs/web-guidelines.md). Rebuild it with `npm run web-tokens` after changing a swatch; `npm test` fails if it is out of date or a swatch set fails WCAG AA.
+`web/tokens.css` is the standard for every Clinic Chimp app, taken from the look the analytics and tasks apps ship: Geist, Clinic Chimp teal on neutral greys, rounded corners, a light floating sidebar, the 4px spacing grid, calm motion and a dark theme. Every app copies it in and maps its own variables onto it, so the apps look like one product. Screens don't use the print swatch sets or Instrument Sans. Rules: [`docs/web-guidelines.md`](docs/web-guidelines.md); see it as a screen in [`web/preview.html`](web/preview.html). The values live in `scripts/web-tokens.mjs`: rebuild with `npm run web-tokens` after changing one; `npm test` fails if the CSS is out of date or any text fails WCAG AA in light or dark.
 
 ## Style and defaults
 

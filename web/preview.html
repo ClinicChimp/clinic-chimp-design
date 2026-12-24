@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Chimp screen tokens</title>
+<!-- The screen standard (tokens.css) drawn as an app page, to check a token change by eye.
+     Uses only --cc-* tokens. Geist shows if it is installed; the apps bundle it with next/font. -->
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--cc-canvas); color: var(--cc-ink); font: var(--cc-text-body)/var(--cc-leading-body) var(--cc-font); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: none; box-shadow: var(--cc-focus); }
+
+  .rail { position: fixed; inset: var(--cc-rail-inset) auto var(--cc-rail-inset) var(--cc-rail-inset); width: var(--cc-rail-width); display: flex; flex-direction: column; overflow: hidden; border-radius: var(--cc-radius-lg); background: var(--cc-rail); color: var(--cc-on-rail); box-shadow: var(--cc-edge); }
+  .brand { display: flex; align-items: center; gap: var(--cc-space-2); height: var(--cc-bar-height); padding: 0 var(--cc-space-5); border-bottom: 1px solid var(--cc-rail-line); font-size: 1rem; font-weight: var(--cc-weight-medium); }
+  .nav { flex: 1; display: flex; flex-direction: column; gap: var(--cc-space-1); padding: var(--cc-space-3); }
+  .nav-label { margin: var(--cc-space-3) 0 2px; padding: 0 var(--cc-space-3); color: var(--cc-on-rail-muted); font-size: var(--cc-text-meta); font-weight: var(--cc-weight-medium); letter-spacing: var(--cc-tracking-meta); text-transform: uppercase; }
+  .nav a { display: flex; align-items: center; gap: var(--cc-space-3); padding: var(--cc-space-2) var(--cc-space-3); border-radius: var(--cc-radius-md); color: var(--cc-on-rail-muted); text-decoration: none; transition: background-color var(--cc-duration-fast) var(--cc-ease), color var(--cc-duration-fast) var(--cc-ease); }
+  .nav a:hover { background: var(--cc-rail-hover); color: var(--cc-on-rail); }
+  .nav a[aria-current="page"] { background: var(--cc-rail-current); color: var(--cc-on-rail-current); font-weight: var(--cc-weight-medium); }
+  .nav .count { margin-left: auto; font-size: var(--cc-text-small); font-variant-numeric: tabular-nums; }
+  .nav .badge { margin-left: auto; min-width: 19px; padding: 0 5px; border-radius: var(--cc-radius-round); background: var(--cc-alert-soft); color: var(--cc-alert); font-size: 11px; font-weight: var(--cc-weight-strong); text-align: center; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--cc-space-2); padding: var(--cc-space-3) var(--cc-space-5); border-top: 1px solid var(--cc-rail-line); color: var(--cc-on-rail-muted); font-size: var(--cc-text-small); }
+
+  main { margin-left: calc(var(--cc-rail-width) + var(--cc-rail-inset)); padding: var(--cc-space-8) var(--cc-space-8) var(--cc-space-16); max-width: 1120px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: var(--cc-space-4); margin-bottom: var(--cc-space-6); }
+  h1 { margin: 0; font-size: var(--cc-text-title); font-weight: var(--cc-weight-strong); letter-spacing: var(--cc-tracking-title); line-height: var(--cc-leading-tight); }
+  h2 { margin: 0 0 var(--cc-space-1); font-size: var(--cc-text-section); font-weight: var(--cc-weight-medium); }
+  .muted { color: var(--cc-muted); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cc-space-2); }
+
+  .btn { display: inline-flex; align-items: center; height: var(--cc-control-height); padding: 0 var(--cc-space-3); border: 1px solid var(--cc-border); border-radius: var(--cc-radius-md); background: var(--cc-surface); font-weight: var(--cc-weight-medium); transition: background-color var(--cc-duration-fast) var(--cc-ease); }
+  .btn:hover { background: var(--cc-hover); }
+  .btn-main { border-color: var(--cc-brand); background: var(--cc-brand); color: var(--cc-on-brand); }
+  .btn-main:hover { border-color: var(--cc-brand-strong); background: var(--cc-brand-strong); }
+  .btn-ghost { border-color: transparent; background: transparent; color: var(--cc-muted); }
+  .btn-ghost:hover { color: var(--cc-ink); }
+  .btn-danger { border-color: transparent; background: var(--cc-alert-soft); color: var(--cc-alert); }
+  .field { height: var(--cc-control-height); padding: 0 var(--cc-space-3); border: var(--cc-hairline); border-radius: var(--cc-radius-md); background: var(--cc-surface); color: var(--cc-ink); font: inherit; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cc-space-4); margin-bottom: var(--cc-space-6); }
+  .card { display: flex; flex-direction: column; gap: var(--cc-space-3); padding: var(--cc-space-4); border-radius: var(--cc-radius-lg); background: var(--cc-surface); box-shadow: var(--cc-edge), var(--cc-shadow-rest); }
+  .figure { font-size: 1.75rem; font-weight: var(--cc-weight-strong); letter-spacing: var(--cc-tracking-title); font-variant-numeric: tabular-nums; }
+  .pill { display: inline-flex; align-items: center; height: 22px; padding: 0 var(--cc-space-2); border-radius: var(--cc-radius-round); font-size: var(--cc-text-small); font-weight: var(--cc-weight-medium); }
+  .alert { background: var(--cc-alert-soft); color: var(--cc-alert); }
+  .watch { background: var(--cc-watch-soft); color: var(--cc-watch); }
+  .ok { background: var(--cc-ok-soft); color: var(--cc-ok); }
+  .info { background: var(--cc-info-soft); color: var(--cc-info); }
+  .brandpill { background: var(--cc-brand-soft); color: var(--cc-brand-strong); }
+
+  .task { display: flex; flex-direction: column; gap: var(--cc-space-2); padding: 10px 10px 9px 12px; border: var(--cc-hairline); border-radius: var(--cc-radius); background: var(--cc-surface); box-shadow: var(--cc-shadow-rest); }
+  .task.floating { box-shadow: var(--cc-shadow-float); }
+  .well { padding: var(--cc-space-3); border-radius: var(--cc-radius-lg); background: var(--cc-surface-sunk); }
+  .bars { display: flex; align-items: flex-end; gap: var(--cc-space-2); height: 96px; padding-top: var(--cc-space-2); border-bottom: 1px solid var(--cc-chart-grid); background: repeating-linear-gradient(to top, transparent 0 23px, var(--cc-chart-grid) 23px 24px); }
+  .bars span { flex: 1; border-radius: var(--cc-radius-sm) var(--cc-radius-sm) 0 0; }
+  a.link { color: var(--cc-brand); text-underline-offset: 3px; }
+  code { font-family: var(--cc-font-mono); font-size: var(--cc-text-small); }
+</style>
+</head>
+<body>
+<aside class="rail" aria-label="Main">
+  <div class="brand"><span aria-hidden="true">🐒</span> Clinic Chimp</div>
+  <nav class="nav">
+    <a href="#" aria-current="page">Dashboard</a>
+    <a href="#">Tasks <span class="badge">3</span></a>
+    <a href="#">Practitioners <span class="count">12</span></a>
+    <p class="nav-label">Apps</p>
+    <a href="#">Analytics</a>
+    <a href="#">Clinical Support</a>
+  </nav>
+  <div class="foot"><span>manager@example.com</span><button class="btn btn-ghost" id="theme" type="button">Dark</button></div>
+</aside>
+
+<main>
+  <div class="head">
+    <h1>Dashboard</h1>
+    <div class="row"><input class="field" placeholder="Search" aria-label="Search"><button class="btn">Export</button><button class="btn btn-main">Add task</button></div>
+  </div>
+
+  <div class="grid">
+    <section class="card"><h2>Appointments this week</h2><div class="figure">412</div><div class="row"><span class="pill ok">Up 6% on last week</span></div></section>
+    <section class="card"><h2>Cancellations</h2><div class="figure">27</div><div class="row"><span class="pill watch">Check Friday</span></div></section>
+    <section class="card"><h2>Unpaid invoices</h2><div class="figure">5</div><div class="row"><span class="pill alert">2 overdue</span></div></section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Buttons and states</h2>
+      <div class="row"><button class="btn btn-main">Save</button><button class="btn">Cancel</button><button class="btn btn-ghost">Skip</button><button class="btn btn-danger">Delete</button></div>
+      <div class="row"><span class="pill brandpill">Shared</span><span class="pill info">Note</span><span class="pill ok">Done</span><span class="pill watch">Due today</span><span class="pill alert">Overdue</span></div>
+      <p class="muted" style="margin:0">Muted text sits on white. <a class="link" href="#">A link</a> is teal. <code>Code is Geist Mono</code></p>
+    </section>
+    <section class="card">
+      <h2>Tasks on a board</h2>
+      <div class="well" style="display:flex;flex-direction:column;gap:8px">
+        <div class="task"><span>Order more orthotic blanks</span><span class="row"><span class="pill watch">Thu</span></span></div>
+        <div class="task floating"><span>Call back Mrs Lee about her review</span><span class="muted" style="font-size:var(--cc-text-small)">Being dragged: it floats</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Chart series</h2>
+      <div class="bars" aria-hidden="true">
+        <span style="height:80%;background:var(--cc-chart-1)"></span><span style="height:60%;background:var(--cc-chart-2)"></span><span style="height:45%;background:var(--cc-chart-3)"></span><span style="height:70%;background:var(--cc-chart-4)"></span><span style="height:35%;background:var(--cc-chart-5)"></span>
+      </div>
+      <p class="muted" style="margin:0;font-size:var(--cc-text-small)">Teal first, then 2 to 5 in order.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Light and dark: data-theme on <html>, as the apps set it from Settings.
+  const html = document.documentElement, btn = document.getElementById('theme');
+  const isDark = () => html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => { btn.textContent = isDark() ? 'Light' : 'Dark'; };
+  btn.addEventListener('click', () => { html.dataset.theme = isDark() ? 'light' : 'dark'; label(); });
+  label();
+</script>
+</body>
+</html>

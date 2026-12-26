@@ -12,7 +12,7 @@ Documents look the same because they are all built the same way:
 
 ## Screens (apps and websites)
 
-`web/tokens.css` is the standard for every Clinic Chimp app, taken from the look the analytics and tasks apps ship: Geist, Clinic Chimp teal on neutral greys, rounded corners, a light floating sidebar, the 4px spacing grid, calm motion and a dark theme. Every app copies it in and maps its own variables onto it, so the apps look like one product. Screens don't use the print swatch sets or Instrument Sans. Rules: [`docs/web-guidelines.md`](docs/web-guidelines.md); see it as a screen in [`web/preview.html`](web/preview.html). The values live in `scripts/web-tokens.mjs`: rebuild with `npm run web-tokens` after changing one; `npm test` fails if the CSS is out of date or any text fails WCAG AA in light or dark.
+The PMS (`clinic-chimp-clinical-support`, folder `clinical/`) sets the look for every Clinic Chimp app, and this is that look written down: Geist, plain greys on a pale canvas, deep teal bands on card and table heads, near-black main buttons, yellow for what needs someone, solid status colours, line icons and a light floating sidebar. It is light only. `web/tokens.css` holds the values and `web/components.css` the parts drawn with them; an app copies the tokens in and maps its own variables onto them. Screens don't use the print swatch sets or Instrument Sans. Rules, and how to move an app over: [`docs/web-guidelines.md`](docs/web-guidelines.md); see it as a screen in [`web/preview.html`](web/preview.html). The values live in `scripts/web-tokens.mjs`: rebuild with `npm run web-tokens` after changing one; `npm test` fails if the CSS is out of date, any text fails WCAG AA, or the parts type a colour of their own.
 
 ## Style and defaults
 

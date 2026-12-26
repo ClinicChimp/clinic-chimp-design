@@ -1,132 +1,153 @@
 #!/usr/bin/env node
 // Builds web/tokens.css: the design system for screens (the Clinic Chimp apps and any website).
-// The values are the ones the shipped apps already use (clinic-analytics app/globals.css and its
-// shared sidebar lib/ui/sidebar-shell.tsx, clinic-chimp-tasks app/globals.css), so this file is the
-// one written-down standard they all follow. Print keeps its own system (system/, swatches).
+// The PMS sets the look (clinic-chimp-clinical-support, clinical/): the values below are the ones
+// it ships, so an app that copies the file in looks like the PMS. Print keeps its own system
+// (system/, swatches).
 //   node scripts/web-tokens.mjs           write web/tokens.css
-//   node scripts/web-tokens.mjs --check   fail if web/tokens.css is out of date or a text pair fails WCAG AA
+//   node scripts/web-tokens.mjs --check   fail if web/tokens.css is out of date, a text pair fails
+//                                         WCAG AA, or web/components.css strays from the tokens
 // Rules for using the tokens: docs/web-guidelines.md.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// Colour, light. Neutrals are the analytics app's (Tailwind neutral, as its shadcn theme sets them);
-// teal, states and overlay are the tasks app's, which analytics' series-primary matches.
-const LIGHT = {
-  canvas: '#F7F8FA',          // behind everything (analytics bg-canvas)
-  surface: '#FFFFFF',         // cards, panels, menus, dialogs
-  'surface-sunk': '#F5F5F5',  // wells, table headers, quiet fills (analytics muted)
-  hover: '#F5F5F5',           // a row or ghost button under the pointer
-  ink: '#0A0A0A',             // headings and body text (analytics foreground)
-  muted: '#737373',           // secondary text, on white surfaces (analytics muted-foreground)
-  border: '#E5E5E5',          // hairlines and field borders
-  brand: '#2C7A7B',           // Clinic Chimp teal: the main button, links, the current item
-  'brand-strong': '#225E5F',  // hover on the main button; text on a teal tint
-  'on-brand': '#FFFFFF',
-  alert: '#C0352B',
-  ok: '#2A7649',               // a shade under tasks' #2B7A4B, to pass AA on its tint
-  watch: '#A15605',            // a shade under tasks' #A85A07, to pass AA on its tint
-  info: '#2F5F9E',
-  rail: '#FAFAFA',            // the sidebar: a light floating panel
-  'on-rail': '#0A0A0A',
-  'on-rail-muted': '#737373',
-  'rail-hover': '#F5F5F5',
-  'rail-line': '#E5E5E5',
-};
-// Colour, dark: the tasks app's dark theme (a teal-tinted grey), the suite's only shipped one.
-const DARK = {
-  canvas: '#1A2020',
-  surface: '#222A2A',
-  'surface-sunk': '#1A2020',
-  hover: '#2E3838',
-  ink: '#EEF3F3',
-  muted: '#A9B5B5',
-  border: '#414D4D',
-  brand: '#5FBCBD',
-  'brand-strong': '#9DDCDD',
-  'on-brand': '#0A1414',
-  alert: '#F7958D',           // a shade over tasks' #F4877E, to pass AA on its tint
-  ok: '#6FCF98',
-  watch: '#F2B063',
-  info: '#8DB4EE',
-  rail: '#222A2A',
-  'on-rail': '#EEF3F3',
-  'on-rail-muted': '#A9B5B5',
-  'rail-hover': '#2E3838',
-  'rail-line': '#333D3D',
-};
-// How strong a tint of a colour is, over the surface: soft fills for states and the current item.
-const SOFT = { light: 0.12, dark: 0.2 };
-const SELECTED = { light: 0.15, dark: 0.2 };
-
 const hex = (h) => { const n = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)); };
-const rgba = (h, a) => `rgb(${hex(h).join(' ')} / ${a})`;
-const over = (h, a, bg) => '#' + hex(h).map((c, i) => Math.round(c * a + hex(bg)[i] * (1 - a)).toString(16).padStart(2, '0')).join('');
+const mix = (h, a, bg = '#FFFFFF') => '#' + hex(h).map((c, i) => Math.round(c * a + hex(bg)[i] * (1 - a)).toString(16).padStart(2, '0')).join('').toUpperCase();
 const lum = (h) => { const [r, g, b] = hex(h).map((v) => v / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-function colours(c, mode) {
-  const soft = SOFT[mode]; const sel = SELECTED[mode];
-  return `  --cc-canvas: ${c.canvas};
-  --cc-surface: ${c.surface};
-  --cc-surface-sunk: ${c['surface-sunk']};
-  --cc-hover: ${c.hover};
-  --cc-ink: ${c.ink};
-  --cc-muted: ${c.muted};
-  --cc-border: ${c.border};
-  --cc-brand: ${c.brand};
-  --cc-brand-strong: ${c['brand-strong']};
-  --cc-brand-soft: ${rgba(c.brand, soft)};
-  --cc-on-brand: ${c['on-brand']};
-  --cc-alert: ${c.alert};
-  --cc-alert-soft: ${rgba(c.alert, mode === 'light' ? 0.1 : soft)};
-  --cc-ok: ${c.ok};
-  --cc-ok-soft: ${rgba(c.ok, soft)};
-  --cc-watch: ${c.watch};
-  --cc-watch-soft: ${rgba(c.watch, mode === 'light' ? 0.11 : soft)};
-  --cc-info: ${c.info};
-  --cc-info-soft: ${rgba(c.info, mode === 'light' ? 0.11 : soft)};
-  --cc-rail: ${c.rail};
-  --cc-on-rail: ${c['on-rail']};
-  --cc-on-rail-muted: ${c['on-rail-muted']};
-  --cc-rail-hover: ${c['rail-hover']};
-  --cc-rail-line: ${c['rail-line']};
-  --cc-rail-current: ${rgba(c.brand, sel)};
-  --cc-on-rail-current: ${c['brand-strong']};
-  --cc-edge: 0 0 0 1px ${mode === 'light' ? 'rgb(10 10 10 / 0.1)' : 'rgb(255 255 255 / 0.1)'};
-  --cc-overlay: ${mode === 'light' ? 'rgb(14 22 22 / 0.34)' : 'rgb(0 0 0 / 0.5)'};
-  --cc-shadow-rest: ${mode === 'light' ? '0 1px 1px rgb(0 0 0 / 0.03)' : '0 1px 1px rgb(0 0 0 / 0.2)'};
-  --cc-shadow-float: ${mode === 'light' ? '0 1px 2px rgb(15 25 25 / 0.06), 0 10px 28px rgb(15 25 25 / 0.1)' : '0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.4)'};`;
-}
+const TEAL = '#2C7A7B', DEEP = '#225E5F', WHITE = '#FFFFFF';
+const C = {
+  // Ground and ink: plain greys, no teal in them.
+  canvas: '#F7F8FA',
+  surface: WHITE,
+  'surface-sunk': '#F5F5F5',
+  hover: '#F5F5F5',
+  ink: '#0A0A0A',
+  'ink-body': '#262626',
+  text: '#6B6B6B',            // a shade under the PMS's #737373, so it passes AA on the canvas too
+  border: '#E5E5E5',
+  'line-strong': '#D4D4D4',
+  // Teal: the app's own frame, and what is selected. Never a button.
+  brand: TEAL,
+  'brand-deep': DEEP,
+  'brand-mid': '#7FB2AE',
+  accent: mix(TEAL, 0.35),
+  selected: mix(TEAL, 0.15),
+  band: DEEP,
+  'on-band': WHITE,
+  'on-band-muted': mix(WHITE, 0.88, DEEP),
+  'band-quiet': mix(DEEP, 0.13),
+  'band-line': mix(DEEP, 0.17),
+  // Buttons
+  action: '#171717',
+  'action-hover': '#333333',
+  'on-action': '#FAFAFA',
+  // Yellow: someone needs to act
+  attention: '#FFE9A8',
+  'on-attention': '#4A3200',
+  'attention-strip': '#FFF1C9',
+  'on-attention-strip': '#3D2A00',
+  'attention-pale': '#FFF6DC',
+  'on-attention-pale': '#6B4500',
+  // States as text, on white or on their own tint
+  alert: '#A33324',
+  'alert-tint': '#FBF0EC',
+  'alert-line': '#EBCFC6',
+  ok: '#247049',
+  'ok-tint': '#EEF5F1',
+  'ok-line': '#CFE3D9',
+  watch: '#8A5A00',
+  'watch-tint': '#FBF4E4',
+  'watch-line': '#EEDDB5',
+  info: '#1F5F99',
+  'info-tint': mix('#1F5F99', 0.11),
+  // States as a solid cell
+  'cell-done': '#0A7549',
+  'cell-todo': '#FFD968',
+  'cell-late': '#A84B00',
+  'cell-wrong': '#C14535',
+  'cell-check': '#6247AA',
+  // The sidebar
+  rail: '#FAFAFA',
+  'on-rail': '#0A0A0A',
+  'on-rail-muted': '#6B6B6B',
+  'rail-hover': '#F5F5F5',
+  'rail-line': '#E5E5E5',
+  'rail-current': mix(TEAL, 0.15),
+  'on-rail-current': DEEP,
+  focus: '#7C7C7C',           // darker than the PMS's #A1A1A1, so the ring shows at 3:1
+};
+// Kinds of thing (appointments, notes, courses): the PMS diary's colours. White text on each.
+const KINDS = {
+  teal: '#256D6E', purple: '#6247AA', orange: '#A84B00', pink: '#AD2F74', green: '#4A7212',
+  brown: '#75543F', gold: '#806000', emerald: '#0A7549', plum: '#82318E', violet: '#8A4FC4',
+  blocked: '#4B5561',
+};
+const CHART = [TEAL, '#B5600F', '#5B3F8C', '#A8321F', '#1F5F99'];
+
+const lines = (names) => names.map((n) => `  --cc-${n}: ${C[n]};`).join('\n');
 
 const css = `/* Clinic Chimp design system for screens. GENERATED by scripts/web-tokens.mjs: do not edit by hand.
-   Rules for using it: docs/web-guidelines.md. The values are the ones the analytics and tasks apps
-   ship, so every app looks like one product: Geist, Clinic Chimp teal, neutral greys, rounded
-   corners, a light floating sidebar, and a dark theme. An app copies this file in and maps its own
-   variables onto these (a shadcn app: --primary to --cc-brand, --muted to --cc-surface-sunk and so on).
-   Dark follows the device unless <html data-theme="light|dark"> says otherwise. */
+   Rules for using it: docs/web-guidelines.md. The parts drawn with it: web/components.css.
+   The PMS sets the look, and these are its values: Geist, plain greys on a pale canvas, deep teal
+   bands on card and table heads, near-black main buttons, yellow for what needs someone, solid
+   colours for kinds and states, a light floating sidebar. Light only, as the PMS is. An app copies
+   this file in and maps its own variables onto these. */
 
 :root {
-  /* Colour: light */
-${colours(LIGHT, 'light')}
   color-scheme: light;
 
-  /* Type: Geist for everything, Geist Mono for codes and figures that must line up. Bundle it with
-     the app (next/font self-hosts it at build); never fetch it from a font service at run time. */
-  --cc-font: var(--font-geist-sans, 'Geist'), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Ground and ink: plain greys */
+${lines(['canvas', 'surface', 'surface-sunk', 'hover', 'ink', 'ink-body', 'text', 'border', 'line-strong'])}
+
+  /* Teal: the app's frame, and what is selected or current. Never a button. */
+${lines(['brand', 'brand-deep', 'brand-mid', 'accent', 'selected'])}
+
+  /* Bands: the head of a card, table, dialog or panel; the quiet one for small and side cards */
+${lines(['band', 'on-band', 'on-band-muted', 'band-quiet', 'band-line'])}
+
+  /* The main button: near-black */
+${lines(['action', 'action-hover', 'on-action'])}
+
+  /* Yellow: someone needs to act. A pill or count, a strip across a page, a pale card. */
+${lines(['attention', 'on-attention', 'attention-strip', 'on-attention-strip', 'attention-pale', 'on-attention-pale'])}
+
+  /* States as text, on white or on their own tint */
+${lines(['alert', 'alert-tint', 'alert-line', 'ok', 'ok-tint', 'ok-line', 'watch', 'watch-tint', 'watch-line', 'info', 'info-tint'])}
+
+  /* States as a solid cell, in a grid. White text, except on "to do": --cc-on-attention. */
+${lines(['cell-done', 'cell-todo', 'cell-late', 'cell-wrong', 'cell-check'])}
+
+  /* Kinds of thing: appointments, notes, courses. White text on every one. */
+${Object.entries(KINDS).map(([n, v]) => `  --cc-kind-${n}: ${v};`).join('\n')}
+  --cc-on-kind: ${WHITE};
+
+  /* The sidebar: a light floating panel */
+${lines(['rail', 'on-rail', 'on-rail-muted', 'rail-hover', 'rail-line', 'rail-current', 'on-rail-current'])}
+
+  /* Type: Geist for everything, Geist Mono for codes. Bundle it with the app; never fetch it from
+     a font service at run time. */
+  --cc-font: var(--font-geist-sans, 'Geist Variable'), 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --cc-font-mono: var(--font-geist-mono, 'Geist Mono'), ui-monospace, SFMono-Regular, Menlo, monospace;
   --cc-weight-regular: 400;
-  --cc-weight-medium: 500;    /* labels, buttons, card titles, the current nav item */
-  --cc-weight-strong: 600;    /* page titles, badges */
-  --cc-text-title: 1.5rem;    /* the one page title: strong, tight tracking */
-  --cc-text-section: 1rem;    /* a card or section heading: medium */
-  --cc-text-body: 0.875rem;   /* body text, buttons, nav items */
-  --cc-text-small: 0.75rem;   /* meta lines, counts, the signed-in user */
-  --cc-text-meta: 0.625rem;   /* small tracked capitals: nav group labels */
-  --cc-leading-tight: 1.25;
+  --cc-weight-medium: 500;      /* buttons, labels, the current nav item */
+  --cc-weight-strong: 600;      /* titles, card heads, names, badges */
+  --cc-text-display: 2rem;
+  --cc-text-figure: 1.625rem;   /* the big number on a card */
+  --cc-text-title: 1.5rem;      /* the one page title */
+  --cc-text-section: 1.0625rem; /* a heading on the canvas, a dialog's title */
+  --cc-text-card: 1rem;         /* a card's head */
+  --cc-text-sub: 0.9375rem;
+  --cc-text-body: 0.875rem;
+  --cc-text-small: 0.8125rem;
+  --cc-text-count: 0.75rem;     /* pills, counts, cells */
+  --cc-text-meta: 0.6875rem;    /* small spaced capitals */
+  --cc-leading-tight: 1.2;
   --cc-leading-body: 1.45;
   --cc-tracking-title: -0.025em;
-  --cc-tracking-meta: 0.05em;
+  --cc-tracking-head: -0.012em;
+  --cc-tracking-meta: 0.08em;
 
   /* Space: a 4px grid */
   --cc-space-1: 0.25rem;
@@ -140,93 +161,121 @@ ${colours(LIGHT, 'light')}
   --cc-space-12: 3rem;
   --cc-space-16: 4rem;
 
-  /* Shape: rounded, from one 10px base (analytics --radius .625rem) */
-  --cc-radius-sm: 6px;        /* small buttons, chips' inner controls, focus outlines */
-  --cc-radius-md: 8px;        /* buttons, fields, nav items, menu items */
-  --cc-radius: 10px;          /* cards on a board, tooltips */
-  --cc-radius-lg: 14px;       /* panels, page cards, dialogs, the sidebar */
-  --cc-radius-round: 9999px;  /* chips, badges, avatars, switches */
+  /* Shape: rounded, from one 10px base */
+  --cc-radius-sm: 6px;        /* a colour square, a small inner control */
+  --cc-radius-md: 8px;        /* fields, nav and menu items, cells */
+  --cc-radius: 10px;          /* buttons, tabs, strips */
+  --cc-radius-lg: 14px;       /* cards, dialogs, the sidebar */
+  --cc-radius-round: 9999px;  /* only pills, counts, dots, initials and switches */
   --cc-hairline: 1px solid var(--cc-border);
 
   /* Size */
-  --cc-control-height: 2rem;      /* a button or field; 2.5rem on touch */
-  --cc-control-height-sm: 1.75rem;
-  --cc-rail-width: 15rem;         /* the sidebar, floating 12px in from the window edge */
+  --cc-control-height: 2.25rem;        /* a button or field */
+  --cc-control-height-sm: 1.875rem;    /* in a row or a card's head */
+  --cc-control-height-touch: 2.75rem;  /* on a touch screen */
+  --cc-icon: 1rem;                     /* line icons (Lucide) */
+  --cc-page-max: 90rem;
+  --cc-rail-width: 15rem;              /* the sidebar, floating 12px in from the window edge */
   --cc-rail-inset: 0.75rem;
-  --cc-bar-height: 4rem;          /* the sidebar's brand bar */
-  --cc-bar-height-mobile: 3.5rem; /* the top bar that replaces the sidebar on phones */
+  --cc-bar-height: 4rem;               /* the sidebar's brand row */
+  --cc-bar-height-mobile: 3.5rem;      /* the top bar that replaces the sidebar on phones */
 
-  /* Focus: always visible, a teal ring with a gap */
-  --cc-focus: 0 0 0 2px var(--cc-surface), 0 0 0 4px var(--cc-brand);
+  /* Depth: a hairline ring at rest; a shadow only on what floats (menus, dialogs, toasts) */
+  --cc-edge: 0 0 0 1px var(--cc-border);
+  --cc-rail-edge: 0 0 0 1px rgb(10 10 10 / 0.1);
+  --cc-shadow-rest: none;
+  --cc-shadow-float: 0 1px 3px rgb(0 0 0 / 0.06), 0 8px 20px -10px rgb(0 0 0 / 0.2);
+  --cc-overlay: rgb(21 30 40 / 0.38);
+  --cc-focus: 0 0 0 2px var(--cc-surface), 0 0 0 4px ${C.focus};
+  --cc-focus-on-band: 0 0 0 2px ${WHITE};
 
   /* Motion: short and calm. Off when the person asks for reduced motion. */
-  --cc-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --cc-duration-fast: 0.12s;  /* hovers and colour changes */
-  --cc-duration: 0.2s;        /* menus, drawers and dialogs opening */
+  --cc-ease: cubic-bezier(0.2, 0, 0, 1);
+  --cc-duration-fast: 0.15s;  /* hovers and colour changes */
+  --cc-duration: 0.25s;       /* menus, drawers and dialogs opening */
+  --cc-duration-slow: 0.4s;
 
-  /* Charts: the analytics series colours. Teal first; the rest in this order for locations,
-     people or any other set. Grid lines in --cc-chart-grid. */
-  --cc-chart-1: #2C7A7B;
-  --cc-chart-2: #C98A3C;
-  --cc-chart-3: #7E6BA8;
-  --cc-chart-4: #B85C5C;
-  --cc-chart-5: #4A6FA5;
-  --cc-chart-grid: #ECEEF2;
+  /* Charts: teal first, then the rest in order */
+${CHART.map((v, i) => `  --cc-chart-${i + 1}: ${v};`).join('\n')}
+  --cc-chart-grid: ${C.border};
+
+  /* Other names for the values above. The PMS and Patient Comms use them, so both can copy this
+     file in as it is. New work uses the names above. */
+  --cc-page: var(--cc-surface);
+  --cc-tint: var(--cc-canvas);
+  --cc-tint-deep: var(--cc-selected);
+  --cc-highlight: var(--cc-brand);
+  --cc-ok-text: var(--cc-ok);
+  --cc-muted: var(--cc-text);
+  --cc-brand-strong: var(--cc-brand-deep);
+  --cc-brand-soft: var(--cc-selected);
+  --cc-on-brand: ${WHITE};
+  --cc-alert-soft: var(--cc-alert-tint);
+  --cc-ok-soft: var(--cc-ok-tint);
+  --cc-watch-soft: var(--cc-watch-tint);
+  --cc-info-soft: var(--cc-info-tint);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-${colours(DARK, 'dark').replace(/^ {2}/gm, '    ')}
-    color-scheme: dark;
-    --cc-chart-grid: #333D3D;
-  }
+@media (pointer: coarse) {
+  :root { --cc-control-height: var(--cc-control-height-touch); --cc-control-height-sm: 2.25rem; }
 }
-:root[data-theme="dark"] {
-${colours(DARK, 'dark')}
-  color-scheme: dark;
-  --cc-chart-grid: #333D3D;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  :root { --cc-duration-fast: 0s; --cc-duration: 0s; }
+  :root { --cc-duration-fast: 0s; --cc-duration: 0s; --cc-duration-slow: 0s; }
 }
 `;
 
-// Text must stay readable in both themes: WCAG AA (4.5:1) for every pair the apps set text in.
 const problems = [];
-for (const [mode, c] of [['light', LIGHT], ['dark', DARK]]) {
-  const soft = SOFT[mode];
-  const pairs = [
-    ['body text on the canvas', c.ink, c.canvas],
-    ['body text on a surface', c.ink, c.surface],
-    ['body text on a sunk fill', c.ink, c['surface-sunk']],
-    ['muted text on a surface', c.muted, c.surface],
-    ['button text on the main button', c['on-brand'], c.brand],
-    ['button text on the main button hovered', c['on-brand'], c['brand-strong']],
-    ['teal text (links) on a surface', c.brand, c.surface],
-    ['teal-strong text on the brand tint', c['brand-strong'], over(c.brand, soft, c.surface)],
-    ['alert text on its tint', c.alert, over(c.alert, mode === 'light' ? 0.1 : soft, c.surface)],
-    ['ok text on its tint', c.ok, over(c.ok, soft, c.surface)],
-    ['watch text on its tint', c.watch, over(c.watch, mode === 'light' ? 0.11 : soft, c.surface)],
-    ['info text on its tint', c.info, over(c.info, mode === 'light' ? 0.11 : soft, c.surface)],
-    ['sidebar text', c['on-rail'], c.rail],
-    ['muted sidebar text', c['on-rail-muted'], c.rail],
-    ['the current sidebar item', c['brand-strong'], over(c.brand, SELECTED[mode], c.rail)],
-  ];
-  for (const [what, fg, bg] of pairs) {
-    const r = contrast(fg, bg);
-    if (r < 4.5) problems.push(`${mode}: ${what} is ${r.toFixed(2)}:1, below 4.5:1`);
-  }
+// Text must stay readable: WCAG AA (4.5:1) for every pair the apps set text in.
+const pairs = [
+  ['headings on the canvas', C.ink, C.canvas],
+  ['body text on a surface', C.ink, C.surface],
+  ['body text on a sunk fill', C['ink-body'], C['surface-sunk']],
+  ['quiet text on a surface', C.text, C.surface],
+  ['quiet text on the canvas', C.text, C.canvas],
+  ['quiet text on a sunk fill', C.text, C['surface-sunk']],
+  ['text on a band', C['on-band'], C.band],
+  ['quiet text on a band', C['on-band-muted'], C.band],
+  ['headings on a quiet band', C.ink, C['band-quiet']],
+  ['teal text on the selected fill', C['brand-deep'], C.selected],
+  ['white text on teal', WHITE, C.brand],
+  ['the main button', C['on-action'], C.action],
+  ['the main button hovered', C['on-action'], C['action-hover']],
+  ['a yellow count', C['on-attention'], C.attention],
+  ['a yellow strip', C['on-attention-strip'], C['attention-strip']],
+  ['a pale yellow card', C['on-attention-pale'], C['attention-pale']],
+  ...['alert', 'ok', 'watch', 'info'].flatMap((s) => [[`${s} text on white`, C[s], C.surface], [`${s} text on its tint`, C[s], C[`${s}-tint`]]]),
+  ['a "to do" cell', C['on-attention'], C['cell-todo']],
+  ...['done', 'late', 'wrong', 'check'].map((s) => [`a "${s}" cell`, WHITE, C[`cell-${s}`]]),
+  ...Object.entries(KINDS).map(([n, v]) => [`white on ${n}`, WHITE, v]),
+  ['sidebar text', C['on-rail'], C.rail],
+  ['quiet sidebar text', C['on-rail-muted'], C.rail],
+  ['quiet sidebar text under the pointer', C['on-rail-muted'], C['rail-hover']],
+  ['the current sidebar item', C['on-rail-current'], C['rail-current']],
+];
+for (const [what, fg, bg] of pairs) {
+  const r = contrast(fg, bg);
+  if (r < 4.5) problems.push(`${what} is ${r.toFixed(2)}:1, below 4.5:1`);
+}
+// The focus ring is not text: 3:1 against what is behind it.
+for (const bg of ['canvas', 'surface']) {
+  const r = contrast(C.focus, C[bg]);
+  if (r < 3) problems.push(`the focus ring on the ${bg} is ${r.toFixed(2)}:1, below 3:1`);
 }
 
+// web/components.css names only tokens that exist, and types no colour of its own.
+const parts = fs.readFileSync(path.join(root, 'web', 'components.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const known = new Set(css.match(/--cc-[a-z0-9-]+(?=:)/g));
+for (const t of new Set(parts.match(/--cc-[a-z0-9-]+/g))) if (!known.has(t)) problems.push(`web/components.css uses ${t}, which web/tokens.css doesn't have`);
+for (const m of parts.match(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\([^)]*\)/gi) ?? []) problems.push(`web/components.css types a colour of its own: ${m}`);
+
 const out = path.join(root, 'web', 'tokens.css');
-if (process.argv.includes('--check')) {
+const check = process.argv.includes('--check');
+if (check) {
   const now = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
   if (now !== css) problems.push('web/tokens.css is out of date: run node scripts/web-tokens.mjs');
-  if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-  console.log('pass  web/tokens.css is up to date and its text passes WCAG AA in light and dark');
 } else {
   fs.writeFileSync(out, css);
   console.log('wrote web/tokens.css');
-  if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 }
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+if (check) console.log('pass  web/tokens.css is up to date, its text passes WCAG AA, and web/components.css uses only its tokens');

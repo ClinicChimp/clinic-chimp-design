@@ -3,120 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinic Chimp screen tokens</title>
-<!-- The screen standard (tokens.css) drawn as an app page, to check a token change by eye.
-     Uses only --cc-* tokens. Geist shows if it is installed; the apps bundle it with next/font. -->
+<title>Clinic Chimp screen standard</title>
+<!-- The screen standard drawn as an app page: tokens.css for the values, components.css for the
+     parts. Open it after changing either. Everything on it is made up. Icons are Lucide's (ISC).
+     Geist shows if it is installed; the apps bundle it. -->
 <link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
-  body { background: var(--cc-canvas); color: var(--cc-ink); font: var(--cc-text-body)/var(--cc-leading-body) var(--cc-font); -webkit-font-smoothing: antialiased; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: none; box-shadow: var(--cc-focus); }
-
-  .rail { position: fixed; inset: var(--cc-rail-inset) auto var(--cc-rail-inset) var(--cc-rail-inset); width: var(--cc-rail-width); display: flex; flex-direction: column; overflow: hidden; border-radius: var(--cc-radius-lg); background: var(--cc-rail); color: var(--cc-on-rail); box-shadow: var(--cc-edge); }
-  .brand { display: flex; align-items: center; gap: var(--cc-space-2); height: var(--cc-bar-height); padding: 0 var(--cc-space-5); border-bottom: 1px solid var(--cc-rail-line); font-size: 1rem; font-weight: var(--cc-weight-medium); }
-  .nav { flex: 1; display: flex; flex-direction: column; gap: var(--cc-space-1); padding: var(--cc-space-3); }
-  .nav-label { margin: var(--cc-space-3) 0 2px; padding: 0 var(--cc-space-3); color: var(--cc-on-rail-muted); font-size: var(--cc-text-meta); font-weight: var(--cc-weight-medium); letter-spacing: var(--cc-tracking-meta); text-transform: uppercase; }
-  .nav a { display: flex; align-items: center; gap: var(--cc-space-3); padding: var(--cc-space-2) var(--cc-space-3); border-radius: var(--cc-radius-md); color: var(--cc-on-rail-muted); text-decoration: none; transition: background-color var(--cc-duration-fast) var(--cc-ease), color var(--cc-duration-fast) var(--cc-ease); }
-  .nav a:hover { background: var(--cc-rail-hover); color: var(--cc-on-rail); }
-  .nav a[aria-current="page"] { background: var(--cc-rail-current); color: var(--cc-on-rail-current); font-weight: var(--cc-weight-medium); }
-  .nav .count { margin-left: auto; font-size: var(--cc-text-small); font-variant-numeric: tabular-nums; }
-  .nav .badge { margin-left: auto; min-width: 19px; padding: 0 5px; border-radius: var(--cc-radius-round); background: var(--cc-alert-soft); color: var(--cc-alert); font-size: 11px; font-weight: var(--cc-weight-strong); text-align: center; }
-  .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--cc-space-2); padding: var(--cc-space-3) var(--cc-space-5); border-top: 1px solid var(--cc-rail-line); color: var(--cc-on-rail-muted); font-size: var(--cc-text-small); }
-
-  main { margin-left: calc(var(--cc-rail-width) + var(--cc-rail-inset)); padding: var(--cc-space-8) var(--cc-space-8) var(--cc-space-16); max-width: 1120px; }
-  .head { display: flex; align-items: center; justify-content: space-between; gap: var(--cc-space-4); margin-bottom: var(--cc-space-6); }
-  h1 { margin: 0; font-size: var(--cc-text-title); font-weight: var(--cc-weight-strong); letter-spacing: var(--cc-tracking-title); line-height: var(--cc-leading-tight); }
-  h2 { margin: 0 0 var(--cc-space-1); font-size: var(--cc-text-section); font-weight: var(--cc-weight-medium); }
-  .muted { color: var(--cc-muted); }
+  body { margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.875rem; align-items: start; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cc-space-2); }
-
-  .btn { display: inline-flex; align-items: center; height: var(--cc-control-height); padding: 0 var(--cc-space-3); border: 1px solid var(--cc-border); border-radius: var(--cc-radius-md); background: var(--cc-surface); font-weight: var(--cc-weight-medium); transition: background-color var(--cc-duration-fast) var(--cc-ease); }
-  .btn:hover { background: var(--cc-hover); }
-  .btn-main { border-color: var(--cc-brand); background: var(--cc-brand); color: var(--cc-on-brand); }
-  .btn-main:hover { border-color: var(--cc-brand-strong); background: var(--cc-brand-strong); }
-  .btn-ghost { border-color: transparent; background: transparent; color: var(--cc-muted); }
-  .btn-ghost:hover { color: var(--cc-ink); }
-  .btn-danger { border-color: transparent; background: var(--cc-alert-soft); color: var(--cc-alert); }
-  .field { height: var(--cc-control-height); padding: 0 var(--cc-space-3); border: var(--cc-hairline); border-radius: var(--cc-radius-md); background: var(--cc-surface); color: var(--cc-ink); font: inherit; }
-
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cc-space-4); margin-bottom: var(--cc-space-6); }
-  .card { display: flex; flex-direction: column; gap: var(--cc-space-3); padding: var(--cc-space-4); border-radius: var(--cc-radius-lg); background: var(--cc-surface); box-shadow: var(--cc-edge), var(--cc-shadow-rest); }
-  .figure { font-size: 1.75rem; font-weight: var(--cc-weight-strong); letter-spacing: var(--cc-tracking-title); font-variant-numeric: tabular-nums; }
-  .pill { display: inline-flex; align-items: center; height: 22px; padding: 0 var(--cc-space-2); border-radius: var(--cc-radius-round); font-size: var(--cc-text-small); font-weight: var(--cc-weight-medium); }
-  .alert { background: var(--cc-alert-soft); color: var(--cc-alert); }
-  .watch { background: var(--cc-watch-soft); color: var(--cc-watch); }
-  .ok { background: var(--cc-ok-soft); color: var(--cc-ok); }
-  .info { background: var(--cc-info-soft); color: var(--cc-info); }
-  .brandpill { background: var(--cc-brand-soft); color: var(--cc-brand-strong); }
-
-  .task { display: flex; flex-direction: column; gap: var(--cc-space-2); padding: 10px 10px 9px 12px; border: var(--cc-hairline); border-radius: var(--cc-radius); background: var(--cc-surface); box-shadow: var(--cc-shadow-rest); }
-  .task.floating { box-shadow: var(--cc-shadow-float); }
-  .well { padding: var(--cc-space-3); border-radius: var(--cc-radius-lg); background: var(--cc-surface-sunk); }
-  .bars { display: flex; align-items: flex-end; gap: var(--cc-space-2); height: 96px; padding-top: var(--cc-space-2); border-bottom: 1px solid var(--cc-chart-grid); background: repeating-linear-gradient(to top, transparent 0 23px, var(--cc-chart-grid) 23px 24px); }
-  .bars span { flex: 1; border-radius: var(--cc-radius-sm) var(--cc-radius-sm) 0 0; }
-  a.link { color: var(--cc-brand); text-underline-offset: 3px; }
-  code { font-family: var(--cc-font-mono); font-size: var(--cc-text-small); }
+  .scroll { overflow-x: auto; }
+  .bars { display: flex; align-items: flex-end; gap: var(--cc-space-2); height: 7rem; border-bottom: 1px solid var(--cc-chart-grid); }
+  .bars i { flex: 1; border-radius: 4px 4px 0 0; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
-<body>
-<aside class="rail" aria-label="Main">
-  <div class="brand"><span aria-hidden="true">🐒</span> Clinic Chimp</div>
-  <nav class="nav">
-    <a href="#" aria-current="page">Dashboard</a>
-    <a href="#">Tasks <span class="badge">3</span></a>
-    <a href="#">Practitioners <span class="count">12</span></a>
-    <p class="nav-label">Apps</p>
-    <a href="#">Analytics</a>
-    <a href="#">Clinical Support</a>
+<body class="cc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="triangle-exclamation-point" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+</svg>
+
+<aside class="cc-rail" aria-label="Main">
+  <div class="cc-rail-brand"><span aria-hidden="true">🐒</span> Clinic Chimp</div>
+  <nav class="cc-rail-nav" aria-label="Pages">
+    <a class="cc-rail-item" href="#"><svg class="lucide" aria-hidden="true"><use href="#house"/></svg>Home</a>
+    <a class="cc-rail-item" href="#"><svg class="lucide" aria-hidden="true"><use href="#calendar"/></svg>Calendar</a>
+    <a class="cc-rail-item" href="#" aria-current="page"><svg class="lucide" aria-hidden="true"><use href="#users"/></svg>Patients</a>
+    <p class="cc-rail-label">Clinic</p>
+    <a class="cc-rail-item" href="#"><svg class="lucide" aria-hidden="true"><use href="#wrench"/></svg>Instruments<span class="cc-count">3</span></a>
+    <a class="cc-rail-item" href="#"><svg class="lucide" aria-hidden="true"><use href="#receipt"/></svg>Invoices</a>
   </nav>
-  <div class="foot"><span>manager@example.com</span><button class="btn btn-ghost" id="theme" type="button">Dark</button></div>
+  <div class="cc-rail-foot">
+    <p class="cc-rail-label">Apps</p>
+    <a class="cc-rail-item" href="#"><span aria-hidden="true">🐵</span>Analytics</a>
+    <a class="cc-rail-item" href="#"><span aria-hidden="true">✅</span>Tasks</a>
+    <p class="cc-rail-who">Alex Morgan · Manager</p>
+  </div>
 </aside>
 
-<main>
-  <div class="head">
-    <h1>Dashboard</h1>
-    <div class="row"><input class="field" placeholder="Search" aria-label="Search"><button class="btn">Export</button><button class="btn btn-main">Add task</button></div>
+<main class="cc-main">
+  <div><a class="cc-back" href="#"><svg class="lucide" aria-hidden="true"><use href="#chevron-left"/></svg>Patients</a></div>
+  <section class="cc-hero" aria-label="Robin Example">
+    <div class="cc-hero-top">
+      <span class="cc-initials" aria-hidden="true">RE</span>
+      <div><h1>Robin Example</h1><p>42 years · Made-up patient</p></div>
+      <div class="cc-head-end"><button class="cc-btn" type="button">Edit</button></div>
+    </div>
+    <div class="cc-steps" role="img" aria-label="3 of 5 visits used"><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i></div>
+    <dl class="cc-facts">
+      <div><span class="icon"><svg class="lucide" aria-hidden="true"><use href="#phone"/></svg></span><dt>Phone</dt><dd>07 5550 0100</dd></div>
+      <div><span class="icon"><svg class="lucide" aria-hidden="true"><use href="#calendar"/></svg></span><dt>Next visit</dt><dd>Tue 12 Jan, 9:20 am</dd></div>
+      <div><span class="icon"><svg class="lucide" aria-hidden="true"><use href="#clock"/></svg></span><dt>Visits left</dt><dd>2 of 5</dd></div>
+    </dl>
+  </section>
+
+  <div class="cc-head">
+    <h1 class="cc-title">Instruments</h1><span class="cc-fact">This week</span>
+    <div class="cc-head-end">
+      <div class="cc-tabs"><button class="cc-tab" type="button" aria-current="true">All clinics</button><button class="cc-tab" type="button">North</button><button class="cc-tab" type="button">South</button></div>
+      <button class="cc-btn" type="button"><svg class="lucide" aria-hidden="true"><use href="#download"/></svg>Export</button>
+      <button class="cc-btn main" type="button"><svg class="lucide" aria-hidden="true"><use href="#plus"/></svg>Add a tray</button>
+    </div>
   </div>
 
-  <div class="grid">
-    <section class="card"><h2>Appointments this week</h2><div class="figure">412</div><div class="row"><span class="pill ok">Up 6% on last week</span></div></section>
-    <section class="card"><h2>Cancellations</h2><div class="figure">27</div><div class="row"><span class="pill watch">Check Friday</span></div></section>
-    <section class="card"><h2>Unpaid invoices</h2><div class="figure">5</div><div class="row"><span class="pill alert">2 overdue</span></div></section>
+  <div class="cc-strip"><svg class="lucide" aria-hidden="true"><use href="#triangle-exclamation-point"/></svg><span>The steriliser at South is due for its service on Friday.</span></div>
+
+  <div class="cc-stats">
+    <div class="cc-stat"><b>18</b>trays ready</div>
+    <div class="cc-stat act"><b>3</b>to sterilise today</div>
+    <div class="cc-stat"><b>41</b>visits this week</div>
+    <div class="cc-stat"><b>$6,480</b>billed so far</div>
   </div>
 
-  <div class="grid">
-    <section class="card">
-      <h2>Buttons and states</h2>
-      <div class="row"><button class="btn btn-main">Save</button><button class="btn">Cancel</button><button class="btn btn-ghost">Skip</button><button class="btn btn-danger">Delete</button></div>
-      <div class="row"><span class="pill brandpill">Shared</span><span class="pill info">Note</span><span class="pill ok">Done</span><span class="pill watch">Due today</span><span class="pill alert">Overdue</span></div>
-      <p class="muted" style="margin:0">Muted text sits on white. <a class="link" href="#">A link</a> is teal. <code>Code is Geist Mono</code></p>
+  <div class="cc-key" aria-label="What the colours mean">
+    <span><i class="cc-cell done"></i>Ready</span><span><i class="cc-cell todo"></i>To do</span><span><i class="cc-cell late"></i>Short or late</span><span><i class="cc-cell wrong"></i>Expired</span><span><i class="cc-cell check"></i>To check</span><span><i class="cc-cell missing"></i>Missing</span>
+  </div>
+  <section class="cc-card scroll">
+    <table class="cc-table">
+      <thead><tr><th>Tray</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th></tr></thead>
+      <tbody>
+        <tr><td>General care</td><td><span class="cc-cell done"><svg class="lucide" aria-hidden="true"><use href="#check"/></svg>Ready</span></td><td><span class="cc-cell done"><svg class="lucide" aria-hidden="true"><use href="#check"/></svg>Ready</span></td><td><span class="cc-cell todo"><svg class="lucide" aria-hidden="true"><use href="#clock"/></svg>To do</span></td><td><span class="cc-cell none">None</span></td></tr>
+        <tr><td>Nail surgery</td><td><span class="cc-cell late">1 short</span></td><td><span class="cc-cell check"><svg class="lucide" aria-hidden="true"><use href="#search"/></svg>To check</span></td><td><span class="cc-cell wrong"><svg class="lucide" aria-hidden="true"><use href="#x"/></svg>Expired</span></td><td><span class="cc-cell missing"><svg class="lucide" aria-hidden="true"><use href="#triangle-exclamation-point"/></svg>Missing</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="two">
+    <section class="cc-card">
+      <div class="cc-card-head"><h2>To sort out<span class="cc-count">2</span></h2><p>Oldest first</p><div class="end"><button class="cc-btn sm" type="button">Mark all seen</button></div></div>
+      <a class="cc-row" href="#"><span class="grow"><strong>Invoice not sent</strong><br><span class="cc-quiet">Robin Example · 3 days ago</span></span><span class="cc-pill act">To do</span></a>
+      <a class="cc-row" href="#"><span class="grow"><strong>Letter waiting for a signature</strong><br><span class="cc-quiet">Sam Example · yesterday</span></span><span class="cc-pill on">In progress</span></a>
     </section>
-    <section class="card">
-      <h2>Tasks on a board</h2>
-      <div class="well" style="display:flex;flex-direction:column;gap:8px">
-        <div class="task"><span>Order more orthotic blanks</span><span class="row"><span class="pill watch">Thu</span></span></div>
-        <div class="task floating"><span>Call back Mrs Lee about her review</span><span class="muted" style="font-size:var(--cc-text-small)">Being dragged: it floats</span></div>
+    <section class="cc-card">
+      <div class="cc-card-head quiet"><h3>Buttons and pills</h3></div>
+      <div class="cc-card-body" style="display:grid;gap:var(--cc-space-3)">
+        <div class="row"><button class="cc-btn main" type="button">Save</button><button class="cc-btn" type="button">Cancel</button><button class="cc-btn ghost" type="button">Skip</button></div>
+        <div class="row"><button class="cc-btn danger sm" type="button">Delete</button><button class="cc-btn sm" id="open" type="button">Open a dialog</button></div>
+        <div class="row"><span class="cc-pill">Draft</span><span class="cc-pill ok">Paid</span><span class="cc-pill watch">Check</span><span class="cc-pill alert">Failed</span><span class="cc-pill info">Note</span></div>
+        <a class="cc-link" href="#">A link is ink, underlined</a>
       </div>
     </section>
-    <section class="card">
-      <h2>Chart series</h2>
-      <div class="bars" aria-hidden="true">
-        <span style="height:80%;background:var(--cc-chart-1)"></span><span style="height:60%;background:var(--cc-chart-2)"></span><span style="height:45%;background:var(--cc-chart-3)"></span><span style="height:70%;background:var(--cc-chart-4)"></span><span style="height:35%;background:var(--cc-chart-5)"></span>
-      </div>
-      <p class="muted" style="margin:0;font-size:var(--cc-text-small)">Teal first, then 2 to 5 in order.</p>
+  </div>
+
+  <div class="two">
+    <section class="cc-card">
+      <div class="cc-card-head quiet"><h3>Kinds of thing</h3></div>
+      <div class="cc-card-body row"><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-teal)">Teal</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-purple)">Purple</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-orange)">Orange</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-pink)">Pink</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-green)">Green</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-brown)">Brown</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-gold)">Gold</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-emerald)">Emerald</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-plum)">Plum</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-violet)">Violet</span><span class="cc-pill cc-kind" style="--kind:var(--cc-kind-blocked)">Blocked</span></div>
+    </section>
+    <section class="cc-card">
+      <div class="cc-card-head quiet"><h3>Chart series</h3></div>
+      <div class="cc-card-body"><div class="bars" aria-hidden="true"><i style="height:90%;background:var(--cc-chart-1)"></i><i style="height:65%;background:var(--cc-chart-2)"></i><i style="height:48%;background:var(--cc-chart-3)"></i><i style="height:72%;background:var(--cc-chart-4)"></i><i style="height:38%;background:var(--cc-chart-5)"></i></div></div>
     </section>
   </div>
 </main>
 
-<script>
-  // Light and dark: data-theme on <html>, as the apps set it from Settings.
-  const html = document.documentElement, btn = document.getElementById('theme');
-  const isDark = () => html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const label = () => { btn.textContent = isDark() ? 'Light' : 'Dark'; };
-  btn.addEventListener('click', () => { html.dataset.theme = isDark() ? 'light' : 'dark'; label(); });
-  label();
-</script>
+<dialog class="cc-dialog" id="dialog" aria-labelledby="dialog-h">
+  <form method="dialog">
+    <div class="cc-card-head"><h2 id="dialog-h">Add a tray</h2><div class="end"><button class="cc-btn sm" type="submit" aria-label="Close"><svg class="lucide" aria-hidden="true"><use href="#x"/></svg></button></div></div>
+    <div class="cc-dialog-body"><label class="cc-label">Name<input class="cc-field" placeholder="Nail surgery"></label><label class="cc-label">Clinic<input class="cc-field" placeholder="North"></label></div>
+    <div class="cc-dialog-foot"><button class="cc-btn" type="submit">Cancel</button><button class="cc-btn main" type="submit">Add it</button></div>
+  </form>
+</dialog>
+<script>document.getElementById('open').addEventListener('click', () => document.getElementById('dialog').showModal());</script>
 </body>
 </html>
